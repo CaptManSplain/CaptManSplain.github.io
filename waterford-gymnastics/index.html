@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waterford Gymnastics Center — Waterford, CT | Mobile Rescue Demo</title>
+<!-- Standalone single-file demo. No external fonts, scripts, images, or CDNs. Owned by Tom Coady. -->
+<style>
+  :root {
+    --bg: #F6F7FB;
+    --surface: #FFFFFF;
+    --ink: #14162B;
+    --muted: #5B6078;
+    --navy: #1E2A78;
+    --violet: #6D28D9;
+    --magenta: #DB2777;
+    --soft: #EEF0FF;
+    --border: #E2E4EF;
+    --gold: #F59E0B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #E9EBF3;
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .demo-banner {
+    background: #FBBF24;
+    color: #1F1300;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    padding: 8px 12px;
+    letter-spacing: 0.02em;
+  }
+  .shell { max-width: 480px; margin: 0 auto; background: var(--bg); min-height: 100vh; box-shadow: 0 0 30px rgba(20,22,43,0.08); }
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 11px; flex: none;
+    background: linear-gradient(135deg, var(--navy), var(--violet) 55%, var(--magenta));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo svg { width: 24px; height: 24px; }
+  .brand-name { font-weight: 800; font-size: 14px; line-height: 1.2; color: var(--navy); }
+  .brand-name small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .call-pill {
+    background: var(--navy); color: #fff; text-decoration: none;
+    font-size: 12px; font-weight: 800; padding: 9px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .hero {
+    padding: 22px 18px 22px; color: #fff;
+    background: radial-gradient(circle at 90% 0%, rgba(219,39,119,0.55), transparent 55%),
+                linear-gradient(160deg, #1E2A78 0%, #3B2A8F 60%, #5B21B6 100%);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .badge .stars { color: #FCD34D; letter-spacing: 1px; }
+  h1 { font-size: 28px; line-height: 1.12; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+  h1 span { color: #F9A8D4; }
+  .lead { font-size: 14px; color: #E0E3FF; margin-bottom: 18px; }
+  .cta-stack { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font-weight: 800; font-size: 15px; padding: 14px 16px; border-radius: 12px; border: none; cursor: pointer;
+  }
+  .btn-primary { background: #F472B6; color: #2A0A1C; box-shadow: 0 4px 16px rgba(244,114,182,0.35); }
+  .btn-outline { background: rgba(255,255,255,0.08); color: #fff; border: 1.5px solid rgba(255,255,255,0.55); }
+  .btn-call { background: #fff; color: var(--navy); }
+  .btn-solid { background: var(--violet); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .chip { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
+  .sms-card {
+    margin: -0px 16px 0; position: relative; top: -14px;
+    background: var(--surface); border: 1px solid #F9A8D4; border-radius: 14px; padding: 14px;
+    box-shadow: 0 6px 18px rgba(20,22,43,0.08);
+  }
+  .sms-kicker { font-size: 11px; font-weight: 800; color: var(--magenta); text-transform: uppercase; letter-spacing: 0.05em; }
+  .sms-card h2 { font-size: 15px; font-weight: 800; margin: 4px 0; }
+  .sms-card p { font-size: 12.5px; color: var(--muted); }
+  .sms-bubble {
+    margin-top: 10px; background: var(--soft); border-radius: 12px 12px 12px 4px; padding: 10px 12px;
+    font-size: 12.5px; color: var(--ink);
+  }
+  .sms-bubble small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 4px; }
+  section { padding: 10px 16px 6px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .sec-head h2 { font-size: 17px; font-weight: 800; color: var(--navy); }
+  .tag {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+    background: #E7F8EE; color: #166534; border: 1px solid #BBE7CB; padding: 3px 7px; border-radius: 6px;
+  }
+  .sample-tag {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+    background: #F1F2F7; color: var(--muted); border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px;
+  }
+  .cards { display: grid; gap: 10px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .card h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .card p { font-size: 12.5px; color: var(--muted); }
+  .price-row { display: flex; gap: 10px; margin: 8px 0 6px; }
+  .price {
+    flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center;
+  }
+  .price b { display: block; font-size: 22px; font-weight: 900; color: var(--violet); line-height: 1.1; }
+  .price span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .perks { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .perks li { font-size: 11.5px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid #D9DCF5; padding: 3px 8px; border-radius: 999px; }
+  .prog { display: flex; gap: 12px; align-items: flex-start; }
+  .icon {
+    flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; background: linear-gradient(135deg, #EEF0FF, #FCE7F3);
+  }
+  .hours { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .hours div { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  .hours div:last-child { border-bottom: none; }
+  .hours div b { font-weight: 700; }
+  .hours div span { color: var(--muted); font-weight: 600; }
+  .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; background: #fff; color: var(--ink);
+  }
+  .info-box {
+    margin: 16px; background: var(--navy); color: #DDE1FF; border-radius: 14px; padding: 16px; font-size: 13px;
+  }
+  .info-box strong { color: #fff; font-size: 15px; }
+  .info-row { margin-top: 5px; }
+  .info-box a { color: #F9A8D4; font-weight: 700; text-decoration: none; }
+  .foot-note { font-size: 11px; color: #A5ACDA; margin-top: 12px; }
+  .sticky-call {
+    position: sticky; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(246,247,251,0.94); border-top: 1px solid var(--border); backdrop-filter: blur(6px);
+  }
+  @media (min-width: 600px) { .shell { margin-top: 16px; margin-bottom: 16px; border-radius: 18px; overflow: hidden; } }
+</style>
+</head>
+<body>
+<div class="demo-banner">PREVIEW CONCEPT / DEMO — Sales mockup for Waterford Gymnastics Center · Not an official site</div>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="4.5" r="2"/>
+          <path d="M12 7v6"/>
+          <path d="M4 4l8 4 8-4"/>
+          <path d="M12 13l-4 8M12 13l4 8"/>
+        </svg>
+      </div>
+      <div class="brand-name">Waterford Gymnastics<small>Center · Waterford, CT</small></div>
+    </div>
+    <a class="call-pill" href="tel:+18605749211">📞 (860) 574-9211</a>
+  </header>
+
+  <div class="hero">
+    <div class="badge"><span class="stars">★★★★★</span> 4.8 Rating · 35 Reviews on AllBiz</div>
+    <h1>Where Waterford Kids Build <span>Strength, Skills &amp; Confidence</span></h1>
+    <p class="lead">Recreational classes, Non-Compete, Xcel Competitive Team, birthday parties, Open Gym &amp; Nerf Nights — all in one secure, mobile-friendly place.</p>
+    <div class="cta-stack">
+      <a class="btn btn-primary" href="#register">Register for Classes</a>
+      <a class="btn btn-outline" href="#party">Book a Birthday Party</a>
+      <a class="btn btn-call" href="tel:+18605749211">Tap to Call (860) 574-9211</a>
+    </div>
+    <div class="chips">
+      <span class="chip">Unlimited Makeups</span>
+      <span class="chip">USA Gymnastics Xcel</span>
+      <span class="chip">Birthday Parties</span>
+    </div>
+  </div>
+
+  <div class="sms-card">
+    <div class="sms-kicker">💬 Missed a Daytime Call?</div>
+    <h2>Instant 15-Second Parent Text-Back</h2>
+    <p>The gym opens at 4:00 PM on weekdays, so daytime parent calls about classes or parties can go to voicemail. A missed call automatically gets a friendly text with registration and party-booking links, so families don't move on.</p>
+    <div class="sms-bubble">
+      Hi! Sorry we missed your call — we're on the floor with our gymnasts right now. Register for classes or book a birthday party here: [link] <em>(Sample message)</em>
+      <small>Sample placeholder copy · confirm wording with owner</small>
+    </div>
+  </div>
+
+  <section id="register">
+    <div class="sec-head">
+      <h2>Classes &amp; Pricing</h2>
+      <span class="tag">Verified from their site</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>4-Week Recreational Class Sessions</h3>
+        <div class="price-row">
+          <div class="price"><b>$100</b><span>45-min class</span></div>
+          <div class="price"><b>$105</b><span>1-hr class</span></div>
+        </div>
+        <p>1 class per week · <strong>$35</strong> annual school-year registration per child</p>
+        <ul class="perks"><li>✓ Unlimited makeups</li><li>✓ 4-week sessions</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Programs</h2>
+      <span class="tag">Verified from their site</span>
+    </div>
+    <div class="cards">
+      <div class="card prog">
+        <div class="icon">🤸</div>
+        <div><h3>Recreational Gymnastics</h3><p>4-week class sessions, 45-minute or 1-hour classes, one class per week.</p></div>
+      </div>
+      <div class="card prog">
+        <div class="icon">⭐</div>
+        <div><h3>Non-Compete (Ages 6 &amp; Up)</h3><p>For gymnasts who want more training without competing. <span style="color:#8A8FA8">(Program details: sample placeholder — confirm with owner.)</span></p></div>
+      </div>
+      <div class="card prog">
+        <div class="icon">🏆</div>
+        <div><h3>Xcel Competitive Team</h3><p>USA Gymnastics Xcel program — Bronze through Diamond.</p></div>
+      </div>
+      <div class="card prog" id="party">
+        <div class="icon">🎉</div>
+        <div><h3>Birthday Parties</h3><p>Celebrate with a gymnastics birthday party. <a href="tel:+18605749211" style="color:#6D28D9;font-weight:700;text-decoration:none;">Call to book →</a> <span style="color:#8A8FA8">(Package details: sample placeholder — confirm with owner.)</span></p></div>
+      </div>
+      <div class="card prog">
+        <div class="icon">🎈</div>
+        <div><h3>Open Gym &amp; Nerf Nights</h3><p>Open Gym sessions and Nerf Nights for extra fun on the floor. <span style="color:#8A8FA8">(Dates &amp; pricing: sample placeholder — confirm with owner.)</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Hours</h2>
+      <span class="tag">Verified</span>
+    </div>
+    <div class="hours">
+      <div><b>Monday – Thursday</b><span>4:00 PM – 8:00 PM</span></div>
+      <div><b>Friday</b><span>5:00 PM – 8:00 PM</span></div>
+      <div><b>Saturday</b><span>9:30 AM – 11:30 AM</span></div>
+      <div><b>Sunday</b><span>1:00 PM – 4:00 PM</span></div>
+    </div>
+  </section>
+
+  <section style="padding-top:16px;">
+    <div class="sec-head">
+      <h2>Class Interest / Party Request</h2>
+      <span class="sample-tag">Interactive Demo</span>
+    </div>
+    <div class="form-box">
+      <div class="field"><label>Parent Name</label><input type="text" placeholder="Your name"></div>
+      <div class="field"><label>Mobile Number</label><input type="tel" placeholder="(860) 555-0144"></div>
+      <div class="field"><label>I'm interested in</label>
+        <select>
+          <option>Recreational Classes (4-week session)</option>
+          <option>Non-Compete (Ages 6 &amp; up)</option>
+          <option>Xcel Competitive Team</option>
+          <option>Birthday Party</option>
+          <option>Open Gym / Nerf Nights</option>
+        </select>
+      </div>
+      <button class="btn btn-solid" type="button" onclick="document.getElementById('msg4').style.display='block'">Send Request</button>
+      <p id="msg4" style="display:none;font-size:12px;color:#6D28D9;font-weight:700;margin-top:8px;text-align:center;">Demo preview only — nothing is sent. On the live site, this alerts the gym and texts the parent a confirmation.</p>
+    </div>
+  </section>
+
+  <div class="info-box">
+    <strong>Waterford Gymnastics Center</strong>
+    <div class="info-row">📍 170 Cross Rd, Waterford, CT 06385</div>
+    <div class="info-row">📞 <a href="tel:+18605749211">(860) 574-9211</a></div>
+    <div class="info-row">✉️ <a href="mailto:Kristi@waterfordgymnasticscenter.com">Kristi@waterfordgymnasticscenter.com</a></div>
+    <div class="info-row">★ 4.8 rating (35 reviews on AllBiz; 4.7–4.9★ across local directories)</div>
+    <div class="foot-note">Preview Concept / Demo · Fixes the "Your connection is not private" HTTPS security warning (SSL certificate hostname mismatch) and the failed HTTP connection on waterfordgymnasticscenter.com.</div>
+  </div>
+
+  <div class="sticky-call">
+    <a class="btn btn-solid" href="tel:+18605749211">📞 Call (860) 574-9211</a>
+  </div>
+</div>
+</body>
+</html>

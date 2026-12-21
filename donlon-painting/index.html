@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Donlon Painting | Norwich, CT (Private Preview Draft)</title>
+<meta name="description" content="Private preview draft built for Donlon Painting, Norwich, CT. Call (860) 336-1962.">
+<style>
+:root{--c1:#1D4E89;--c2:#D97706;--bg:#F7F5F1;--card:#fff;--ink:#1F2430;--muted:#62697A;--line:#E4E0D8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#E9E6E0;color:var(--ink);line-height:1.5}
+.shell{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:86px;box-shadow:0 0 30px rgba(0,0,0,.12)}
+.draft{background:var(--ink);color:#FFE3A3;font-size:11px;font-weight:800;letter-spacing:.05em;text-align:center;padding:9px 12px;text-transform:uppercase}
+.draft small{display:block;font-weight:500;letter-spacing:0;text-transform:none;color:#D8DCE6;font-size:10.5px;margin-top:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand b{display:block;font-size:16px;line-height:1.15}
+.brand small{display:block;font-size:11.5px;color:var(--muted)}
+.call-mini{background:var(--c1);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px}
+.hero{padding:28px 18px 26px;background:linear-gradient(165deg,color-mix(in srgb,var(--c1) 14%,#fff),color-mix(in srgb,var(--c2) 16%,#fff))}
+.eyebrow{display:inline-block;background:#fff;color:var(--c1);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
+h1{font-size:30px;line-height:1.1;margin:14px 0 10px;font-weight:900;letter-spacing:-.4px}
+.lead{font-size:15.5px;color:#3d4351;margin-bottom:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;font-weight:800;border-radius:16px;padding:15px 16px;font-size:16.5px;border:0;font-family:inherit;cursor:pointer}
+.btn-primary{background:var(--c2);color:#fff}
+.btn-outline{background:#fff;color:var(--c1);border:2px solid var(--c1);margin-top:10px}
+section{padding:26px 18px 4px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c2)}
+h2{font-size:22px;margin:4px 0 6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#fff;border:1px dashed #C9C2B4;padding:2px 7px;border-radius:6px;margin-bottom:10px}
+ul.svc{list-style:none;display:grid;gap:8px}
+ul.svc li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c1);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
+.sms,.hours,form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.missed{background:#FFF4F0;border:1px solid #F1C7BC;border-radius:12px;padding:9px 11px;font-size:13px}
+.missed small{display:block;color:var(--c2);font-size:11px}
+.bubble{margin-top:10px;background:#F1F3F8;border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:13.5px;opacity:0;transition:.35s}
+.bubble.show{opacity:1}
+.bubble small{display:block;color:var(--muted);font-size:10.5px;margin-top:5px}
+.sms .btn{margin-top:12px;font-size:14.5px;padding:12px}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit}
+.done{display:none;margin-top:10px;background:#E7F7EF;border:1px solid #A9E0C4;color:#16603C;border-radius:12px;padding:10px;font-size:13px}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center}
+.hours table{width:100%;border-collapse:collapse;font-size:14px}
+.hours td{padding:6px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.quote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:14px;font-style:italic;color:#3d4351}
+.info{margin:26px 18px 10px;background:var(--ink);color:#E6E9F0;border-radius:18px;padding:16px;font-size:14px}
+.info b{color:#fff;font-size:16px}
+.info div{margin-top:4px}
+.info a{color:#FFD37A;font-weight:700;text-decoration:none}
+footer{padding:12px 18px 8px;text-align:center;font-size:11px;color:var(--muted)}
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);z-index:20}
+.sticky a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:13px 8px;border-radius:14px;font-size:15px;color:#fff}
+.sticky .c{background:var(--c1)}
+.sticky .t{background:var(--c2)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="draft">Private Preview Draft — Built for Donlon Painting<small>Not an official site. Sample layout prepared for review only.</small></div>
+  <header>
+    <div class="brand"><b>Donlon Painting</b><small>Painting / Home Improvement · Norwich, CT</small></div>
+    <a class="call-mini" href="tel:+18603361962">Call</a>
+  </header>
+  <div class="hero">
+    <span class="eyebrow">📍 Norwich, CT</span>
+    <h1>Painting and home improvement in Norwich.</h1>
+    <p class="lead">Planning a painting project? Call Donlon Painting or request a free estimate.</p>
+    <a class="btn btn-primary" href="tel:+18603361962">📞 Tap to Call (860) 336-1962</a>
+    <a class="btn btn-outline" href="#form">Get a Quick Estimate</a>
+  </div>
+
+  <section>
+    <div class="kicker">Services</div>
+    <h2>What we do</h2>
+    <span class="tag">Sample list — confirm with owner</span>
+    <ul class="svc"><li>Interior painting</li><li>Exterior painting</li><li>Home improvement (service list to confirm with owner)</li></ul>
+  </section>
+
+  <section id="textback">
+    <div class="kicker">Missed-Call Text-Back</div>
+    <h2>Missed a call? They still hear back.</h2>
+    <p class="sub">When a call can't be answered, the caller gets a friendly text within seconds, so they don't move on to someone else.</p>
+    <div class="sms">
+      <div class="missed">📵 <b>Missed call</b><small>Donlon Painting · just now · Customer's phone preview</small></div>
+      <div class="bubble" id="b">Hi! Thanks for calling Donlon Painting. Sorry we missed you. Reply with a short description of the job and your address, and we'll get back to you shortly.<small>Automated text · delivered seconds after the missed call</small></div>
+      <button class="btn btn-primary" type="button" id="sb" onclick="var x=document.getElementById('b');x.classList.toggle('show');this.textContent=x.classList.contains('show')?'↻ Hide':'▶ Simulate a missed call'">▶ Simulate a missed call</button>
+    </div>
+  </section>
+
+  <section id="form">
+    <div class="kicker">Get a Quick Estimate</div>
+    <h2>Get a Quick Estimate</h2>
+    <span class="tag">Demo form — nothing is sent</span>
+    <form onsubmit="event.preventDefault();document.getElementById('done').style.display='block'">
+      <label>Your name</label><input type="text" placeholder="Your name"><label>Mobile number</label><input type="tel" placeholder="(860) 555-0123"><label>What do you need?</label><textarea rows="3" placeholder="Short description of the job"></textarea>
+      <button class="btn btn-primary" style="margin-top:14px" type="submit">Send</button>
+      <div class="done" id="done">Demo only: on the live site, this would notify Donlon Painting and text the sender a confirmation.</div>
+      <p class="note">Or call <a href="tel:+18603361962" style="color:var(--c1);font-weight:700">(860) 336-1962</a></p>
+    </form>
+  </section>
+
+  <section>
+    <div class="kicker">Hours</div>
+    <h2>When we're open</h2>
+    <span class="tag">Sample hours — placeholder, confirm with owner</span>
+    <div class="hours"><table>
+      <tr><td>Monday – Friday</td><td>Sample: 8:00 AM – 5:00 PM</td></tr>
+      <tr><td>Saturday</td><td>Sample: by appointment</td></tr>
+      <tr><td>Sunday</td><td>Sample: closed</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="kicker">Reviews</div>
+    <h2>What people say</h2>
+    <span class="tag">Sample testimonial — placeholder, not a real review</span>
+    <div class="quote">“Sample placeholder text. Real customer reviews would go here once Donlon Painting approves them.”</div>
+  </section>
+
+  <div class="info">
+    <b>Donlon Painting</b>
+    <div>14 Margerie Street, Norwich, CT</div>
+    <div>Phone: <a href="tel:+18603361962">(860) 336-1962</a></div>
+  </div>
+  <footer>Private Preview Draft — Built for Donlon Painting · Not an official site · Services, hours, steps and testimonials are samples to confirm with the owner.</footer>
+</div>
+<div class="sticky">
+  <a class="c" href="tel:+18603361962">📞 Call</a>
+  <a class="t" href="#form">Get a Quick Estimate</a>
+</div>
+</body>
+</html>
