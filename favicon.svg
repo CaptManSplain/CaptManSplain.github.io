@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TC monogram">
+  <rect width="64" height="64" rx="14" fill="#0B1220"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#F5B301" stroke-width="2.5"/>
+  <path d="M10 18h20v6h-7v22h-6V24h-7z" fill="#F5B301"/>
+  <path d="M53 25.5a11 11 0 1 0 0 13" fill="none" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/>
+  <rect x="10" y="51" width="44" height="3" rx="1.5" fill="#F5B301" opacity=".55"/>
+</svg>

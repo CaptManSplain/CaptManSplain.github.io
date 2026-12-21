@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /waterford-gymnastics/
+Disallow: /tiny-sprouts/
+Disallow: /the-heat-people/
+Disallow: /statewide-tree/
+Disallow: /donlon-painting/
+Disallow: /stoneview/
+
+Sitemap: https://captmansplain.github.io/sitemap.xml
