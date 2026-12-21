@@ -7,4 +7,4 @@ Disallow: /statewide-tree/
 Disallow: /donlon-painting/
 Disallow: /stoneview/
 
-Sitemap: https://captmansplain.github.io/sitemap.xml
+Sitemap: https://ctwebrescue.com/sitemap.xml
