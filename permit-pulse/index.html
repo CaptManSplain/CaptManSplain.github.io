@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hartford Permit Pulse — Fresh Issued Building Permits for Greater Hartford Trades</title>
+<meta name="description" content="Browse verified City of Hartford issued building permits by trade, free and with no sign-in. Get a weekday 7:00 AM ET digest filtered to your trade for $49/month.">
+<meta name="theme-color" content="#0B1220">
+<link rel="canonical" href="https://ctwebrescue.com/permit-pulse/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0B1220;--card:#121B2E;--line:#22304A;--ink:#F3F6FB;--muted:#A9B4C7;--accent:#F5B301;--accent2:#2DD4BF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,18,32,.94);backdrop-filter:blur(8px);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.brand .by{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:1px}
+.mark{flex:none;display:block}
+.mini{font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:10px;white-space:nowrap}
+.hero{padding:40px 0 28px}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+h1{font-size:clamp(28px,5.6vw,46px);line-height:1.12;margin:0 0 14px}
+.lead{font-size:17px;color:var(--muted);max-width:680px;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:12px;font-size:16px;border:0;cursor:pointer}
+.btn-primary{background:var(--accent);color:#1A1200}
+.btn-text{background:var(--accent2);color:#04211D}
+.btn-outline{border:1px solid var(--line);color:var(--ink);background:transparent}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(19px,4.2vw,27px);white-space:nowrap;letter-spacing:-.01em;color:var(--accent);line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+section{padding:32px 0;border-top:1px solid var(--line)}
+h2{font-size:25px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.breakdown{display:flex;flex-wrap:wrap;gap:8px}
+.breakdown span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.breakdown b{color:var(--accent2)}
+.controls{display:grid;gap:10px;margin-bottom:12px}
+@media(min-width:760px){.controls{grid-template-columns:1fr 220px}}
+input[type=search],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=search]:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:#1A1200;border-color:var(--accent)}
+.chip small{opacity:.75;font-weight:600}
+.count{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.cards{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card .addr{font-weight:800}
+.card .val{font-weight:800;color:var(--accent);white-space:nowrap}
+.card .meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.card p{margin:0 0 8px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(45,212,191,.12);color:var(--accent2)}
+table{display:none;width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.num{text-align:right;white-space:nowrap;font-weight:700;color:var(--accent)}
+td.dt{white-space:nowrap}
+@media(min-width:860px){table{display:table}.cards{display:none}}
+.more{display:block;margin:18px auto 0}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.offer{background:linear-gradient(180deg,rgba(245,179,1,.08),rgba(245,179,1,0));border:1px solid var(--line);border-radius:18px;padding:22px}
+.price{font-size:40px;font-weight:900;color:var(--accent);line-height:1}
+.price small{font-size:16px;color:var(--muted);font-weight:600}
+.offer ul{padding-left:20px;margin:14px 0 18px}
+.offer li{margin:6px 0}
+.contact{display:grid;gap:10px}
+@media(min-width:640px){.contact{grid-template-columns:repeat(3,1fr)}}
+.fine{color:var(--muted);font-size:13px;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px 0}
+.foot-brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.mbar{display:none}
+@media(max-width:719px){
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,18,32,.96);border-top:1px solid var(--line)}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;font-weight:800;font-size:15px;padding:12px 6px;border-radius:12px}
+ .mbar .m-call{background:var(--accent);color:#1A1200}
+ .mbar .m-text{background:var(--accent2);color:#04211D}
+ .mbar .m-mail{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+ body{padding-bottom:84px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://ctwebrescue.com/" aria-label="CT Web Rescue, operated by Tom Coady, home"><svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B1220"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#F5B301" stroke-width="2.5"/><g transform="translate(8.319 40.752) scale(0.01309 -0.01309)"><path d="M767.599853515625 -24Q563.8798828125 -24 401.6597900390625 67.2799072265625Q239.439697265625 158.559814453125 145.7196044921875 330.539794921875Q51.99951171875 502.519775390625 51.99951171875 744Q51.99951171875 987.480224609375 145.599609375 1159.8402099609375Q239.19970703125 1332.2001953125 401.539794921875 1423.10009765625Q563.8798828125 1514 767.599853515625 1514Q904.360107421875 1514 1020.1602783203125 1473.679931640625Q1135.96044921875 1433.35986328125 1224.300537109375 1358.8797607421875Q1312.640625 1284.399658203125 1368.5406494140625 1179.99951171875Q1424.440673828125 1075.599365234375 1440.880615234375 947.19921875H1078.2783203125Q1067.118408203125 1006.9189453125 1040.6585693359375 1053.958740234375Q1014.19873046875 1100.99853515625 974.9189453125 1133.4783935546875Q935.63916015625 1165.958251953125 884.8994140625 1183.0181884765625Q834.15966796875 1200.078125 773.679931640625 1200.078125Q659.240478515625 1200.078125 579.0609130859375 1145.2384033203125Q498.88134765625 1090.398681640625 456.6416015625 988.339111328125Q414.40185546875 886.279541015625 414.40185546875 744Q414.40185546875 602.720458984375 456.2615966796875 501.160888671875Q498.121337890625 399.601318359375 578.680908203125 344.7615966796875Q659.240478515625 289.921875 773.679931640625 289.921875Q834.15966796875 289.921875 884.3994140625 306.601806640625Q934.63916015625 323.28173828125 973.9189453125 356.0216064453125Q1013.19873046875 388.761474609375 1039.778564453125 435.30126953125Q1066.3583984375 481.841064453125 1078.518310546875 540.80078125H1440.880615234375Q1423.920654296875 412.640625 1368.2806396484375 308.6204833984375Q1312.640625 204.600341796875 1223.9205322265625 130.240234375Q1135.200439453125 55.880126953125 1019.7802734375 15.9400634765625Q904.360107421875 -24 767.599853515625 -24Z" transform="translate(0 0)" fill="#F5B301"/><path d="M402.439697265625 0 4.7998046875 1490H392.00244140625L540.28125 827.5234375Q562.3212890625 727.403076171875 581.601318359375 626.9027099609375Q600.88134765625 526.40234375 619.5413818359375 426.281982421875Q638.201416015625 326.16162109375 655.241455078125 225.28125H577.24072265625Q596.80078125 326.16162109375 616.600830078125 426.281982421875Q636.40087890625 526.40234375 657.700927734375 626.9027099609375Q679.0009765625 727.403076171875 702.56103515625 827.5234375L861.919921875 1490H1218.8818359375L1377.7607421875 827.5234375Q1401.32080078125 727.403076171875 1422.7408447265625 626.9027099609375Q1444.160888671875 526.40234375 1464.0809326171875 426.281982421875Q1484.0009765625 326.16162109375 1503.56103515625 225.28125H1424.080322265625Q1442.120361328125 326.16162109375 1460.400390625 426.281982421875Q1478.680419921875 526.40234375 1498.5804443359375 626.9027099609375Q1518.48046875 727.403076171875 1539.5205078125 827.5234375L1688.3193359375 1490H2076.001953125L1677.882080078125 0H1280.15966796875L1089.08056640625 753.27734375Q1068.16064453125 838.0771484375 1045.66064453125 950.2373046875Q1023.16064453125 1062.3974609375 989.240478515625 1214.078125H1091.081298828125Q1057.1611328125 1062.3974609375 1035.1611328125 950.2373046875Q1013.1611328125 838.0771484375 991.481201171875 753.27734375L800.64208984375 0Z" transform="translate(1490 0)" fill="#2DD4BF"/></g><rect x="10" y="51" width="44" height="3" rx="1.5" fill="#F5B301" opacity=".55"/></svg><span class="brand-txt">CT Web Rescue<span class="by">by Tom Coady</span></span></a>
+    <a class="mini" href="tel:4754502079">📞 (475) 450-2079</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="border-top:0">
+ <div class="wrap">
+  <span class="kicker">Free · No sign-in · Verified public records</span>
+  <h1>Hartford Permit Pulse — Fresh Issued Building Permits for Greater Hartford Trades</h1>
+  <p class="lead">See which Hartford properties just pulled building permits, sorted by your trade. Every record below comes straight from the City of Hartford's public building-permit open data. Try the explorer right now on your phone.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#explorer">Browse the permits ↓</a>
+    <a class="btn btn-outline" href="#offer">See the $49/mo digest</a>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="s-count">311</b><span>Hartford permits with an issued date</span></div>
+    <div class="stat"><b id="s-val">$36,384,674</b><span>Total declared project valuation</span></div>
+    <div class="stat"><b id="s-range">Nov 23 – Dec 21, 2026</b><span>Issued-date range in this snapshot</span></div>
+    <div class="stat"><b id="s-trades">9</b><span>Trade categories tagged</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="explorer">
+ <div class="wrap">
+  <h2>Live permit explorer</h2>
+  <p class="sub">Filter by trade, search by street, scope, permit type or permit #, and sort. A permit can carry more than one trade tag.</p>
+  <div class="breakdown" id="breakdown" aria-label="Permits by trade"></div>
+  <div style="height:16px"></div>
+  <div class="controls">
+    <label><span hidden>Search permits</span><input type="search" id="q" placeholder="Search street, scope, permit type or permit #" autocomplete="off"></label>
+    <label><span hidden>Sort</span><select id="sort"><option value="new">Newest first</option><option value="val">Highest valuation first</option></select></label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by trade"></div>
+  <p class="count" id="count" aria-live="polite">Loading permits…</p>
+  <div id="results">
+    <noscript><p class="empty">Turn on JavaScript to use the interactive explorer, or email ttbnco67@gmail.com and Tom will send you a trade sample CSV.</p></noscript>
+  </div>
+  <button class="btn btn-outline more" id="more" type="button" hidden>Load more</button>
+  <p class="fine" id="srcnote">Source: City of Hartford Open Data — Building Permits 2020 to Current. Snapshot generated Dec 22, 2026. Trade tags are assigned by keyword from the permit type and description, so treat them as a helpful sort, not an official classification.</p>
+ </div>
+</section>
+
+<section id="offer">
+ <div class="wrap">
+  <div class="offer">
+   <h2>Get fresh Hartford permits every weekday morning</h2>
+   <div class="price">$49<small> / month</small></div>
+   <ul>
+    <li>Automated digest every <b>weekday at 7:00 AM ET</b>, delivered to your inbox.</li>
+    <li>A <b>CSV plus a short summary</b>, filtered to <b>your trade</b> (roofing, electrical, plumbing/HVAC, remodeling, and more).</li>
+    <li>Issued date, address, permit type, scope and valuation for each permit.</li>
+    <li><b>No long-term contract</b> — cancel anytime.</li>
+   </ul>
+   <div class="cta">
+    <a class="btn btn-primary" id="mailto" href="mailto:ttbnco67@gmail.com?subject=Hartford%20Permit%20Pulse%20%E2%80%93%20Request%20a%20Trade%20Sample%20%2F%20Subscribe&amp;body=Hi%20Tom%2C%0A%0AI%27d%20like%20a%20trade%20sample%20of%20Hartford%20Permit%20Pulse.%0A%0AMy%20trade%3A%20%0ACompany%3A%20%0A">✉️ Request a Trade Sample / Subscribe</a>
+    <a class="btn btn-text" href="sms:4754502079?body=Hi%20Tom%2C%20I%27m%20interested%20in%20Hartford%20Permit%20Pulse.">💬 Text (475) 450-2079</a>
+    <a class="btn btn-outline" href="tel:4754502079">📞 Call (475) 450-2079</a>
+   </div>
+   <div style="height:14px"></div>
+   <div class="contact">
+    <a class="btn btn-outline" href="tel:4754502079">Call (475) 450-2079</a>
+    <a class="btn btn-outline" href="sms:4754502079">Text (475) 450-2079</a>
+    <a class="btn btn-outline" href="mailto:ttbnco67@gmail.com">ttbnco67@gmail.com</a>
+   </div>
+   <p class="fine">Hartford Permit Pulse is a service of <a href="https://ctwebrescue.com/">CT Web Rescue</a>, operated by Tom Coady, licensed Connecticut contractor. Permit data is public City of Hartford information, republished for convenience; always confirm details with the city before bidding.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-brand"><svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B1220"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#F5B301" stroke-width="2.5"/><g transform="translate(8.319 40.752) scale(0.01309 -0.01309)"><path d="M767.599853515625 -24Q563.8798828125 -24 401.6597900390625 67.2799072265625Q239.439697265625 158.559814453125 145.7196044921875 330.539794921875Q51.99951171875 502.519775390625 51.99951171875 744Q51.99951171875 987.480224609375 145.599609375 1159.8402099609375Q239.19970703125 1332.2001953125 401.539794921875 1423.10009765625Q563.8798828125 1514 767.599853515625 1514Q904.360107421875 1514 1020.1602783203125 1473.679931640625Q1135.96044921875 1433.35986328125 1224.300537109375 1358.8797607421875Q1312.640625 1284.399658203125 1368.5406494140625 1179.99951171875Q1424.440673828125 1075.599365234375 1440.880615234375 947.19921875H1078.2783203125Q1067.118408203125 1006.9189453125 1040.6585693359375 1053.958740234375Q1014.19873046875 1100.99853515625 974.9189453125 1133.4783935546875Q935.63916015625 1165.958251953125 884.8994140625 1183.0181884765625Q834.15966796875 1200.078125 773.679931640625 1200.078125Q659.240478515625 1200.078125 579.0609130859375 1145.2384033203125Q498.88134765625 1090.398681640625 456.6416015625 988.339111328125Q414.40185546875 886.279541015625 414.40185546875 744Q414.40185546875 602.720458984375 456.2615966796875 501.160888671875Q498.121337890625 399.601318359375 578.680908203125 344.7615966796875Q659.240478515625 289.921875 773.679931640625 289.921875Q834.15966796875 289.921875 884.3994140625 306.601806640625Q934.63916015625 323.28173828125 973.9189453125 356.0216064453125Q1013.19873046875 388.761474609375 1039.778564453125 435.30126953125Q1066.3583984375 481.841064453125 1078.518310546875 540.80078125H1440.880615234375Q1423.920654296875 412.640625 1368.2806396484375 308.6204833984375Q1312.640625 204.600341796875 1223.9205322265625 130.240234375Q1135.200439453125 55.880126953125 1019.7802734375 15.9400634765625Q904.360107421875 -24 767.599853515625 -24Z" transform="translate(0 0)" fill="#F5B301"/><path d="M402.439697265625 0 4.7998046875 1490H392.00244140625L540.28125 827.5234375Q562.3212890625 727.403076171875 581.601318359375 626.9027099609375Q600.88134765625 526.40234375 619.5413818359375 426.281982421875Q638.201416015625 326.16162109375 655.241455078125 225.28125H577.24072265625Q596.80078125 326.16162109375 616.600830078125 426.281982421875Q636.40087890625 526.40234375 657.700927734375 626.9027099609375Q679.0009765625 727.403076171875 702.56103515625 827.5234375L861.919921875 1490H1218.8818359375L1377.7607421875 827.5234375Q1401.32080078125 727.403076171875 1422.7408447265625 626.9027099609375Q1444.160888671875 526.40234375 1464.0809326171875 426.281982421875Q1484.0009765625 326.16162109375 1503.56103515625 225.28125H1424.080322265625Q1442.120361328125 326.16162109375 1460.400390625 426.281982421875Q1478.680419921875 526.40234375 1498.5804443359375 626.9027099609375Q1518.48046875 727.403076171875 1539.5205078125 827.5234375L1688.3193359375 1490H2076.001953125L1677.882080078125 0H1280.15966796875L1089.08056640625 753.27734375Q1068.16064453125 838.0771484375 1045.66064453125 950.2373046875Q1023.16064453125 1062.3974609375 989.240478515625 1214.078125H1091.081298828125Q1057.1611328125 1062.3974609375 1035.1611328125 950.2373046875Q1013.1611328125 838.0771484375 991.481201171875 753.27734375L800.64208984375 0Z" transform="translate(1490 0)" fill="#2DD4BF"/></g><rect x="10" y="51" width="44" height="3" rx="1.5" fill="#F5B301" opacity=".55"/></svg><span>© 2026 CT Web Rescue · Operated by Tom Coady · Licensed Connecticut Contractor · <a href="https://ctwebrescue.com/">ctwebrescue.com</a></span></div>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a class="m-call" href="tel:4754502079">📞 Call</a>
+  <a class="m-text" href="sms:4754502079">💬 Text</a>
+  <a class="m-mail" href="mailto:ttbnco67@gmail.com?subject=Hartford%20Permit%20Pulse%20%E2%80%93%20Request%20a%20Trade%20Sample%20%2F%20Subscribe">✉️ Email</a>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var TRADES=[
+ ["","All"],["remodel_addition","Remodel/Alteration"],["plumbing_hvac","Plumbing/HVAC"],["electrical","Electrical"],
+ ["roofing","Roofing"],["dumpster_demo","Demo/Dumpster"],["excavation_concrete","Excavation/Concrete"],
+ ["solar_energy","Solar"],["decks_carpentry","Decks/Carpentry"],["new_build","New Build"]
+];
+var LABEL={};TRADES.forEach(function(t){LABEL[t[0]]=t[1];});
+var PAGE=25, shown=PAGE, trade="", data=null, view=[];
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(v){if(v==null||isNaN(v))return "—";return "$"+Math.round(v).toLocaleString("en-US");}
+function fmtDate(d){var p=d.split("-");var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2])+", "+p[0];}
+function fmtShort(d){var p=d.split("-");var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2]);}
+function tagsHtml(p){var t=p.trades.length?p.trades:["other"];return '<div class="tags">'+t.map(function(x){return '<span class="tag">'+esc(LABEL[x]||"Other")+'</span>';}).join("")+'</div>';}
+
+function renderStats(){
+ var s=data.stats;
+ $("s-count").textContent=s.count.toLocaleString("en-US");
+ $("s-val").textContent="$"+s.total_valuation.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ var y1=s.date_min.slice(0,4), y2=s.date_max.slice(0,4);
+ $("s-range").textContent=y1===y2?fmtShort(s.date_min)+" – "+fmtDate(s.date_max):fmtDate(s.date_min)+" – "+fmtDate(s.date_max);
+ $("s-trades").textContent=Object.keys(s.trade_counts).length;
+ $("breakdown").innerHTML=TRADES.filter(function(t){return t[0]&&s.trade_counts[t[0]];}).map(function(t){return "<span>"+esc(t[1])+" <b>"+s.trade_counts[t[0]]+"</b></span>";}).join("");
+ $("chips").innerHTML=TRADES.filter(function(t){return !t[0]||s.trade_counts[t[0]];}).map(function(t){
+   var n=t[0]?s.trade_counts[t[0]]:s.count;
+   return '<button type="button" class="chip" data-trade="'+esc(t[0])+'" aria-pressed="'+(t[0]===trade)+'">'+esc(t[1])+' <small>'+n+'</small></button>';}).join("");
+}
+function apply(){
+ var q=$("q").value.trim().toLowerCase();
+ var terms=q?q.split(/s+/):[];
+ view=data.permits.filter(function(p){
+   if(trade&&p.trades.indexOf(trade)<0)return false;
+   if(!terms.length)return true;
+   var hay=(p.address+" "+p.desc+" "+p.type+" "+p.id+" "+p.use).toLowerCase();
+   return terms.every(function(t){return hay.indexOf(t)>=0;});
+ });
+ var sort=$("sort").value;
+ view.sort(function(a,b){
+   if(sort==="val"){var d=(b.value||0)-(a.value||0);if(d)return d;}
+   if(a.date!==b.date)return a.date<b.date?1:-1;
+   return a.id<b.id?1:-1;
+ });
+ render();
+}
+function render(){
+ var box=$("results"), n=view.length, part=view.slice(0,shown);
+ var label=trade?LABEL[trade]:"all trades";
+ $("count").textContent=n?("Showing "+part.length+" of "+n+" permits · "+label):("No permits match · "+label);
+ $("more").hidden=part.length>=n;
+ if(!n){box.innerHTML='<p class="empty">No permits match that filter. Try clearing the search or picking another trade.</p>';return;}
+ var cards='<div class="cards">'+part.map(function(p){
+   return '<article class="card"><div class="top"><span class="addr">'+esc(p.address)+'</span><span class="val">'+money(p.value)+'</span></div>'+
+     '<div class="meta">Issued '+esc(fmtDate(p.date))+' · '+esc(p.type)+' · '+esc(p.id)+' · '+esc(p.status)+'</div>'+
+     '<p>'+esc(p.desc)+'</p>'+tagsHtml(p)+'</article>';}).join("")+'</div>';
+ var table='<table><thead><tr><th>Issued</th><th>Address</th><th>Permit type</th><th>Trade</th><th style="text-align:right">Valuation</th><th>Scope</th></tr></thead><tbody>'+part.map(function(p){
+   return '<tr><td class="dt">'+esc(fmtDate(p.date))+'</td><td>'+esc(p.address)+'<div class="meta">'+esc(p.id)+' · '+esc(p.status)+'</div></td><td>'+esc(p.type)+'</td><td>'+tagsHtml(p)+'</td><td class="num">'+money(p.value)+'</td><td>'+esc(p.desc)+'</td></tr>';}).join("")+'</tbody></table>';
+ box.innerHTML=cards+table;
+}
+function reset(){shown=PAGE;apply();}
+function start(d){
+ data=d;renderStats();
+ $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;trade=b.getAttribute("data-trade");
+   Array.prototype.forEach.call($("chips").children,function(c){c.setAttribute("aria-pressed",String(c===b));});reset();});
+ $("q").addEventListener("input",reset);
+ $("sort").addEventListener("change",reset);
+ $("more").addEventListener("click",function(){shown+=PAGE;render();});
+ apply();
+}
+fetch("permits-data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(start).catch(function(err){
+ $("count").textContent="";
+ $("results").innerHTML='<p class="empty">The permit list could not load ('+esc(err.message)+'). Email <a href="mailto:ttbnco67@gmail.com">ttbnco67@gmail.com</a> and Tom will send you a trade sample.</p>';
+});
+})();
+</script>
+</body>
+</html>
