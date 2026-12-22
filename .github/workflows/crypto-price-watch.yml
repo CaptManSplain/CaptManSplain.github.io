@@ -1,0 +1,43 @@
+name: Crypto Price Watch (hourly 7 AM-11 PM ET)
+
+on:
+  schedule:
+    # Hourly from 11:00 UTC through 04:00 UTC; the gate keeps only 7 AM-11 PM New York hours.
+    - cron: "0 11-23,0-4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crypto-price-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check it is 7 AM-11 PM Eastern (skipped for manual runs)
+        id: gate
+        run: |
+          h=$((10#$(TZ=America/New_York date +%H)))
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$h" -ge 7 ] && [ "$h" -le 23 ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Check Kraken prices against thresholds
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GROK_WEBHOOK_URL: ${{ secrets.GROK_WEBHOOK_URL }}
+          GROK_WEBHOOK_SECRET: ${{ secrets.GROK_WEBHOOK_SECRET }}
+        run: python3 scripts/crypto_price_watch.py

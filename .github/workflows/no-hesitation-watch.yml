@@ -1,0 +1,60 @@
+name: No Hesitation Thursday Watch (every 15 min, 10 AM-11:45 PM ET)
+
+on:
+  schedule:
+    # Thursday 14:00-23:45 UTC and Friday 00:00-04:45 UTC; the gate keeps only Thursday 10 AM-11 PM New York.
+    - cron: "*/15 14-23 * * 4"
+    - cron: "*/15 0-4 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: no-hesitation-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check it is Thursday 10 AM-11 PM Eastern (skipped for manual runs)
+        id: gate
+        run: |
+          h=$((10#$(TZ=America/New_York date +%H)))
+          d=$(TZ=America/New_York date +%u)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$d" = "4" ] && [ "$h" -ge 10 ] && [ "$h" -le 23 ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Check the Omny feed for a new episode
+        id: check
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GROK_WEBHOOK_URL: ${{ secrets.GROK_WEBHOOK_URL }}
+          GROK_WEBHOOK_SECRET: ${{ secrets.GROK_WEBHOOK_SECRET }}
+        run: python3 scripts/no_hesitation_watch.py
+
+      - name: Record the new episode so later runs stay quiet
+        if: steps.gate.outputs.run == 'true' && steps.check.outputs.new_found == 'true'
+        run: |
+          if git diff --quiet -- scripts/no_hesitation_state.json && git diff --cached --quiet -- scripts/no_hesitation_state.json; then
+            echo "State unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/no_hesitation_state.json
+          git commit -m "No Hesitation: record new episode ($(TZ=America/New_York date +%Y-%m-%d))"
+          git pull --rebase origin main
+          git push origin HEAD:main
