@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 One-Truck Trades &amp; Deck/Stair Code Kit | Free Deck Bid &amp; 1099-NEC Calculator</title>
+<meta name="description" content="Bid calculator, deck material estimator, change-order form and CT deck/stair pre-inspection checklist for one-truck deck builders and carpenters. Free calculator included.">
+<style>
+:root{--navy:#1F3A5F;--orange:#E07A1F;--bg:#F6F7F9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--yellow:#FFF4CC;--line:#d9dde3;--green:#1f7a3a;--red:#a3201a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--orange)}
+header .wrap{padding-top:28px;padding-bottom:28px}
+.eyebrow{color:#ffd2a6;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:1.8rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.05rem;max-width:680px;margin:0 0 16px;color:#e8edf4}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+section{padding:32px 0}
+h2{font-size:1.45rem;margin:0 0 8px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){h1{font-size:2.4rem}.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.calc-grid{display:grid;gap:16px}
+@media(min-width:820px){.calc-grid{grid-template-columns:1.1fr .9fr}}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:700;color:var(--navy);margin-bottom:8px;padding:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:.86rem;font-weight:600;color:#333}
+input,select{width:100%;margin-top:4px;padding:11px 10px;font-size:16px;border:1px solid #c9b96a;border-radius:7px;background:var(--yellow);color:#000}
+.out{background:#eef2f7;border-radius:10px;padding:14px;margin-bottom:14px}
+.out h3{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #cfd6df;font-size:.95rem}
+.row:last-child{border-bottom:0}
+.row b{white-space:nowrap}
+.big{font-size:1.5rem;font-weight:800;color:var(--green)}
+.flag{display:inline-block;padding:6px 10px;border-radius:6px;font-weight:700;margin-top:6px}
+.flag.req{background:#f8d0cc;color:var(--red)}
+.flag.near{background:#fff0b3;color:#6b4e00}
+.flag.under{background:#d6efd8;color:var(--green)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:11px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:.95rem;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.note{font-size:.82rem;color:var(--muted)}
+.feat{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.feat h3{margin:2px 0 4px;font-size:1.05rem}
+.feat p{margin:0;color:#333;font-size:.95rem}
+.mock{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.8rem;background:#fff}
+.mock .bar{background:var(--navy);color:#fff;padding:6px 10px;font-weight:700}
+.mock table{width:100%;border-collapse:collapse}
+.mock td{padding:4px 8px;border-bottom:1px solid #eee}
+.mock td.i{background:var(--yellow);color:#0000cc;text-align:right;font-weight:700;width:34%}
+.mock td.c{background:#e8eef5;text-align:right;width:34%}
+.mock td.t{background:#c9e4c5;text-align:right;font-weight:800;width:34%}
+.price{border:2px solid var(--line);border-radius:14px;background:#fff;padding:20px;display:flex;flex-direction:column}
+.price.pro{border-color:var(--orange)}
+.price h3{margin:0;color:var(--navy);font-size:1.25rem}
+.price .amt{font-size:2.2rem;font-weight:800;margin:6px 0}
+.price .amt small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.price ul{padding-left:20px;margin:8px 0 16px}
+.price li{margin:5px 0}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:6px}
+.price .btn{text-align:center;margin-top:auto}
+.soon{font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{background:var(--navy);color:#dfe6ef;padding:24px 0;font-size:.84rem}
+footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Built by a licensed Connecticut contractor</div>
+    <h1>2027 One-Truck Trades &amp; Deck/Stair Code Kit</h1>
+    <p class="lead">Price the job right, order the right amount of material, write up extras before you do them, and keep track of what you paid your subs. Plain spreadsheets and PDFs that open on your phone. No subscription, no macros.</p>
+    <a class="btn" href="#calculator">Try the free calculator</a>
+    <a class="btn ghost" href="#pricing" style="margin-left:6px">See the kits</a>
+  </div>
+</header>
+
+<section id="calculator">
+  <div class="wrap">
+    <h2>Free Deck Bid &amp; 2026 1099-NEC Quick Calculator</h2>
+    <p class="sub">Runs right here in your browser. Nothing you type is sent or saved anywhere.</p>
+    <div class="tabs" role="tablist">
+      <button id="tabBid" class="on" type="button" onclick="showTab('bid')">Deck Bid</button>
+      <button id="tabNec" type="button" onclick="showTab('nec')">1099-NEC Check</button>
+    </div>
+
+    <div id="paneBid" class="calc-grid">
+      <div class="card">
+        <fieldset>
+          <legend>Deck size &amp; materials</legend>
+          <div class="fields">
+            <label>Deck length (ft)<input id="len" type="number" inputmode="decimal" value="16" min="0" step="0.5"></label>
+            <label>Deck width / projection (ft)<input id="wid" type="number" inputmode="decimal" value="12" min="0" step="0.5"></label>
+            <label>Joist spacing (in OC)<select id="spc"><option value="16" selected>16</option><option value="12">12</option></select></label>
+            <label>Materials $ (your estimate)<input id="mat" type="number" inputmode="decimal" value="4085" min="0" step="1"></label>
+            <label>Waste %<input id="waste" type="number" inputmode="decimal" value="10" min="0" step="1"></label>
+            <label>Railing length (linear ft)<input id="rail" type="number" inputmode="decimal" value="40" min="0" step="1"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Labor, overhead &amp; profit</legend>
+          <div class="fields">
+            <label>Crew hours<input id="hrs" type="number" inputmode="decimal" value="40" min="0" step="0.5"></label>
+            <label>Burdened hourly rate ($)<input id="rate" type="number" inputmode="decimal" value="45" min="0" step="1"></label>
+            <label>Subs, equipment &amp; dump ($)<input id="subs" type="number" inputmode="decimal" value="350" min="0" step="1"></label>
+            <label>Overhead %<input id="oh" type="number" inputmode="decimal" value="10" min="0" step="1"></label>
+            <label>Target net margin %<input id="margin" type="number" inputmode="decimal" value="20" min="0" max="90" step="1"></label>
+          </div>
+        </fieldset>
+        <p class="note">Yellow boxes are yours to change. Net margin is your profit after overhead, as a share of the final price.</p>
+      </div>
+      <div>
+        <div class="out">
+          <h3>Your bid</h3>
+          <div class="row"><span>Client quote</span><span class="big" id="oQuote">$0</span></div>
+          <div class="row"><span>Deposit 30%</span><b id="oDep">$0</b></div>
+          <div class="row"><span>Progress draw 40%</span><b id="oDraw">$0</b></div>
+          <div class="row"><span>Final 30%</span><b id="oFinal">$0</b></div>
+          <div class="row"><span>Direct job cost</span><b id="oDirect">$0</b></div>
+          <div class="row"><span>Net profit $</span><b id="oNet">$0</b></div>
+        </div>
+        <div class="out">
+          <h3>Rough material counts</h3>
+          <div class="row"><span>Deck area</span><b id="oSqft">0 sq ft</b></div>
+          <div class="row"><span>Joists (incl. end joists)</span><b id="oJoists">0</b></div>
+          <div class="row"><span>Decking rows (5.5 in board + 1/8 in gap)</span><b id="oRows">0</b></div>
+          <div class="row"><span>Footings / beam posts (8 ft spacing)</span><b id="oFoot">0</b></div>
+          <div class="row"><span>Rail posts (6 ft spacing)</span><b id="oRposts">0</b></div>
+          <div class="row"><span>Balusters (4 in max gap)</span><b id="oBal">0</b></div>
+        </div>
+        <p class="note">Quick estimate only. Not stamped engineering. Check spans, footings and connections against your plans and your local building official.</p>
+      </div>
+    </div>
+
+    <div id="paneNec" class="calc-grid" hidden>
+      <div class="card">
+        <fieldset>
+          <legend>One subcontractor, one tax year</legend>
+          <div class="fields">
+            <label>Sub name (optional)<input id="subName" type="text" placeholder="e.g. ABC Electric"></label>
+            <label>Tax year<select id="taxYear"><option value="2026" selected>2026 payments</option><option value="2027">2027 payments</option></select></label>
+            <label>Total paid to this sub this year ($)<input id="paid" type="number" inputmode="decimal" value="2150" min="0" step="1"></label>
+            <label>IRS reporting threshold ($)<input id="thr" type="number" inputmode="decimal" value="2000" min="0" step="1"></label>
+            <label>W-9 received?<select id="w9"><option>Yes</option><option>No</option></select></label>
+          </div>
+        </fieldset>
+        <p class="note">The IRS instructions revised December 2026 set the threshold at $2,000 for payments made in 2026 (up from $600). The IRS may adjust it for inflation starting in 2027, so check the current IRS instructions and change the threshold box if it changes. 1099-NEC forms for 2026 payments are due January 31, 2027, which is a Sunday, so the deadline moves to Monday, February 1, 2027.</p>
+      </div>
+      <div class="out">
+        <h3>Result</h3>
+        <div id="necFlag" class="flag under">-</div>
+        <div class="row" style="margin-top:8px"><span>Paid this year</span><b id="nPaid">$0</b></div>
+        <div class="row"><span>Threshold</span><b id="nThr">$0</b></div>
+        <div class="row"><span id="nGapLbl">Room left before threshold</span><b id="nGap">$0</b></div>
+        <div class="row"><span>W-9 on file</span><b id="nW9">-</b></div>
+        <p class="note" style="margin-top:10px">Bookkeeping check only, not tax advice. Some payments, like those to many corporations, are treated differently. Confirm with the IRS or your tax professional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>What's in the kit</h2>
+    <p class="sub">Working tools made for the way a small deck crew actually runs a job. Items marked Pro come only with the $69 Pro Bundle.</p>
+    <div class="grid two">
+      <div class="feat"><div class="num">1</div><div><h3>Job-Cost &amp; Markup Bid sheet</h3><p>Materials with waste, crew hours at your burdened rate, subs, dump fees, overhead and target net margin. It gives you the client quote, gross and net profit, and a 30/40/30 deposit and draw schedule.</p></div></div>
+      <div class="feat"><div class="num">2</div><div><h3>Deck Material &amp; Stair Estimator <small style="color:#E07A1F">(Pro)</small></h3><p>Enter the deck size, joist spacing, board width, railing length and stair rise. It counts square feet, joists, decking boards with 10% waste, footings, rail posts, balusters and stringers, checks stair riser and tread limits, and totals rough material cost.</p></div></div>
+      <div class="feat"><div class="num">3</div><div><h3>Change Order &amp; Deposit Agreement (fillable PDF)</h3><p>One page you can fill out on your phone in the truck when the customer asks for extras. Added cost, schedule impact, new total, deposit, and signature lines for both of you.</p></div></div>
+      <div class="feat"><div class="num">4</div><div><h3>2026-2027 1099-NEC Tracker + Deck/Stair Pass Sheet <small style="color:#E07A1F">(Pass Sheet: Pro)</small></h3><p>The tracker totals each sub's payments and flags 1099-NEC REQUIRED at the threshold. The Pro pass sheet walks footings (42 in frost depth in CT), ledger and flashing, hangers, lateral ties, stairs, guards and handrails before inspection.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Sample previews</h2>
+    <p class="sub">Sample numbers only. Yellow cells are inputs, blue-grey cells calculate.</p>
+    <div class="grid three">
+      <div class="mock"><div class="bar">Job-Cost &amp; Markup Bid</div><table>
+        <tr><td>Materials with waste</td><td class="c">$4,493.50</td></tr>
+        <tr><td>Labor (40 hrs x $45)</td><td class="i">$1,800.00</td></tr>
+        <tr><td>Overhead 10%</td><td class="c">$664.35</td></tr>
+        <tr><td>Target net margin</td><td class="i">20%</td></tr>
+        <tr><td><b>Client quote</b></td><td class="t">$9,134.81</td></tr>
+        <tr><td>Deposit 30%</td><td class="c">$2,740.44</td></tr></table></div>
+      <div class="mock"><div class="bar">Deck Material Estimator (16 x 12 ft)</div><table>
+        <tr><td>Deck area</td><td class="c">192 sq ft</td></tr>
+        <tr><td>Joists @ 16 in OC</td><td class="c">13</td></tr>
+        <tr><td>Decking boards w/ waste</td><td class="c">29</td></tr>
+        <tr><td>Footings</td><td class="c">3</td></tr>
+        <tr><td>Rail posts / balusters</td><td class="c">8 / 88</td></tr>
+        <tr><td>Stair riser check</td><td class="c">OK</td></tr></table></div>
+      <div class="mock"><div class="bar">1099-NEC Tracker</div><table>
+        <tr><td>Threshold (2026)</td><td class="i">$2,000</td></tr>
+        <tr><td>Sample Sub A, YTD</td><td class="c">$2,150.00</td></tr>
+        <tr><td>Status</td><td class="c" style="color:#9c1b1b;font-weight:700">1099-NEC REQUIRED</td></tr>
+        <tr><td>Sample Sub B, YTD</td><td class="c">$1,700.00</td></tr>
+        <tr><td>Status</td><td class="c">Approaching threshold</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Pick your kit</h2>
+    <p class="sub">One-time download. Instant delivery after checkout. No monthly fee.</p>
+    <div class="grid two">
+      <div class="price">
+        <h3>Core Kit</h3>
+        <div class="amt">$39 <small>one-time</small></div>
+        <ul>
+          <li>Job-Cost &amp; Profit Markup Calculator workbook tab</li>
+          <li>2026/2027 $2,000 1099-NEC Subcontractor Tracker workbook tab (Excel + Google Sheets ready)</li>
+          <li>1-Page Fillable Change-Order &amp; Deposit Agreement PDF</li>
+          <li>Quick-start README</li>
+        </ul>
+        <!-- CHECKOUT PLACEHOLDER: replace href="#" with Tom's Gumroad / Lemon Squeezy Core Kit checkout link -->
+        <a class="btn" id="checkout-core" href="#" data-checkout="core">Get the $39 Core Kit</a>
+        <div class="soon">Checkout link coming soon</div>
+      </div>
+      <div class="price pro">
+        <span class="tag">BEST VALUE</span>
+        <h3>Pro Bundle</h3>
+        <div class="amt">$69 <small>one-time</small></div>
+        <ul>
+          <li>Everything in the Core Kit (full workbook, Change-Order PDF, quick-start README)</li>
+          <li>Deck Material &amp; Stair Estimator workbook tab (checks model 2021 IRC and CT stair limits)</li>
+          <li>1-Page Model 2021 IRC / CT Deck &amp; Stair Pre-Inspection Pass Sheet PDF</li>
+          <li>1-Page Pre-Pour/Ledger Photo Log &amp; Scope &quot;Not Included&quot; Addendum PDF</li>
+        </ul>
+        <!-- CHECKOUT PLACEHOLDER: replace href="#" with Tom's Gumroad / Lemon Squeezy Pro Bundle checkout link -->
+        <a class="btn" id="checkout-pro" href="#" data-checkout="pro">Get the $69 Pro Bundle</a>
+        <div class="soon">Checkout link coming soon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Do I need Excel?</summary><p>No. The workbook has no macros and opens in Excel, the free Google Sheets app, or on your phone. Make your own copy before editing.</p></details>
+    <details><summary>Is this tax, legal or engineering advice?</summary><p>No. These are business and bookkeeping tools and an educational field checklist. Check tax questions with the IRS or your tax professional, contract questions with your state's home-improvement contract laws, and code questions with your local building official.</p></details>
+    <details><summary>Why does the 1099 tracker say $2,000?</summary><p>The IRS raised the reporting threshold from $600 to $2,000 for payments made in 2026. The threshold cell is editable in case the IRS adjusts it for a later year.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Provided &quot;as is&quot; for educational and general business reference only, with no warranty of any kind; not tax, legal, or engineering advice.</p>
+    <p>&copy; 2027 One-Truck Trades &amp; Deck/Stair Code Kit.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+  function money(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD'});}
+  function set(id,t){document.getElementById(id).textContent=t;}
+  function bid(){
+    var L=num('len'),Wd=num('wid'),spc=num('spc')||16,rail=num('rail');
+    var mats=num('mat')*(1+num('waste')/100);
+    var labor=num('hrs')*num('rate');
+    var direct=mats+labor+num('subs');
+    var total=direct*(1+num('oh')/100);
+    var m=num('margin')/100;
+    var quote=m<1?total/(1-m):0;
+    set('oQuote',money(quote));
+    set('oDep',money(quote*0.3));set('oDraw',money(quote*0.4));set('oFinal',money(quote*0.3));
+    set('oDirect',money(direct));set('oNet',money(quote-total));
+    set('oSqft',(L*Wd).toLocaleString('en-US',{maximumFractionDigits:1})+' sq ft');
+    set('oJoists',L>0?Math.ceil(L*12/spc)+1:0);
+    set('oRows',Wd>0?Math.ceil(Wd*12/(5.5+0.125)):0);
+    set('oFoot',L>0?Math.ceil(L/8)+1:0);
+    set('oRposts',rail>0?Math.ceil(rail/6)+1:0);
+    set('oBal',rail>0?Math.ceil(rail*12/(1.5+4)):0);
+  }
+  function nec(){
+    var paid=num('paid'),thr=num('thr');
+    var f=document.getElementById('necFlag');
+    var who=document.getElementById('subName').value.trim();
+    var pre=who?who+': ':'';
+    if(thr>0&&paid>=thr){f.className='flag req';f.textContent=pre+'1099-NEC REQUIRED';}
+    else if(thr>0&&paid>=thr*0.8){f.className='flag near';f.textContent=pre+'Approaching threshold';}
+    else{f.className='flag under';f.textContent=pre+'Under threshold';}
+    set('nPaid',money(paid));set('nThr',money(thr));
+    var gap=thr-paid;
+    set('nGapLbl',gap>=0?'Room left before threshold':'Over threshold by');
+    set('nGap',money(Math.abs(gap)));
+    set('nW9',document.getElementById('w9').value==='Yes'?'Yes':'No - get a W-9 before paying');
+  }
+  window.showTab=function(t){
+    document.getElementById('paneBid').hidden=t!=='bid';
+    document.getElementById('paneNec').hidden=t!=='nec';
+    document.getElementById('tabBid').className=t==='bid'?'on':'';
+    document.getElementById('tabNec').className=t==='nec'?'on':'';
+  };
+  document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',function(){bid();nec();});});
+  document.querySelectorAll('a[data-checkout]').forEach(function(a){
+    a.addEventListener('click',function(e){ if(a.getAttribute('href')==='#'){ e.preventDefault(); alert('Checkout opens here once the store link is added.'); } });
+  });
+  bid();nec();
+})();
+</script>
+</body>
+</html>
