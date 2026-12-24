@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ctwebrescue.com/sitemap.xml
+Sitemap: https://ctwebrescue.com/trades-kit/sitemap-trades-kit.xml
