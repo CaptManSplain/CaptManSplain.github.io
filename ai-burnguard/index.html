@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI BurnGuard — Local AI API Spend Circuit Breaker &amp; Runaway Loop Stopper</title>
+<title>BurnGuard — Local AI API Spend Circuit Breaker &amp; Runaway Loop Stopper</title>
 <meta name="description" content="Stop runaway AI coding agents from burning hundreds overnight. 100% local Python reverse proxy with hard USD spend caps, runaway loop detection, SQLite ledger &amp; dashboard. Try the free browser-local simulator.">
 <link rel="canonical" href="https://ctwebrescue.com/ai-burnguard/">
 <link rel="icon" href="/favicon.svg">
@@ -67,7 +67,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 <header>
   <div class="wrap">
     <div class="eyebrow">100% local · zero pip installs · one-time purchase · Mac &amp; Windows</div>
-    <h1>AI BurnGuard: stop runaway coding agents before they burn your API balance</h1>
+    <h1>BurnGuard: stop runaway coding agents before they burn your API balance</h1>
     <p class="lead">A zero-dependency local reverse proxy (<code>127.0.0.1:8787</code>) for OpenAI, Anthropic, xAI/Grok, and OpenRouter. Enforces hard USD spend caps, trips a circuit breaker on runaway retry loops, and logs every token in a local SQLite dashboard — with zero cloud telemetry.</p>
     <div class="row">
       <a class="btn" href="#simulator">Try Browser-Local Simulator</a>
@@ -80,7 +80,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
   <section id="simulator">
     <h2>Interactive Runaway Loop &amp; Cost Simulator <span class="pill">100% Browser-Local · Zero Network Calls</span></h2>
     <div class="card">
-      <p class="muted small" style="margin-top:0">Watch what happens when an autonomous coding agent gets stuck retrying a failing test at 2:00 AM — unprotected vs. sitting behind AI BurnGuard.</p>
+      <p class="muted small" style="margin-top:0">Watch what happens when an autonomous coding agent gets stuck retrying a failing test at 2:00 AM — unprotected vs. sitting behind BurnGuard.</p>
       <div class="controls">
         <div>
           <label for="simModel">Agent Model</label>
@@ -144,7 +144,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
   </section>
 
   <section>
-    <h2>How AI BurnGuard Protects Your API Balance</h2>
+    <h2>How BurnGuard Protects Your API Balance</h2>
     <div class="grid">
       <div class="card">
         <h3>Drop-In Local Proxy</h3>
@@ -233,7 +233,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
   <section>
     <h2>FAQ</h2>
     <div class="card">
-      <details><summary>Does AI BurnGuard work with Cursor, Claude Code, Codex, and custom Python/Node scripts?</summary><p class="small muted">Yes. Any tool that lets you set <code>OPENAI_BASE_URL</code> or <code>ANTHROPIC_BASE_URL</code> works out of the box with zero code changes.</p></details>
+      <details><summary>Does BurnGuard work with Cursor, Claude Code, Codex, and custom Python/Node scripts?</summary><p class="small muted">Yes. Any tool that lets you set <code>OPENAI_BASE_URL</code> or <code>ANTHROPIC_BASE_URL</code> works out of the box with zero code changes.</p></details>
       <details><summary>What happens to my coding agent when the circuit breaker trips?</summary><p class="small muted">BurnGuard immediately returns a clean HTTP <code>429</code> JSON error matching standard OpenAI/Anthropic rate-limit error shapes so the agent stops safely instead of burning money in an infinite loop.</p></details>
       <details><summary>Can I update model prices when providers change rates?</summary><p class="small muted">Yes. All rates live in a plain-text <code>pricing.json</code> file right next to <code>burnguard.py</code>.</p></details>
     </div>
@@ -242,7 +242,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 
 <footer>
   <div class="wrap">
-    AI BurnGuard · Built by <a href="/">CT Web Rescue</a> · 100% Local · One-Time Purchase
+    BurnGuard · Built by <a href="/">CT Web Rescue</a> · 100% Local · One-Time Purchase
   </div>
 </footer>
 
