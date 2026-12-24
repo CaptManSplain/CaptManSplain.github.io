@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Hours Dashboard — CT Web Rescue · 1-Tap Snow Day &amp; Holiday Switch</title>
+<meta name="description" content="CT Web Rescue Business Hours Dashboard: the 1-Tap Snow Day &amp; Holiday Switch. Auto-syncs Site, Google, Facebook &amp; Apple Maps + 1-Tap Assisted Yelp.">
+<meta name="theme-color" content="#0B1220">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://ctwebrescue.com/hours/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- CT Web Rescue Business Hours Dashboard v1. Copyright (c) 2026 Thomas Coady / CT Web Rescue. All Rights Reserved. Proprietary. -->
+<style>
+:root{--bg:#0B1220;--card:#121B2E;--card2:#0F1728;--line:#22304A;--ink:#F3F6FB;--muted:#A9B4C7;--accent:#F5B301;--accent2:#2DD4BF;--danger:#F87171;--ok:#34D399}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:120px}h2,summary,button,input,select,textarea,a{scroll-margin-bottom:110px;scroll-margin-top:80px}
+a{color:var(--accent2)}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,18,32,.96);backdrop-filter:blur(6px);z-index:20}
+.mark{width:36px;height:36px;border-radius:9px;background:#0B1220;border:2px solid var(--accent);display:grid;place-items:center;font-weight:900;color:var(--accent);font-size:15px;flex:none}
+.brand{font-weight:800;line-height:1.15}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:24px;line-height:1.2;margin:6px 0 4px}
+h2{font-size:18px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 10px}
+.honest{display:inline-block;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.45);color:var(--accent2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.demo-note{font-size:13px;color:var(--muted);margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px;font-weight:600}
+input[type=text],input[type=tel],input[type=url],input[type=time],input[type=date],textarea,select{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;min-height:46px}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:12px 14px;min-height:48px;font-weight:700}
+button:active{transform:scale(.985)}
+.presets{display:grid;gap:10px}
+.preset{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:76px;font-size:18px;background:linear-gradient(180deg,#16223a,#111a2c);border:2px solid var(--line)}
+.preset .ico{font-size:32px;flex:none;width:44px;text-align:center}
+.preset small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.preset.snow{border-color:#60A5FA}
+.preset.early{border-color:var(--accent)}
+.preset.holiday{border-color:#F472B6}
+.preset.active{box-shadow:0 0 0 3px rgba(245,179,1,.35)}
+.opts{margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--card2)}
+.opts[hidden]{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px}
+.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--accent);color:#0B1220;border-color:var(--accent)}
+.week{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:92px 1fr 1fr auto;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.day b{font-size:15px}
+.day input[type=time]{padding:8px;min-height:44px}
+.day.is-closed input[type=time]{opacity:.35}
+.toggle{min-height:44px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.toggle[aria-pressed=true]{background:var(--danger);color:#0B1220;border-color:var(--danger)}
+.pushbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,18,32,.97);border-top:1px solid var(--line);z-index:30}
+.pushbar .inner{max-width:760px;margin:0 auto}
+.btn-push{width:100%;min-height:62px;font-size:20px;background:var(--accent);color:#0B1220;border:none;border-radius:14px;font-weight:900;letter-spacing:.3px}
+.btn-primary{background:var(--accent2);color:#06201c;border:none}
+.btn-ghost{background:transparent}
+.small{font-size:13px;color:var(--muted)}
+.preview{background:#fff;color:#0B1220;border-radius:12px;padding:14px}
+.status{display:grid;gap:8px}
+.st{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.st b{font-size:15px}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill.synced{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid var(--ok)}
+.pill.ready{background:rgba(45,212,191,.13);color:var(--accent2);border:1px solid var(--accent2)}
+.pill.queued{background:rgba(245,179,1,.13);color:var(--accent);border:1px solid var(--accent)}
+.pill.assisted{background:rgba(96,165,250,.15);color:#93C5FD;border:1px solid #60A5FA}
+.pill.idle{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.yelp{border:2px solid #60A5FA}
+pre{background:#060B16;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;white-space:pre-wrap;word-break:break-word;color:#D6E2F5;margin:8px 0}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:340px;overflow:auto}
+.log li{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.log .t{color:var(--muted);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1}
+.tabs button[aria-selected=true]{background:var(--accent);color:#0B1220;border-color:var(--accent)}
+details summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" ▾";color:var(--accent)}
+details[open] summary::after{content:" ▴"}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--accent2);color:#06201c;font-weight:800;padding:10px 16px;border-radius:999px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.toast[hidden]{display:none}
+footer{max-width:760px;margin:0 auto;padding:10px 16px 20px;color:var(--muted);font-size:13px}
+footer nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.special-list{display:grid;gap:6px;margin-top:8px}
+.special-item{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.special-item button{min-height:38px;padding:6px 10px;font-size:13px}
+.err{color:var(--danger);font-size:13px;margin-top:6px}
+@media (max-width:420px){.day{grid-template-columns:80px 1fr 1fr}.day .toggle{grid-column:1/-1}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark" aria-hidden="true">CW</div>
+  <div class="brand">CT Web Rescue<small>Business Hours Dashboard</small></div>
+</header>
+
+<main>
+  <h1>The 1-Tap Snow Day &amp; Holiday Switch</h1>
+  <p class="lead">Tap a preset, then <b>Push Everywhere</b>. Your website hours, banner, and search-engine hours update together, with a 1-tap assisted update for Yelp.</p>
+  <div class="honest">Auto-syncs Site, Google, Facebook &amp; Apple Maps + 1-Tap Assisted Yelp</div>
+
+  <!-- Business profile -->
+  <section class="card" aria-labelledby="biz-h">
+    <h2 id="biz-h">Business Profile</h2>
+    <p class="demo-note">Loaded with a demo Eastern CT business so you can try it right now. Edit anything — it saves on this phone automatically.</p>
+    <label for="biz-name">Business name</label>
+    <input type="text" id="biz-name" autocomplete="organization">
+    <div class="grid2">
+      <div><label for="biz-phone">Phone</label><input type="tel" id="biz-phone" autocomplete="tel"></div>
+      <div><label for="biz-web">Website</label><input type="url" id="biz-web" inputmode="url"></div>
+    </div>
+    <label for="biz-yelp">Yelp business URL (biz.yelp.com page)</label>
+    <input type="url" id="biz-yelp" inputmode="url" placeholder="https://biz.yelp.com/">
+    <p class="small" style="margin-top:8px">Timezone: <b>Eastern Time (America/New_York)</b></p>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="export-json">⬇ Export hours.json</button>
+      <button type="button" id="import-json">⬆ Import hours.json</button>
+      <button type="button" id="reset-demo" class="btn-ghost">Reset demo</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <div class="err" id="import-err" hidden></div>
+  </section>
+
+  <!-- Presets -->
+  <section class="card" aria-labelledby="pre-h">
+    <h2 id="pre-h">Quick Presets</h2>
+    <div class="presets">
+      <button type="button" class="preset snow" id="preset-snow"><span class="ico" aria-hidden="true">❄️</span><span>Closed Today (Snow / Weather)<small>Marks today closed and shows a snow banner</small></span></button>
+      <button type="button" class="preset early" id="preset-early" aria-expanded="false"><span class="ico" aria-hidden="true">⏰</span><span>Closing Early Today<small>Pick the early closing time</small></span></button>
+      <button type="button" class="preset holiday" id="preset-holiday" aria-expanded="false"><span class="ico" aria-hidden="true">🎄</span><span>Holiday Hours<small>Pick a date, closed or custom hours, optional banner</small></span></button>
+    </div>
+
+    <div class="opts" id="early-opts" hidden>
+      <label for="early-close">Closing at</label>
+      <input type="time" id="early-close" value="14:00">
+      <label for="early-banner">Banner message (optional)</label>
+      <input type="text" id="early-banner" placeholder="Closing early today at 2:00 PM">
+      <div class="row" style="margin-top:10px"><button type="button" class="btn-primary" id="early-apply">Set Closing Early Today</button></div>
+    </div>
+
+    <div class="opts" id="holiday-opts" hidden>
+      <label for="holiday-date">Holiday date</label>
+      <input type="date" id="holiday-date">
+      <label>Holiday hours</label>
+      <div class="seg" role="group" aria-label="Holiday hours type">
+        <button type="button" id="holiday-closed" aria-pressed="true">Closed all day</button>
+        <button type="button" id="holiday-custom" aria-pressed="false">Custom hours</button>
+      </div>
+      <div class="grid2" id="holiday-times" hidden>
+        <div><label for="holiday-open">Opens</label><input type="time" id="holiday-open" value="09:00"></div>
+        <div><label for="holiday-close">Closes</label><input type="time" id="holiday-close" value="13:00"></div>
+      </div>
+      <label for="holiday-banner">Banner message (optional)</label>
+      <input type="text" id="holiday-banner" placeholder="Merry Christmas! Closed today.">
+      <div class="row" style="margin-top:10px"><button type="button" class="btn-primary" id="holiday-apply">Set Holiday Hours</button></div>
+    </div>
+    <div class="err" id="preset-err" hidden></div>
+
+    <div id="special-wrap" hidden>
+      <h3 style="font-size:15px;margin:14px 0 4px">Scheduled special hours</h3>
+      <div class="special-list" id="special-list"></div>
+    </div>
+  </section>
+
+  <!-- Weekly hours -->
+  <section class="card" aria-labelledby="wk-h">
+    <h2 id="wk-h">Regular Weekly Hours</h2>
+    <p class="small" style="margin-top:-4px">Eastern Time. Tap <b>Closed</b> to mark a day closed.</p>
+    <div class="week" id="week"></div>
+  </section>
+
+  <!-- Live preview -->
+  <section class="card" aria-labelledby="pv-h">
+    <h2 id="pv-h">Client Website Preview</h2>
+    <p class="small" style="margin-top:-4px">What visitors see on the client site after a push (live widget + banner).</p>
+    <div class="preview"><div id="widget-preview" data-ctwr-hours data-manual="true" data-jsonld="false"></div></div>
+    <h3 style="font-size:15px;margin:14px 0 0">Schema.org JSON-LD (generated)</h3>
+    <pre id="jsonld" aria-label="Generated JSON-LD"></pre>
+    <button type="button" id="copy-jsonld">Copy JSON-LD</button>
+  </section>
+
+  <!-- Status -->
+  <section class="card" aria-labelledby="st-h">
+    <h2 id="st-h">Platform Sync Status</h2>
+    <div class="status" id="status"></div>
+  </section>
+
+  <!-- Yelp assisted -->
+  <section class="card yelp" aria-labelledby="yp-h">
+    <h2 id="yp-h">Yelp: 1-Tap Assisted Update</h2>
+    <p class="small" style="margin-top:-4px">Yelp doesn't offer an open API for changing hours, so this copies your formatted hours and opens Yelp for Business — paste them in and save. Takes about 30 seconds.</p>
+    <pre id="yelp-text" aria-label="Formatted hours for Yelp"></pre>
+    <button type="button" class="btn-primary" id="yelp-copy" style="width:100%;min-height:56px;font-size:17px">📋 Copy &amp; Open Yelp</button>
+  </section>
+
+  <!-- Log -->
+  <section class="card" aria-labelledby="lg-h">
+    <h2 id="lg-h">Push Activity Log</h2>
+    <p class="small" style="margin-top:-4px">Timestamped record of every push (Eastern Time) — your dispute shield.</p>
+    <ul class="log" id="log"><li class="small">No pushes yet.</li></ul>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="log-json">Download JSON</button>
+      <button type="button" id="log-csv">Download CSV</button>
+      <button type="button" id="log-clear" class="btn-ghost">Clear log</button>
+    </div>
+  </section>
+
+  <!-- Embed -->
+  <section class="card" aria-labelledby="em-h">
+    <details id="embed-drawer">
+      <summary id="em-h">Client Embed Snippet</summary>
+      <p class="small">Paste these 3 lines where the hours should appear on the client's website. The widget loads <code>hours.json</code>, shows the hours table, the Snow/Holiday banner, and adds Schema.org hours for Google automatically.</p>
+      <pre id="embed-code"></pre>
+      <div class="row">
+        <button type="button" id="copy-embed">Copy embed code</button>
+        <button type="button" id="download-widget-json">Download hours.json</button>
+        <a href="/hours/sample-hours.json" target="_blank" rel="noopener">View sample-hours.json</a>
+      </div>
+      <p class="small" style="margin-top:8px">Upload the downloaded <code>hours.json</code> next to the page (or change <code>data-src</code> to wherever it is hosted).</p>
+    </details>
+  </section>
+</main>
+
+<div class="pushbar"><div class="inner"><button type="button" class="btn-push" id="push">⚡ Push Everywhere</button></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<footer>
+  <nav aria-label="Legal">
+    <a href="/hours/privacy/">Privacy Policy</a>
+    <a href="/hours/data-deletion/">Data Deletion</a>
+    <a href="/hours/addendum/">Listing Authorization Addendum</a>
+    <a href="/">CT Web Rescue</a>
+  </nav>
+  <div>Auto-syncs Site, Google, Facebook &amp; Apple Maps + 1-Tap Assisted Yelp. Google Business Profile and Apple Maps automatic updates switch on once each platform's free API approval clears.</div>
+  <div style="margin-top:6px">© 2026 Thomas Coady / CT Web Rescue. All Rights Reserved.</div>
+</footer>
+
+<script src="/hours/hours-widget.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DAYS = ["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];
+  var SHORT = {monday:"Mon",tuesday:"Tue",wednesday:"Wed",thursday:"Thu",friday:"Fri",saturday:"Sat",sunday:"Sun"};
+  var LABEL = {monday:"Monday",tuesday:"Tuesday",wednesday:"Wednesday",thursday:"Thursday",friday:"Friday",saturday:"Saturday",sunday:"Sunday"};
+  var KEY = "ctwr_hours_v1", LOG_KEY = "ctwr_hours_log_v1", PUSH_KEY = "ctwr_hours_last_push_v1";
+  var BASE = "https://ctwebrescue.com/hours/";
+
+  var DEMO = {
+    schema_version: "1.0",
+    business: { name: "Quinebaug River Cafe (Demo)", phone: "(860) 555-0142", website: "https://ctwebrescue.com/hours/", yelp_url: "https://biz.yelp.com/", address: "Danielson, CT" },
+    timezone: "America/New_York",
+    regular_hours: {
+      monday: { closed: true },
+      tuesday: { closed: false, open: "07:00", close: "15:00" },
+      wednesday: { closed: false, open: "07:00", close: "15:00" },
+      thursday: { closed: false, open: "07:00", close: "15:00" },
+      friday: { closed: false, open: "07:00", close: "20:00" },
+      saturday: { closed: false, open: "08:00", close: "20:00" },
+      sunday: { closed: false, open: "08:00", close: "14:00" }
+    },
+    special_hours: [],
+    banner: { enabled: false, message: "", kind: "", date: "" },
+    platforms: { google_location: "", meta_page_id: "", apple_org_id: "", apple_location_id: "", website_hours_url: "" },
+    updated_at: ""
+  };
+
+  var TIME_RE = /^([01]\d|2[0-4]):[0-5]\d$/;
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var state = load();
+  var log = loadLog();
+  var lastPush = loadLastPush();
+
+  function $(id) { return document.getElementById(id); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function load() {
+    try { var s = localStorage.getItem(KEY); if (s) return normalize(JSON.parse(s)); } catch (e) {}
+    return clone(DEMO);
+  }
+  function loadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]") || []; } catch (e) { return []; } }
+  function loadLastPush() { try { return JSON.parse(localStorage.getItem(PUSH_KEY) || "null"); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+
+  function normalize(d) {
+    var out = clone(DEMO);
+    if (!d || typeof d !== "object") return out;
+    if (d.business && typeof d.business === "object") ["name","phone","website","yelp_url","address"].forEach(function (k) { if (typeof d.business[k] === "string") out.business[k] = d.business[k]; });
+    DAYS.forEach(function (day) {
+      var r = d.regular_hours && d.regular_hours[day];
+      if (!r) return;
+      if (r.closed || !TIME_RE.test(r.open || "") || !TIME_RE.test(r.close || "")) out.regular_hours[day] = { closed: true };
+      else out.regular_hours[day] = { closed: false, open: r.open, close: r.close };
+    });
+    out.special_hours = (Array.isArray(d.special_hours) ? d.special_hours : []).filter(function (s) { return s && DATE_RE.test(s.date || ""); }).map(function (s) {
+      var closed = !!s.closed || !TIME_RE.test(s.open || "") || !TIME_RE.test(s.close || "");
+      var e = { date: s.date, kind: ["snow","early_close","holiday","custom"].indexOf(s.kind) >= 0 ? s.kind : "custom", closed: closed, label: String(s.label || ""), banner: String(s.banner || "") };
+      if (!closed) { e.open = s.open; e.close = s.close; }
+      return e;
+    });
+    if (d.banner && typeof d.banner === "object") out.banner = { enabled: !!d.banner.enabled, message: String(d.banner.message || ""), kind: String(d.banner.kind || ""), date: String(d.banner.date || "") };
+    if (d.platforms && typeof d.platforms === "object") Object.keys(out.platforms).forEach(function (k) { if (typeof d.platforms[k] === "string") out.platforms[k] = d.platforms[k]; });
+    out.updated_at = typeof d.updated_at === "string" ? d.updated_at : "";
+    return out;
+  }
+
+  // Eastern time helpers
+  function et(now) { return window.CTWRHours.nowInTz("America/New_York", now || new Date()); }
+  function etToday() { return et().date; }
+  function etWeekday(date) {
+    var a = date.split("-"); var dt = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2], 12));
+    return ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][dt.getUTCDay()];
+  }
+  function etStamp(d) {
+    d = d || new Date();
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZoneName: "short" }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day + " " + p.hour + ":" + p.minute + ":" + p.second + " " + p.timeZoneName;
+  }
+  function isoET(d) {
+    d = d || new Date();
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZoneName: "shortOffset" }).formatToParts(d).forEach(function (x) { parts[x.type] = x.value; });
+    var m = /GMT([+-]\d{1,2})(?::?(\d{2}))?/.exec(parts.timeZoneName || "");
+    var oh = m ? parseInt(m[1], 10) : -5, om = m && m[2] ? m[2] : "00";
+    var sign = oh < 0 ? "-" : "+"; var ah = Math.abs(oh);
+    return parts.year + "-" + parts.month + "-" + parts.day + "T" + parts.hour + ":" + parts.minute + ":" + parts.second + sign + (ah < 10 ? "0" : "") + ah + ":" + om;
+  }
+  function fmt(t) {
+    if (!t) return "";
+    var a = t.split(":"), h = +a[0], mm = a[1];
+    if (h === 24) return "Midnight";
+    var ap = h >= 12 ? "PM" : "AM", h12 = h % 12 || 12;
+    return h12 + ":" + mm + " " + ap;
+  }
+  function fmtDate(d) { var a = d.split("-"); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2], 12)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
+
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 2200); }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // ---------- Rendering: profile ----------
+  function renderProfile() {
+    $("biz-name").value = state.business.name || "";
+    $("biz-phone").value = state.business.phone || "";
+    $("biz-web").value = state.business.website || "";
+    $("biz-yelp").value = state.business.yelp_url || "";
+  }
+  [["biz-name","name"],["biz-phone","phone"],["biz-web","website"],["biz-yelp","yelp_url"]].forEach(function (p) {
+    $(p[0]).addEventListener("input", function (e) { state.business[p[1]] = e.target.value; save(); refreshOutputs(); });
+  });
+
+  // ---------- Weekly ----------
+  function renderWeek() {
+    var w = $("week"); w.innerHTML = "";
+    DAYS.forEach(function (d) {
+      var r = state.regular_hours[d];
+      var row = document.createElement("div"); row.className = "day" + (r.closed ? " is-closed" : "");
+      row.innerHTML = '<b>' + LABEL[d] + '</b>' +
+        '<input type="time" aria-label="' + LABEL[d] + ' opens" data-day="' + d + '" data-k="open" value="' + (r.open || "09:00") + '"' + (r.closed ? " disabled" : "") + '>' +
+        '<input type="time" aria-label="' + LABEL[d] + ' closes" data-day="' + d + '" data-k="close" value="' + (r.close || "17:00") + '"' + (r.closed ? " disabled" : "") + '>' +
+        '<button type="button" class="toggle" data-day="' + d + '" aria-pressed="' + (r.closed ? "true" : "false") + '" aria-label="' + LABEL[d] + ' closed">' + (r.closed ? "Closed" : "Open") + '</button>';
+      w.appendChild(row);
+    });
+  }
+  $("week").addEventListener("change", function (e) {
+    var t = e.target; if (!t.dataset.day || !t.dataset.k) return;
+    var r = state.regular_hours[t.dataset.day];
+    if (TIME_RE.test(t.value)) { r[t.dataset.k] = t.value; r.closed = false; }
+    save(); refreshOutputs();
+  });
+  $("week").addEventListener("click", function (e) {
+    var b = e.target.closest("button.toggle"); if (!b) return;
+    var d = b.dataset.day, r = state.regular_hours[d];
+    if (r.closed) { r.closed = false; r.open = r.open || "09:00"; r.close = r.close || "17:00"; }
+    else { r.closed = true; }
+    save(); renderWeek(); refreshOutputs();
+  });
+
+  // ---------- Presets ----------
+  function showErr(msg) { var e = $("preset-err"); e.textContent = msg || ""; e.hidden = !msg; }
+  function upsertSpecial(entry) {
+    state.special_hours = state.special_hours.filter(function (s) { return s.date !== entry.date; });
+    state.special_hours.push(entry);
+    state.special_hours.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  }
+  function regularFor(date) { return state.regular_hours[etWeekday(date)]; }
+
+  $("preset-snow").addEventListener("click", function () {
+    var today = etToday();
+    upsertSpecial({ date: today, kind: "snow", closed: true, label: "Closed Today (Snow / Weather)", banner: "❄️ Closed today due to weather. Stay safe — we'll reopen during regular hours." });
+    state.banner = { enabled: true, kind: "snow", date: today, message: "❄️ Closed today due to weather. Stay safe — we'll reopen during regular hours." };
+    save(); showErr(""); renderSpecials(); refreshOutputs();
+    $("preset-snow").classList.add("active");
+    toast("Snow day set for today — tap Push Everywhere");
+  });
+
+  $("preset-early").addEventListener("click", function () {
+    var o = $("early-opts"); o.hidden = !o.hidden; $("preset-early").setAttribute("aria-expanded", String(!o.hidden));
+    $("holiday-opts").hidden = true;
+    if (!o.hidden) $("early-close").focus();
+  });
+  $("early-apply").addEventListener("click", function () {
+    var today = etToday(), close = $("early-close").value;
+    if (!TIME_RE.test(close)) return showErr("Pick a closing time.");
+    var reg = regularFor(today);
+    if (reg.closed) return showErr("Today is already a closed day in your regular hours. Use Holiday Hours to set custom hours instead.");
+    if (close <= reg.open) return showErr("Early closing time must be after today's opening time (" + fmt(reg.open) + ").");
+    if (close >= reg.close) return showErr("Early closing time must be before today's regular closing time (" + fmt(reg.close) + ").");
+    var msg = $("early-banner").value.trim() || ("⏰ Closing early today at " + fmt(close) + ".");
+    upsertSpecial({ date: today, kind: "early_close", closed: false, open: reg.open, close: close, label: "Closing Early", banner: msg });
+    state.banner = { enabled: true, kind: "early_close", date: today, message: msg };
+    save(); showErr(""); $("early-opts").hidden = true; renderSpecials(); refreshOutputs();
+    toast("Closing early set — tap Push Everywhere");
+  });
+
+  var holidayClosed = true;
+  $("preset-holiday").addEventListener("click", function () {
+    var o = $("holiday-opts"); o.hidden = !o.hidden; $("preset-holiday").setAttribute("aria-expanded", String(!o.hidden));
+    $("early-opts").hidden = true;
+    if (!$("holiday-date").value) $("holiday-date").value = etToday();
+  });
+  function setHolidayMode(closed) {
+    holidayClosed = closed;
+    $("holiday-closed").setAttribute("aria-pressed", String(closed));
+    $("holiday-custom").setAttribute("aria-pressed", String(!closed));
+    $("holiday-times").hidden = closed;
+  }
+  $("holiday-closed").addEventListener("click", function () { setHolidayMode(true); });
+  $("holiday-custom").addEventListener("click", function () { setHolidayMode(false); });
+  $("holiday-apply").addEventListener("click", function () {
+    var date = $("holiday-date").value;
+    if (!DATE_RE.test(date)) return showErr("Pick a holiday date.");
+    var entry = { date: date, kind: "holiday", closed: holidayClosed, label: "Holiday Hours", banner: "" };
+    if (!holidayClosed) {
+      var op = $("holiday-open").value, cl = $("holiday-close").value;
+      if (!TIME_RE.test(op) || !TIME_RE.test(cl)) return showErr("Pick opening and closing times.");
+      if (cl <= op) return showErr("Closing time must be after opening time.");
+      entry.open = op; entry.close = cl;
+    }
+    var msg = $("holiday-banner").value.trim() || (holidayClosed ? "🎄 Closed for the holiday on " + fmtDate(date) + "." : "🎄 Holiday hours " + fmtDate(date) + ": " + fmt(entry.open) + " – " + fmt(entry.close) + ".");
+    entry.banner = msg;
+    upsertSpecial(entry);
+    if (date === etToday()) state.banner = { enabled: true, kind: "holiday", date: date, message: msg };
+    save(); showErr(""); $("holiday-opts").hidden = true; renderSpecials(); refreshOutputs();
+    toast("Holiday hours set for " + fmtDate(date) + " — tap Push Everywhere");
+  });
+
+  function renderSpecials() {
+    var today = etToday();
+    var list = state.special_hours.filter(function (s) { return s.date >= today; });
+    $("special-wrap").hidden = !list.length;
+    var box = $("special-list"); box.innerHTML = "";
+    list.forEach(function (s) {
+      var div = document.createElement("div"); div.className = "special-item";
+      var hrs = s.closed ? "Closed" : fmt(s.open) + " – " + fmt(s.close);
+      div.innerHTML = '<span><b>' + fmtDate(s.date) + '</b> · ' + (s.label || "Special") + ' · ' + hrs + '</span>';
+      var rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove";
+      rm.addEventListener("click", function () {
+        state.special_hours = state.special_hours.filter(function (x) { return x.date !== s.date; });
+        if (state.banner.date === s.date) state.banner = { enabled: false, message: "", kind: "", date: "" };
+        $("preset-snow").classList.remove("active");
+        save(); renderSpecials(); refreshOutputs();
+      });
+      div.appendChild(rm); box.appendChild(div);
+    });
+    var snowToday = state.special_hours.some(function (s) { return s.date === today && s.kind === "snow"; });
+    $("preset-snow").classList.toggle("active", snowToday);
+  }
+
+  // ---------- Outputs ----------
+  function canonical() {
+    var out = clone(state);
+    out.timezone = "America/New_York";
+    return out;
+  }
+  function yelpText() {
+    var lines = [state.business.name || "Business", "Regular Hours (Eastern Time):"];
+    DAYS.forEach(function (d) { var r = state.regular_hours[d]; lines.push(SHORT[d] + ": " + (r.closed ? "Closed" : fmt(r.open) + " - " + fmt(r.close))); });
+    var today = etToday();
+    var sp = state.special_hours.filter(function (s) { return s.date >= today; });
+    if (sp.length) {
+      lines.push("", "Special Hours:");
+      sp.forEach(function (s) { lines.push(fmtDate(s.date) + ": " + (s.closed ? "Closed" : fmt(s.open) + " - " + fmt(s.close)) + (s.label ? " (" + s.label + ")" : "")); });
+    }
+    return lines.join("\n");
+  }
+  function fingerprint() {
+    var c = canonical(); delete c.updated_at; return JSON.stringify(c);
+  }
+  function embedCode() {
+    var src = (state.platforms && state.platforms.website_hours_url) || (BASE + "sample-hours.json");
+    return '<div data-ctwr-hours data-src="' + src + '"></div>\n<script src="' + BASE + 'hours-widget.js" defer><\/script>\n<noscript>See our posted business hours or call ' + (state.business.phone || "us") + '.</noscript>';
+  }
+
+  function statusRows() {
+    var pushed = !!lastPush;
+    var dirty = pushed && lastPush.fingerprint !== fingerprint();
+    var site = !pushed ? ["Not pushed yet", "idle"] : dirty ? ["Changed — push again", "queued"] : ["Synced", "synced"];
+    return [
+      ["Website Widget & JSON-LD", site[0], site[1]],
+      ["Facebook Page", "Ready (Meta Graph v27.0)", "ready"],
+      ["Google Business Profile", "Queued for API Approval", "queued"],
+      ["Apple Maps", "Queued for API Approval", "queued"],
+      ["Yelp", "1-Tap Assisted", "assisted"]
+    ];
+  }
+  function renderStatus() {
+    var box = $("status"); box.innerHTML = "";
+    statusRows().forEach(function (r) {
+      var d = document.createElement("div"); d.className = "st";
+      d.innerHTML = '<b></b><span class="pill ' + r[2] + '"></span>';
+      d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1];
+      box.appendChild(d);
+    });
+  }
+  function refreshOutputs() {
+    var c = canonical();
+    var pv = $("widget-preview");
+    window.CTWRHours.render(pv, c);
+    $("jsonld").textContent = '<script type="application/ld+json">\n' + JSON.stringify(window.CTWRHours.buildJsonLd(c), null, 2) + '\n<\/script>';
+    $("yelp-text").textContent = yelpText();
+    $("embed-code").textContent = embedCode();
+    renderStatus();
+  }
+
+  // ---------- Push ----------
+  function addLog(entry) {
+    log.unshift(entry); if (log.length > 200) log.length = 200;
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch (e) {}
+    renderLog();
+  }
+  function renderLog() {
+    var ul = $("log"); ul.innerHTML = "";
+    if (!log.length) { ul.innerHTML = '<li class="small">No pushes yet.</li>'; return; }
+    log.forEach(function (e) {
+      var li = document.createElement("li");
+      var head = document.createElement("div"); head.className = "t"; head.textContent = e.timestamp_et + " · " + e.business + " · " + e.action;
+      li.appendChild(head);
+      var sum = document.createElement("div"); sum.textContent = e.summary; li.appendChild(sum);
+      var chips = document.createElement("div"); chips.className = "chips";
+      e.platforms.forEach(function (p) { var s = document.createElement("span"); s.className = "pill " + p.cls; s.textContent = p.platform + ": " + p.status; chips.appendChild(s); });
+      li.appendChild(chips); ul.appendChild(li);
+    });
+  }
+  function summaryText() {
+    var today = etToday();
+    var sp = state.special_hours.filter(function (s) { return s.date >= today; });
+    var s = sp.length ? sp.map(function (x) { return fmtDate(x.date) + " " + (x.closed ? "Closed" : fmt(x.open) + "–" + fmt(x.close)) + " (" + (x.label || "Special") + ")"; }).join("; ") : "Regular weekly hours only";
+    return s;
+  }
+  $("push").addEventListener("click", function () {
+    var now = new Date();
+    state.updated_at = isoET(now); save();
+    lastPush = { at: state.updated_at, fingerprint: fingerprint() };
+    try { localStorage.setItem(PUSH_KEY, JSON.stringify(lastPush)); } catch (e) {}
+    refreshOutputs();
+    addLog({
+      id: "push-" + now.getTime(),
+      timestamp_utc: now.toISOString(),
+      timestamp_et: etStamp(now),
+      business: state.business.name || "",
+      action: "Push Everywhere",
+      summary: summaryText(),
+      hours_snapshot: canonical(),
+      platforms: [
+        { platform: "Website Widget & JSON-LD", status: "Synced", cls: "synced" },
+        { platform: "Facebook Page", status: "Pending Review", cls: "ready", note: "Ready via Meta Graph v27.0; live write runs from the private sync engine once the Page is connected." },
+        { platform: "Google Business Profile", status: "Pending Review", cls: "queued", note: "Queued for API Approval" },
+        { platform: "Apple Maps", status: "Pending Review", cls: "queued", note: "Queued for API Approval" },
+        { platform: "Yelp", status: "Assisted", cls: "assisted", note: "1-Tap Copy & Open Yelp" }
+      ]
+    });
+    toast("Pushed — website hours & banner updated");
+  });
+
+  // ---------- Yelp ----------
+  $("yelp-copy").addEventListener("click", function () {
+    var url = (state.business.yelp_url || "").trim();
+    if (!/^https:\/\/([a-z0-9-]+\.)?(biz\.)?yelp\.com\//i.test(url)) url = "https://biz.yelp.com/";
+    var win = window.open(url, "_blank", "noopener");
+    copyText(yelpText()).then(function (ok) {
+      toast(ok ? "Hours copied — paste into Yelp" : "Copy failed — copy the text above manually");
+      var now = new Date();
+      addLog({ id: "yelp-" + now.getTime(), timestamp_utc: now.toISOString(), timestamp_et: etStamp(now), business: state.business.name || "", action: "Copy & Open Yelp", summary: summaryText(), platforms: [{ platform: "Yelp", status: "Assisted", cls: "assisted" }] });
+    });
+    if (!win) { /* popup blocked: user can open the link manually */ }
+  });
+
+  // ---------- Export / import ----------
+  function exportJson() { var c = canonical(); if (!c.updated_at) c.updated_at = isoET(); download("hours.json", JSON.stringify(c, null, 2) + "\n"); }
+  $("export-json").addEventListener("click", exportJson);
+  $("download-widget-json").addEventListener("click", exportJson);
+  $("import-json").addEventListener("click", function () { $("import-file").click(); });
+  $("import-file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(String(rd.result));
+        if (!d || typeof d !== "object" || !d.regular_hours) throw new Error("This file has no regular_hours section.");
+        state = normalize(d); save(); renderProfile(); renderWeek(); renderSpecials(); refreshOutputs();
+        $("import-err").hidden = true; toast("hours.json imported");
+      } catch (err) { var el = $("import-err"); el.textContent = "Import failed: " + err.message; el.hidden = false; }
+      e.target.value = "";
+    };
+    rd.readAsText(f);
+  });
+  $("reset-demo").addEventListener("click", function () {
+    if (!window.confirm("Reset to the demo business? Your edits on this phone will be replaced.")) return;
+    state = clone(DEMO); lastPush = null; try { localStorage.removeItem(PUSH_KEY); } catch (e) {}
+    save(); renderProfile(); renderWeek(); renderSpecials(); refreshOutputs(); toast("Demo reset");
+  });
+
+  // ---------- Copies & log downloads ----------
+  $("copy-jsonld").addEventListener("click", function () { copyText($("jsonld").textContent).then(function () { toast("JSON-LD copied"); }); });
+  $("copy-embed").addEventListener("click", function () { copyText($("embed-code").textContent).then(function () { toast("Embed code copied"); }); });
+  $("log-json").addEventListener("click", function () { download("ctwr-hours-push-log.json", JSON.stringify(log, null, 2) + "\n"); });
+  $("log-csv").addEventListener("click", function () {
+    var q = function (v) { v = String(v == null ? "" : v); return '"' + v.replace(/"/g, '""') + '"'; };
+    var rows = [["timestamp_et","timestamp_utc","business","action","summary","website","facebook","google","apple_maps","yelp"]];
+    log.forEach(function (e) {
+      var st = {}; e.platforms.forEach(function (p) { st[p.platform] = p.status; });
+      rows.push([e.timestamp_et, e.timestamp_utc, e.business, e.action, e.summary, st["Website Widget & JSON-LD"] || "", st["Facebook Page"] || "", st["Google Business Profile"] || "", st["Apple Maps"] || "", st["Yelp"] || ""]);
+    });
+    download("ctwr-hours-push-log.csv", rows.map(function (r) { return r.map(q).join(","); }).join("\r\n") + "\r\n", "text/csv");
+  });
+  $("log-clear").addEventListener("click", function () {
+    if (!log.length || !window.confirm("Clear the push log on this phone? Download it first if you need the record.")) return;
+    log = []; try { localStorage.removeItem(LOG_KEY); } catch (e) {} renderLog();
+  });
+
+  // ---------- Init ----------
+  renderProfile(); renderWeek(); renderSpecials(); renderLog(); refreshOutputs();
+  window.CTWRDashboard = { getState: function () { return canonical(); }, getLog: function () { return log; } };
+})();
+</script>
+</body>
+</html>

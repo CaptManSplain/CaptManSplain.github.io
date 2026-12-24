@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — CT Web Rescue Business Hours Dashboard</title>
+<meta name="description" content="How the CT Web Rescue Business Hours Dashboard accesses and protects business listing data.">
+<meta name="theme-color" content="#0B1220">
+<link rel="canonical" href="https://ctwebrescue.com/hours/privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Copyright (c) 2026 Thomas Coady / CT Web Rescue. All Rights Reserved. -->
+<style>
+:root{--bg:#0B1220;--card:#121B2E;--line:#22304A;--ink:#F3F6FB;--muted:#A9B4C7;--accent:#F5B301;--accent2:#2DD4BF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--accent2)}header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mark{width:36px;height:36px;border-radius:9px;border:2px solid var(--accent);display:grid;place-items:center;font-weight:900;color:var(--accent);font-size:15px}
+main{max-width:760px;margin:0 auto;padding:18px 16px}h1{font-size:26px;line-height:1.2;margin:4px 0 6px}h2{font-size:19px;margin:22px 0 6px;color:var(--accent)}
+.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+footer{max-width:760px;margin:0 auto;padding:10px 16px 30px;color:var(--muted);font-size:13px}footer nav{display:flex;flex-wrap:wrap;gap:12px}
+button.print{font:inherit;font-weight:800;background:var(--accent);color:#0B1220;border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.sig div{border-top:1px solid var(--muted);padding-top:6px;font-size:14px;margin-top:34px}
+@media (max-width:480px){.sig{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}a{color:#000}.card{background:#fff;border-color:#999}h2{color:#000}.muted,footer{color:#333}.noprint,header{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<header><div class="mark" aria-hidden="true">CW</div><div><b>CT Web Rescue</b><br><span class="muted" style="font-size:12px">Business Hours Dashboard</span></div></header>
+<main>
+
+<h1>Privacy Policy</h1>
+<p class="muted">CT Web Rescue Business Hours Dashboard · Effective December 24, 2026</p>
+<p>CT Web Rescue ("we", operated by Tom Coady, Eastern Connecticut) provides a business hours dashboard that lets local businesses update their own hours on their website and on the business listings they authorize us to manage. This policy explains what we access, why, and how it is protected.</p>
+
+<h2>1. Information we handle</h2>
+<ul>
+<li><b>Business listing details</b> you ask us to update: regular hours, special/holiday/snow hours, and the listing identifiers needed to make those updates.</li>
+<li><b>Authorization tokens</b> issued by Google, Meta (Facebook), or Apple when a business owner or manager approves access through that platform's official sign-in (OAuth) or partner delegation.</li>
+<li><b>Contact details</b> you give us directly, such as your name, business name, email, and phone, to set up and support the service.</li>
+<li><b>Sync activity records</b>: timestamps and results of each hours update (for example Synced, Pending Review, Assisted), kept as an audit trail.</li>
+</ul>
+<p>The dashboard demo at <a href="/hours/">ctwebrescue.com/hours/</a> stores what you type only in your own browser (localStorage). It is not sent to our servers.</p>
+
+<h2>2. OAuth-only access — no client passwords</h2>
+<p>We connect to Google Business Profile, Facebook Pages, and Apple Business only through each platform's official authorization (OAuth) or partner delegation flow. <b>We never ask for, receive, or store your Google, Facebook, Apple, or Yelp passwords.</b> You approve access on the platform's own screen and can see exactly what is being granted.</p>
+
+<h2>3. Least-privilege scopes</h2>
+<p>We request only the permissions needed to read and update business hours and basic listing details, such as Meta's <code>pages_manage_metadata</code> permission for Pages you manage and the Google Business Profile management scope (<code>https://www.googleapis.com/auth/business.manage</code>). We do not request access to personal messages, friends, contacts, or advertising accounts.</p>
+
+<h2>4. How tokens are protected</h2>
+<ul>
+<li>Tokens are stored <b>encrypted</b> in server-side secret storage (for example encrypted GitHub Actions secrets or encrypted Cloudflare Worker storage).</li>
+<li>Tokens are never placed in website code, browser storage, public repositories, or logs.</li>
+<li>Access is limited to the CT Web Rescue systems and operator that run the sync.</li>
+</ul>
+
+<h2>5. How we use information</h2>
+<p>Only to update the hours and listing details you direct, to show sync status, to check for mismatches between listings, and to support you. We do not sell personal information, and we do not use platform data for advertising.</p>
+
+<h2>6. Yelp</h2>
+<p>We do not write to Yelp automatically and we do not scrape Yelp. For Yelp, the dashboard prepares your formatted hours so you can copy them and paste them into Yelp for Business yourself (1-Tap Assisted Yelp).</p>
+
+<h2>7. Sharing</h2>
+<p>We share listing updates only with the platforms you authorized (Google, Meta, Apple) so the update can be applied, and with service providers that host our systems under confidentiality obligations. We may disclose information if required by law.</p>
+
+<h2>8. Revoking access (1-click revoke)</h2>
+<p>You can disconnect CT Web Rescue at any time from the platform itself:</p>
+<ul>
+<li>Google: <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>, or remove CT Web Rescue as a manager in your Business Profile.</li>
+<li>Facebook: Settings &amp; privacy → Settings → Business integrations (or Apps and websites), then remove CT Web Rescue.</li>
+<li>Apple Business: remove the partner delegation from your organization or location.</li>
+</ul>
+<p>You can also email <a href="mailto:Tom@ctwebrescue.com">Tom@ctwebrescue.com</a> and we will revoke and delete stored tokens.</p>
+
+<h2>9. Retention and cancellation</h2>
+<p>When you cancel the service or revoke access, we delete stored authorization tokens and connection credentials <b>within 48 hours</b>. Sync activity records may be kept for up to 12 months as a record of changes made on your behalf, unless you ask us to delete them sooner.</p>
+
+<h2>10. Deleting your data</h2>
+<p>See our <a href="/hours/data-deletion/">Data Deletion instructions</a>, or email <a href="mailto:Tom@ctwebrescue.com">Tom@ctwebrescue.com</a>. We complete deletion requests within 48 hours.</p>
+
+<h2>11. Children</h2>
+<p>This is a business service and is not directed to children under 13.</p>
+
+<h2>12. Changes</h2>
+<p>If we change this policy, we will update the effective date above.</p>
+
+<h2>13. Contact</h2>
+<p>CT Web Rescue · Tom Coady · <a href="mailto:Tom@ctwebrescue.com">Tom@ctwebrescue.com</a> · <a href="https://ctwebrescue.com/">ctwebrescue.com</a></p>
+
+</main>
+<footer>
+<nav aria-label="Legal"><a href="/hours/">Hours Dashboard</a><a href="/hours/privacy/">Privacy Policy</a><a href="/hours/data-deletion/">Data Deletion</a><a href="/hours/addendum/">Listing Authorization Addendum</a><a href="/">CT Web Rescue</a></nav>
+<div>© 2026 Thomas Coady / CT Web Rescue. All Rights Reserved.</div>
+</footer>
+</body>
+</html>
