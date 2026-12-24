@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Context Diet / SpecSlice — Offline Token-Bloat Auditor &amp; Context Slicer for AI Workflows</title>
-<meta name="description" content="Trim bloated AI context before you pay for it. 100% offline Python token auditor and SpecSlice compressor with light, balanced, and strict token-budget modes, Markdown or XML context packs, and a local dashboard. Try the free browser-local demo.">
-<link rel="canonical" href="https://ctwebrescue.com/context-diet/">
+<title>TokenTrim — Offline Token-Bloat Auditor &amp; Context Slicer for AI Workflows</title>
+<meta name="description" content="Trim bloated AI context before you pay for it. 100% offline Python token auditor and TokenTrim compressor with light, balanced, and strict token-budget modes, Markdown or XML context packs, and a local dashboard. Try the free browser-local demo.">
+<link rel="canonical" href="https://ctwebrescue.com/tokentrim/">
 <link rel="icon" href="/favicon.svg">
 <style>
 :root{--navy:#1F3A5F;--orange:#E07A1F;--bg:#F6F7F9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#d9dde3;--green:#1f7a3a;--red:#b42318;--amber:#b54708}
@@ -70,7 +70,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 <header>
   <div class="wrap">
     <div class="eyebrow">100% offline · zero pip installs · one-time purchase · Mac &amp; Windows</div>
-    <h1>Context Diet / SpecSlice: trim bloated AI context before you pay for it</h1>
+    <h1>TokenTrim: trim bloated AI context before you pay for it</h1>
     <p class="lead">A zero-dependency local token-bloat auditor and context slicer for AI coding and document workflows. Scans folders and repos, finds duplicate boilerplate, lockfile noise, and log spam, then compresses everything into a clean Markdown or XML context pack that fits your token budget.</p>
     <div class="row">
       <a class="btn" href="#demo">Try Browser-Local Slicer Demo</a>
@@ -81,7 +81,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 
 <main class="wrap">
   <section id="demo">
-    <h2>Interactive Context Diet &amp; SpecSlice Demo <span class="pill">100% Browser-Local · Zero Network Calls</span></h2>
+    <h2>Interactive TokenTrim &amp; TokenTrim Demo <span class="pill">100% Browser-Local · Zero Network Calls</span></h2>
     <div class="card">
       <p class="muted small" style="margin-top:0">Load the bloated sample spec &amp; repo, or paste any text or code. Then switch diet modes and token budgets to see the live before/after savings. Nothing leaves your browser.</p>
       <div class="row">
@@ -139,7 +139,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
           <div class="small" id="beforeMeta">tokens · paste or load a sample</div>
         </div>
         <div class="sim-box good">
-          <div class="small muted"><b>AFTER</b> (SpecSlice pack)</div>
+          <div class="small muted"><b>AFTER</b> (TokenTrim pack)</div>
           <div class="big-num green" id="afterTok">0</div>
           <div class="small" id="afterMeta">tokens</div>
           <div class="bar green"><div id="afterBar" style="width:0%"></div></div>
@@ -160,10 +160,10 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
   </section>
 
   <section>
-    <h2>What Context Diet Does</h2>
+    <h2>What TokenTrim Does</h2>
     <div class="grid">
       <div class="card"><h3>Token &amp; Cost Audit</h3><p class="small muted">Scans folders, repos, or file sets, respects <code>.gitignore</code>, and skips <code>node_modules</code>, <code>.git</code>, lockfiles, binaries, and minified bundles. Shows top bloat files, duplicate blocks, and USD savings.</p></div>
-      <div class="card"><h3>Three SpecSlice Modes</h3><p class="small muted"><b>Light</b> strips whitespace, duplicates, and log noise. <b>Balanced</b> keeps headings, key paragraphs, and function/class signatures with docstrings. <b>Strict</b> hard-fits an exact 4k–128k token budget by priority.</p></div>
+      <div class="card"><h3>Three TokenTrim Modes</h3><p class="small muted"><b>Light</b> strips whitespace, duplicates, and log noise. <b>Balanced</b> keeps headings, key paragraphs, and function/class signatures with docstrings. <b>Strict</b> hard-fits an exact 4k–128k token budget by priority.</p></div>
       <div class="card"><h3>Clean Context Packs</h3><p class="small muted">Outputs a Markdown prompt pack or a Claude/Cursor XML <code>&lt;context_pack&gt;</code> with an auto-generated file and line index.</p></div>
       <div class="card"><h3>Local Dashboard</h3><p class="small muted">Runs at <code>http://127.0.0.1:8790</code> with diet mode and budget controls, a live savings meter, and one-click copy/export. 1-click Mac and Windows launchers included.</p></div>
     </div>
@@ -179,7 +179,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
         <ul class="small">
           <li>Folder/repo scanner with <code>.gitignore</code> support and bloat auto-skip</li>
           <li>Token &amp; API cost auditor with duplicate detector and GPT/Claude/Grok savings</li>
-          <li>SpecSlice <code>light</code>, <code>balanced</code>, and <code>strict</code> budget modes</li>
+          <li>TokenTrim <code>light</code>, <code>balanced</code>, and <code>strict</code> budget modes</li>
           <li>Markdown and XML <code>&lt;context_pack&gt;</code> output with file/line index</li>
           <li>Local dashboard at <code>127.0.0.1:8790</code></li>
           <li>1-click Mac &amp; Windows launchers + offline self-test</li>
@@ -209,7 +209,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
         <tbody>
           <tr><td>Folder/repo scanner, .gitignore, bloat auto-skip</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
           <tr><td>Token &amp; cost audit, duplicate detector, top bloat files</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
-          <tr><td>Light / Balanced / Strict SpecSlice modes</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Light / Balanced / Strict TokenTrim modes</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
           <tr><td>Markdown &amp; XML context packs with file/line index</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
           <tr><td>Local dashboard + Mac/Windows launchers + self-test</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
           <tr><td>Query-targeted BM25/TF-IDF slicer</td><td class="c">—</td><td class="c">&#10003;</td></tr>
@@ -245,7 +245,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 
 <footer>
   <div class="wrap">
-    Context Diet / SpecSlice · Built by <a href="/">CT Web Rescue</a> · 100% Offline · One-Time Purchase
+    TokenTrim · Built by <a href="/">CT Web Rescue</a> · 100% Offline · One-Time Purchase
   </div>
 </footer>
 
@@ -516,7 +516,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
     const groups = [];
     blocks.forEach(b => { if (groups.length && groups[groups.length - 1].file === b.file) groups[groups.length - 1].blocks.push(b); else groups.push({file: b.file, blocks: [b]}); });
     if (fmt === "xml") {
-      const out = ['<context_pack generator="Context Diet / SpecSlice demo" mode="' + m + '"' + bud + ">", "  <index>"];
+      const out = ['<context_pack generator="TokenTrim demo" mode="' + m + '"' + bud + ">", "  <index>"];
       index.forEach(e => out.push('    <file path="' + escAttr(e.file) + '" lines="' + e.ranges.join(", ") + '" />'));
       out.push("  </index>");
       groups.forEach(g => { out.push('  <document path="' + escAttr(g.file) + '" lines="' + g.blocks.map(rng).join(", ") + '">'); out.push(escXml(g.blocks.map(b => b.text).join("\n\n"))); out.push("  </document>"); });
@@ -524,7 +524,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
       return out.join("\n") + "\n";
     }
     const fence = BT + BT + BT;
-    const out = ["# Context Diet Pack", "", "_Generated by Context Diet / SpecSlice demo · mode: " + m + (budget ? " · budget=" + budget : "") + "_", "", "## Index", ""];
+    const out = ["# TokenTrim Pack", "", "_Generated by TokenTrim demo · mode: " + m + (budget ? " · budget=" + budget : "") + "_", "", "## Index", ""];
     index.forEach(e => out.push("- " + BT + e.file + BT + " — " + e.ranges.join(", ")));
     out.push("");
     groups.forEach(g => {
