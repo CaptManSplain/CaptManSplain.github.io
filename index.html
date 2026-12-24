@@ -152,13 +152,24 @@
     body{padding-bottom:84px}
     footer{padding-bottom:28px}
   }
+
+  .cb-form{max-width:520px;margin:18px auto 0;text-align:left;display:grid;gap:12px}
+  .cb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.cb-row{grid-template-columns:1fr}}
+  .cb-form label{display:block;font-size:13px;font-weight:700;color:#CBD5E1;margin-bottom:4px}
+  .cb-form input,.cb-form select,.cb-form textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #334155;background:#0F172A;color:#F8FAFC;font:inherit;font-size:15px}
+  .cb-form input:focus,.cb-form select:focus,.cb-form textarea:focus{outline:2px solid #F5B301;border-color:#F5B301}
+  .cb-notice{font-size:13px;color:#FDE68A;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.35);border-radius:10px;padding:10px 12px;margin:12px auto 0;max-width:520px;text-align:left}
+  .cb-status{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:14px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.4);color:#CCFBF1}
+  .cb-err{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;font-size:13px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.45);color:#FECACA}
+  .live-only{display:none}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="CT Web Rescue, operated by Tom Coady, home"><svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0B1220"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#F5B301" stroke-width="2.5"/><g transform="translate(8.319 40.752) scale(0.01309 -0.01309)"><path d="M767.599853515625 -24Q563.8798828125 -24 401.6597900390625 67.2799072265625Q239.439697265625 158.559814453125 145.7196044921875 330.539794921875Q51.99951171875 502.519775390625 51.99951171875 744Q51.99951171875 987.480224609375 145.599609375 1159.8402099609375Q239.19970703125 1332.2001953125 401.539794921875 1423.10009765625Q563.8798828125 1514 767.599853515625 1514Q904.360107421875 1514 1020.1602783203125 1473.679931640625Q1135.96044921875 1433.35986328125 1224.300537109375 1358.8797607421875Q1312.640625 1284.399658203125 1368.5406494140625 1179.99951171875Q1424.440673828125 1075.599365234375 1440.880615234375 947.19921875H1078.2783203125Q1067.118408203125 1006.9189453125 1040.6585693359375 1053.958740234375Q1014.19873046875 1100.99853515625 974.9189453125 1133.4783935546875Q935.63916015625 1165.958251953125 884.8994140625 1183.0181884765625Q834.15966796875 1200.078125 773.679931640625 1200.078125Q659.240478515625 1200.078125 579.0609130859375 1145.2384033203125Q498.88134765625 1090.398681640625 456.6416015625 988.339111328125Q414.40185546875 886.279541015625 414.40185546875 744Q414.40185546875 602.720458984375 456.2615966796875 501.160888671875Q498.121337890625 399.601318359375 578.680908203125 344.7615966796875Q659.240478515625 289.921875 773.679931640625 289.921875Q834.15966796875 289.921875 884.3994140625 306.601806640625Q934.63916015625 323.28173828125 973.9189453125 356.0216064453125Q1013.19873046875 388.761474609375 1039.778564453125 435.30126953125Q1066.3583984375 481.841064453125 1078.518310546875 540.80078125H1440.880615234375Q1423.920654296875 412.640625 1368.2806396484375 308.6204833984375Q1312.640625 204.600341796875 1223.9205322265625 130.240234375Q1135.200439453125 55.880126953125 1019.7802734375 15.9400634765625Q904.360107421875 -24 767.599853515625 -24Z" transform="translate(0 0)" fill="#F5B301"/><path d="M402.439697265625 0 4.7998046875 1490H392.00244140625L540.28125 827.5234375Q562.3212890625 727.403076171875 581.601318359375 626.9027099609375Q600.88134765625 526.40234375 619.5413818359375 426.281982421875Q638.201416015625 326.16162109375 655.241455078125 225.28125H577.24072265625Q596.80078125 326.16162109375 616.600830078125 426.281982421875Q636.40087890625 526.40234375 657.700927734375 626.9027099609375Q679.0009765625 727.403076171875 702.56103515625 827.5234375L861.919921875 1490H1218.8818359375L1377.7607421875 827.5234375Q1401.32080078125 727.403076171875 1422.7408447265625 626.9027099609375Q1444.160888671875 526.40234375 1464.0809326171875 426.281982421875Q1484.0009765625 326.16162109375 1503.56103515625 225.28125H1424.080322265625Q1442.120361328125 326.16162109375 1460.400390625 426.281982421875Q1478.680419921875 526.40234375 1498.5804443359375 626.9027099609375Q1518.48046875 727.403076171875 1539.5205078125 827.5234375L1688.3193359375 1490H2076.001953125L1677.882080078125 0H1280.15966796875L1089.08056640625 753.27734375Q1068.16064453125 838.0771484375 1045.66064453125 950.2373046875Q1023.16064453125 1062.3974609375 989.240478515625 1214.078125H1091.081298828125Q1057.1611328125 1062.3974609375 1035.1611328125 950.2373046875Q1013.1611328125 838.0771484375 991.481201171875 753.27734375L800.64208984375 0Z" transform="translate(1490 0)" fill="#2DD4BF"/></g><rect x="10" y="51" width="44" height="3" rx="1.5" fill="#F5B301" opacity=".55"/></svg><span class="brand-txt">CT Web Rescue<span class="by">by Tom Coady</span></span></a>
-    <a class="mini" href="tel:4754502079">📞 (475) 450-2079</a>
+    <a id="hdr-cta" class="mini" href="#book-call">📅 Book a 15-Min Call</a>
   </div>
 </header>
 
@@ -168,7 +179,7 @@
     <h1>Websites that work on phones. Calls that never go cold.</h1>
     <p class="lead">CT Web Rescue helps local businesses across Eastern Connecticut turn outdated, broken, or missing websites into fast, mobile-friendly sites, and set up automatic text-backs so a missed call doesn't become a lost customer.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="tel:4754502079">📅 Book a 15-Min Call</a>
+      <a class="btn btn-primary" href="#book-call">📅 Book a 15-Min Call</a>
       <a class="btn btn-text" href="sms:4754502079">💬 Text Us</a>
       <a class="btn btn-outline" href="mailto:tom@ctwebrescue.com?subject=Website%20Rescue%20%E2%80%93%2015-Min%20Call">✉️ Email Us</a>
     </div>
@@ -276,16 +287,61 @@
     </div>
   </section>
 
-  <section>
+  <section id="book-call">
     <div class="contact">
-      <h2>Book a 15-Min Call</h2>
-      <p class="sub">Call, text, or email and we'll find a time that works.</p>
-      <div class="line">📞 <a href="tel:4754502079">(475) 450-2079</a></div>
-      <div class="line">✉️ <a href="mailto:tom@ctwebrescue.com">tom@ctwebrescue.com</a></div>
-      <div class="cta" style="margin-top:18px">
-        <a class="btn btn-primary" href="tel:4754502079">Call Us</a>
-        <a class="btn btn-text" href="sms:4754502079">Text Us</a>
-        <a class="btn btn-outline" href="mailto:tom@ctwebrescue.com?subject=Website%20Rescue%20%E2%80%93%2015-Min%20Call">Send an Email</a>
+      <h2>Request a 15-Min Callback</h2>
+      <p id="cb-sub" class="sub">Pick a date and time window below and I'll confirm your callback.</p>
+      <div id="cb-notice" class="cb-notice"></div>
+      <form id="callback-form" class="cb-form" novalidate>
+        <div class="cb-row">
+          <div>
+            <label for="cb-name">Your Name *</label>
+            <input id="cb-name" name="name" type="text" required placeholder="Jane Smith" autocomplete="name">
+          </div>
+          <div>
+            <label for="cb-biz">Business Name *</label>
+            <input id="cb-biz" name="business" type="text" required placeholder="Smith Flooring LLC" autocomplete="organization">
+          </div>
+        </div>
+        <div class="cb-row">
+          <div>
+            <label for="cb-phone">Callback Phone *</label>
+            <input id="cb-phone" name="phone" type="tel" required placeholder="(860) 555-0199" autocomplete="tel">
+          </div>
+          <div>
+            <label for="cb-date">Preferred Date *</label>
+            <input id="cb-date" name="date" type="date" required>
+          </div>
+        </div>
+        <div class="cb-row">
+          <div>
+            <label for="cb-window">Time Window (Eastern) *</label>
+            <select id="cb-window" name="window" required>
+              <option value="Morning (8:00 AM – 11:00 AM ET)">Morning (8:00 AM – 11:00 AM ET)</option>
+              <option value="Midday (11:00 AM – 2:00 PM ET)">Midday (11:00 AM – 2:00 PM ET)</option>
+              <option value="Afternoon (2:00 PM – 5:00 PM ET)">Afternoon (2:00 PM – 5:00 PM ET)</option>
+              <option value="Evening (5:00 PM – 7:00 PM ET)">Evening (5:00 PM – 7:00 PM ET)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cb-site">Website (optional)</label>
+            <input id="cb-site" name="website" type="text" placeholder="yourbusiness.com">
+          </div>
+        </div>
+        <div>
+          <label for="cb-notes">What should we look at? (optional)</label>
+          <textarea id="cb-notes" name="notes" rows="2" placeholder="Broken site, need a mobile page, missed-call text-back, etc."></textarea>
+        </div>
+        <div id="cb-err" class="cb-err" role="alert"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;border:none;cursor:pointer">📅 Request 15-Min Callback</button>
+        <div id="cb-status" class="cb-status" role="status"></div>
+      </form>
+      <div class="line" style="margin-top:18px">✉️ <a href="mailto:tom@ctwebrescue.com">tom@ctwebrescue.com</a></div>
+      <div class="line live-only" id="live-phone-line">📞 <a href="tel:4754502079">(475) 450-2079</a></div>
+      <div class="cta" style="margin-top:14px">
+        <a class="btn btn-primary live-only" id="live-call-btn" href="tel:4754502079">📞 Call Now</a>
+        <a class="btn btn-text" href="sms:4754502079">💬 Text Us</a>
+        <a class="btn btn-outline" href="mailto:tom@ctwebrescue.com?subject=Website%20Rescue%20%E2%80%93%2015-Min%20Call">✉️ Send an Email</a>
       </div>
     </div>
   </section>
@@ -296,9 +352,106 @@
 </footer>
 
 <nav class="mbar" aria-label="Quick contact">
-  <a class="m-call" href="tel:4754502079">📞 Call</a>
+  <a id="mbar-call" class="m-call" href="#book-call">📅 Book Call</a>
   <a class="m-text" href="sms:4754502079">💬 Text</a>
   <a class="m-mail" href="mailto:tom@ctwebrescue.com?subject=Website%20Rescue%20%E2%80%93%2015-Min%20Call">✉️ Email</a>
 </nav>
+
+<script>
+(function () {
+  // Flip FIRST_SALE_COMPLETED to true once Tom's first client payment is received
+  // to remove the 4-day advance notice window and allow immediate booking & live calls.
+  var FIRST_SALE_COMPLETED = false;
+  var ADVANCE_NOTICE_DAYS = FIRST_SALE_COMPLETED ? 0 : 4;
+
+  function toISODate(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function formatPrettyDate(iso) {
+    var parts = iso.split('-');
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  var now = new Date();
+  var minDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ADVANCE_NOTICE_DAYS);
+  var minISO = toISODate(minDateObj);
+
+  var dateInput = document.getElementById('cb-date');
+  var noticeEl = document.getElementById('cb-notice');
+  var subEl = document.getElementById('cb-sub');
+  var hdrCta = document.getElementById('hdr-cta');
+  var mbarCall = document.getElementById('mbar-call');
+  var livePhoneLine = document.getElementById('live-phone-line');
+  var liveCallBtn = document.getElementById('live-call-btn');
+
+  dateInput.min = minISO;
+  dateInput.value = minISO;
+
+  if (FIRST_SALE_COMPLETED) {
+    noticeEl.style.display = 'none';
+    subEl.textContent = 'Book any day — including today — or call directly.';
+    hdrCta.href = 'tel:4754502079';
+    hdrCta.textContent = '📞 (475) 450-2079';
+    mbarCall.href = 'tel:4754502079';
+    mbarCall.textContent = '📞 Call';
+    livePhoneLine.style.display = 'block';
+    liveCallBtn.style.display = 'inline-flex';
+  } else {
+    noticeEl.textContent = 'Scheduling note: Calls are booked at least 4 days in advance (earliest available: ' + formatPrettyDate(minISO) + ') so I can review your business and prepare a free preview before we talk.';
+  }
+
+  var form = document.getElementById('callback-form');
+  var errEl = document.getElementById('cb-err');
+  var statusEl = document.getElementById('cb-status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errEl.style.display = 'none';
+    statusEl.style.display = 'none';
+
+    var name = document.getElementById('cb-name').value.trim();
+    var biz = document.getElementById('cb-biz').value.trim();
+    var phone = document.getElementById('cb-phone').value.trim();
+    var dateVal = dateInput.value;
+    var win = document.getElementById('cb-window').value;
+    var site = document.getElementById('cb-site').value.trim();
+    var notes = document.getElementById('cb-notes').value.trim();
+
+    if (!name || !biz || !phone || !dateVal) {
+      errEl.textContent = 'Please fill in your name, business name, callback phone, and preferred date.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    if (!FIRST_SALE_COMPLETED && dateVal < minISO) {
+      errEl.textContent = 'Please choose a date on or after ' + formatPrettyDate(minISO) + ' (4-day advance notice window).';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    var subject = '15-Min Callback Request — ' + biz + ' (' + formatPrettyDate(dateVal) + ')';
+    var bodyLines = [
+      'Name: ' + name,
+      'Business: ' + biz,
+      'Callback Phone: ' + phone,
+      'Preferred Date: ' + formatPrettyDate(dateVal),
+      'Time Window: ' + win
+    ];
+    if (site) bodyLines.push('Website: ' + site);
+    if (notes) bodyLines.push('Notes: ' + notes);
+    var bodyText = bodyLines.join('\n');
+
+    var mailtoUrl = 'mailto:tom@ctwebrescue.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+    statusEl.innerHTML = '<b>Callback request ready for ' + formatPrettyDate(dateVal) + ' (' + win + ').</b><br>Your email app should open with this request pre-filled to <b>tom@ctwebrescue.com</b>. If it did not open, <a href="' + mailtoUrl + '" style="color:#F5B301;text-decoration:underline">tap here to send it</a>.';
+    statusEl.style.display = 'block';
+    window.location.href = mailtoUrl;
+  });
+})();
+</script>
 </body>
 </html>
