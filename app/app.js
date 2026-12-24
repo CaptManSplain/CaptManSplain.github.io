@@ -142,7 +142,9 @@ function notesMarkdown(list, transcript) {
 }
 function PocketDesk(root) {
   const st = load("pocketdesk", { transcript: "", result: null });
-  root.innerHTML = `<div class="card">
+  root.innerHTML = `<div class="tabs pdmodes" id="pdModes" role="tablist"><button data-pdmode="walkie" role="tab">📻 Walkie Mode (Hold-to-Talk)</button><button data-pdmode="standard" role="tab">🎙️ Standard Capture</button></div>
+  <div id="pdWalkie"></div>
+  <div id="pdStandard"><div class="card">
     <h2>🎙️ PocketDesk <span class="pill">1-Tap Voice-to-Action</span></h2>
     <p class="sub">Tap the mic (or type) and ramble. PocketDesk splits it into notes, calendar events, reminders and a bot action queue — all on this device. Records only while you tap; nothing is stored in the background. For your own dictation only.</p>
     <button id="emMic" class="mic" aria-label="Push to talk">🎙️</button>
@@ -152,7 +154,7 @@ function PocketDesk(root) {
     <div class="row"><button class="btn" id="emParse">Split into actions</button><button class="btn ghost" id="emSample">Try sample</button><button class="btn ghost" id="emClear">Clear</button></div>
   </div>
   <div id="emOut"></div>
-  <div class="pack"><span>Want the full desktop/CLI pack? PocketDesk is new — see the Handtrue storefront.</span><a class="btn sm" href="${GUM}" target="_blank" rel="noopener">Handtrue on Gumroad →</a></div>`;
+  <div class="pack"><span>Want the full desktop/CLI pack? PocketDesk is new — see the Handtrue storefront.</span><a class="btn sm" href="${GUM}" target="_blank" rel="noopener">Handtrue on Gumroad →</a></div></div>`;
   const ta = $("#emText", root); ta.value = st.transcript || "";
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let rec = null, listening = false;
@@ -203,6 +205,187 @@ function PocketDesk(root) {
     $$("[data-del]", out).forEach((b) => b.onclick = () => { const [k, id] = b.dataset.del.split(":"); r[k] = r[k].filter((x) => x.id !== id); save("pocketdesk", { transcript: text, result: r }); render(r, text); });
   }
   if (st.result) render(st.result, st.transcript);
+  setupPocketDeskModes(root, (text, result) => { ta.value = text; save("pocketdesk", { transcript: text, result }); render(result, text); });
+}
+
+
+/* =========================================================
+   PocketDesk — Walkie Mode (Hold-to-Talk). Media audio only; no WebRTC / call mode.
+   ========================================================= */
+function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
+function walkieConfirm(r) {
+  const parts = [[r.notes.length, "note"], [r.events.length, "calendar invite"], [r.reminders.length, "reminder"], [r.bot.length, "bot task"]].filter((x) => x[0] > 0).map((x) => plural(x[0], x[1]));
+  if (!parts.length) return "Got it — saved your message, but found no notes, calendar invites, reminders, or bot tasks.";
+  return "Got it — logged " + parts.slice(0, -1).join(", ") + ", and " + parts[parts.length - 1] + ".";
+}
+function botInboxJSON(text, r, source, extra) {
+  return JSON.stringify(Object.assign({ source: "Handtrue PocketDesk", input_source: source || "typed_fallback", created: new Date().toISOString(), transcript: text,
+    tasks: r.bot.map((b) => ({ id: b.id, action: b.action, text: b.text, due: b.when, status: "pending", input_source: source || "typed_fallback" })) }, extra || {}), null, 2);
+}
+let walkieAudio = null;
+function walkieChirp(kind, muted) {
+  if (muted) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    walkieAudio = walkieAudio || new AC(); if (walkieAudio.state === "suspended") walkieAudio.resume();
+    const ctx = walkieAudio, t = ctx.currentTime;
+    const seq = kind === "start" ? [[880, 0], [1320, 0.07]] : [[1320, 0], [880, 0.07]];
+    seq.forEach(([f, off]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "square"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + off); g.gain.exponentialRampToValueAtTime(0.08, t + off + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.065);
+      o.connect(g); g.connect(ctx.destination); o.start(t + off); o.stop(t + off + 0.07);
+    });
+  } catch (e) { /* audio optional */ }
+}
+function speakMedia(text) {
+  if (!("speechSynthesis" in window)) return false;
+  try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = navigator.language || "en-US"; u.rate = 1.05; window.speechSynthesis.speak(u); return true; } catch (e) { return false; }
+}
+function setupPocketDeskModes(root, showInStandard) {
+  const prefs = load("pocketdesk.walkie.prefs", { mode: "walkie", chirp: true, voice: true, webhookOn: false, webhookUrl: "" });
+  let log = load("pocketdesk.walkie.log", []);
+  const modes = $("#pdModes", root), walkieEl = $("#pdWalkie", root), stdEl = $("#pdStandard", root);
+  function setMode(m) {
+    prefs.mode = m; save("pocketdesk.walkie.prefs", prefs);
+    walkieEl.hidden = m !== "walkie"; stdEl.hidden = m !== "standard";
+    $$("[data-pdmode]", modes).forEach((b) => { b.classList.toggle("active", b.dataset.pdmode === m); b.setAttribute("aria-selected", b.dataset.pdmode === m); });
+  }
+  $$("[data-pdmode]", modes).forEach((b) => b.onclick = () => setMode(b.dataset.pdmode));
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  walkieEl.innerHTML = '<div class="card walkie">' +
+    '<h2>📻 PocketDesk <span class="pill">Walkie Mode</span></h2>' +
+    '<p class="sub">Hold the big button, talk, and let go. PocketDesk splits what you said into notes, calendar events, reminders and a bot queue, then confirms out loud over normal media audio — no phone-call mode. Listens only while you hold. For your own dictation only.</p>' +
+    '<div class="pttwrap"><button id="wkPtt" class="ptt" aria-label="Hold to talk"><span class="pttic">📻</span><span class="pttlbl" id="wkLbl">HOLD<br>TO TALK</span></button></div>' +
+    '<div class="center wkmeta"><span id="wkTimer" class="wktimer">0.0s</span></div>' +
+    '<div class="out wkinterim center" id="wkInterim" aria-live="polite">Hold the button and speak…</div>' +
+    '<div class="center small muted" id="wkStatus">' + (SR ? "Hold to talk · or hold Spacebar on desktop · or tap once to start, tap again to send" : "Voice capture isn't available in this browser — type your message below.") + '</div>' +
+    '<div class="wktype"><label for="wkTyped">Or type a Walkie message</label><div class="row" style="margin-top:0"><input type="text" id="wkTyped" placeholder="Remind me tomorrow at 8 to call Mike, log $450 lumber…" autocomplete="off"><button class="btn" id="wkSend">Send</button></div></div>' +
+    '<div class="row wktoggles">' +
+      '<label style="margin:0"><input type="checkbox" id="wkVoice"> 🔊 Voice Reply</label>' +
+      '<label style="margin:0"><input type="checkbox" id="wkChirp"> 🔔 Walkie chirp</label>' +
+    '</div>' +
+    '<details class="wkadv"><summary>Optional: send turns to a local / BYO webhook (off by default)</summary>' +
+      '<label style="margin-top:8px"><input type="checkbox" id="wkHookOn"> Send each Walkie turn to this URL</label>' +
+      '<input type="text" id="wkHookUrl" placeholder="http://localhost:11434/... or your local agent endpoint" autocomplete="off">' +
+      '<p class="small muted">Off by default — Walkie Mode stays 100% offline unless you turn this on. When on, each turn POSTs JSON (including <code>input_source</code>) to the URL you enter.</p><div class="small" id="wkHookStat"></div>' +
+    '</details>' +
+    '</div>' +
+    '<div class="card"><h3 style="margin-top:0">📻 Walkie Thread Log</h3><div class="small muted" id="wkLogCount"></div><ul class="list wklog" id="wkLog"></ul>' +
+    '<div class="row"><button class="btn ghost sm" id="wkAllMd">Export log .md</button><button class="btn ghost sm" id="wkAllBot">Export all bot tasks (bot-inbox.json)</button><button class="btn ghost sm" id="wkClearLog">Clear log</button></div></div>';
+
+  const g = (id) => $("#" + id, walkieEl);
+  g("wkVoice").checked = prefs.voice !== false; g("wkChirp").checked = prefs.chirp !== false;
+  g("wkHookOn").checked = !!prefs.webhookOn; g("wkHookUrl").value = prefs.webhookUrl || "";
+  ["wkVoice", "wkChirp", "wkHookOn"].forEach((id) => g(id).onchange = () => { prefs.voice = g("wkVoice").checked; prefs.chirp = g("wkChirp").checked; prefs.webhookOn = g("wkHookOn").checked; save("pocketdesk.walkie.prefs", prefs); });
+  g("wkHookUrl").onchange = () => { prefs.webhookUrl = g("wkHookUrl").value.trim(); save("pocketdesk.walkie.prefs", prefs); };
+
+  const ptt = g("wkPtt"), lbl = g("wkLbl"), timer = g("wkTimer"), interim = g("wkInterim"), status = g("wkStatus");
+  let rec = null, active = false, holdMode = false, finalText = "", interimText = "", t0 = 0, timerId = null, finishTimer = null, source = "speech_ptt";
+
+  function tick() { timer.textContent = ((Date.now() - t0) / 1000).toFixed(1) + "s"; }
+  function setLive(on) { ptt.classList.toggle("live", on); lbl.innerHTML = on ? "RELEASE<br>TO SEND" : "HOLD<br>TO TALK"; }
+  function startListen(viaHold) {
+    if (active) return;
+    if (!SR) { status.textContent = "Voice capture isn't available in this browser — type your message below."; g("wkTyped").focus(); return; }
+    active = true; holdMode = viaHold; finalText = ""; interimText = ""; source = "speech_ptt";
+    walkieChirp("start", !g("wkChirp").checked);
+    rec = new SR(); rec.lang = navigator.language || "en-US"; rec.interimResults = true; rec.continuous = true;
+    rec.onresult = (e) => { interimText = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) finalText += r[0].transcript + " "; else interimText += r[0].transcript; } interim.textContent = (finalText + interimText).trim() || "Listening…"; };
+    rec.onerror = (e) => { status.textContent = e.error === "not-allowed" ? "Mic permission denied — type your message below." : e.error === "no-speech" ? "Didn't catch anything — hold and try again, or type below." : "Voice error: " + e.error + " — type below."; };
+    rec.onend = () => { if (active) finish(); };
+    try { rec.start(); } catch (e) { active = false; status.textContent = "Couldn't start the mic — type below."; return; }
+    t0 = Date.now(); tick(); timerId = setInterval(tick, 100);
+    setLive(true); interim.textContent = "Listening…"; status.textContent = viaHold ? "Listening… release to send" : "Listening… tap again to send";
+  }
+  function stopListen() {
+    if (!active) return;
+    clearInterval(timerId); walkieChirp("end", !g("wkChirp").checked);
+    status.textContent = "Sending…";
+    try { rec.stop(); } catch (e) {}
+    finishTimer = setTimeout(() => { if (active) finish(); }, 1200); // in case onend never fires
+  }
+  function finish() {
+    if (!active) return;
+    active = false; clearTimeout(finishTimer); clearInterval(timerId); setLive(false);
+    const text = (finalText + " " + interimText).trim();
+    if (!text) { interim.textContent = "Hold the button and speak…"; if (/Sending/.test(status.textContent)) status.textContent = "Nothing captured — try again."; return; }
+    interim.textContent = text;
+    handleTurn(text, "speech_ptt");
+  }
+  // Pointer hold
+  let pointerHeld = false, downAt = 0, tapLatched = false;
+  ptt.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); try { ptt.setPointerCapture(e.pointerId); } catch (x) {}
+    if (active && tapLatched) { tapLatched = false; stopListen(); return; }
+    if (active) return;
+    pointerHeld = true; downAt = Date.now(); startListen(true);
+  });
+  const release = (e) => {
+    if (!pointerHeld) return; pointerHeld = false;
+    if (!active) return;
+    if (Date.now() - downAt < 350) { tapLatched = true; holdMode = false; status.textContent = "Listening… tap again to send"; lbl.innerHTML = "TAP<br>TO SEND"; return; } // 1-tap toggle fallback
+    stopListen();
+  };
+  ptt.addEventListener("pointerup", release);
+  ptt.addEventListener("pointercancel", (e) => { if (pointerHeld) { pointerHeld = false; if (active) stopListen(); } });
+  ptt.addEventListener("contextmenu", (e) => e.preventDefault());
+  // Spacebar hold on desktop
+  let spaceDown = false;
+  const keyOK = () => !walkieEl.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
+  const onKeyDown = (e) => { if (e.code !== "Space" || !keyOK() || spaceDown) return; e.preventDefault(); if (active && tapLatched) { tapLatched = false; stopListen(); return; } spaceDown = true; startListen(true); };
+  const onKeyUp = (e) => { if (e.code !== "Space" || !spaceDown) return; e.preventDefault(); spaceDown = false; if (active) stopListen(); };
+  document.addEventListener("keydown", onKeyDown); document.addEventListener("keyup", onKeyUp);
+
+  function handleTurn(text, inputSource) {
+    const r = parseRamble(text, new Date());
+    const turn = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: new Date().toISOString(), text, input_source: inputSource, result: r, webhook: null };
+    const reply = walkieConfirm(r);
+    turn.reply = reply;
+    log.push(turn); if (log.length > 300) log = log.slice(-300); save("pocketdesk.walkie.log", log);
+    showInStandard(text, r);
+    if (g("wkVoice").checked) speakMedia(reply);
+    status.innerHTML = '<span class="pill ok">SENT</span> ' + esc(reply);
+    if (g("wkHookOn").checked && g("wkHookUrl").value.trim()) postWebhook(turn);
+    drawLog();
+  }
+  async function postWebhook(turn) {
+    const url = g("wkHookUrl").value.trim();
+    const payload = { type: "pocketdesk.walkie.turn", id: turn.id, at: turn.at, input_source: turn.input_source, transcript: turn.text, counts: counts(turn.result), parsed: turn.result,
+      bot_inbox: JSON.parse(botInboxJSON(turn.text, turn.result, turn.input_source)), notes_markdown: notesMarkdown(turn.result.notes, turn.text) };
+    try { const res = await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(payload) }); turn.webhook = res.type === "opaque" ? "sent (delivery not confirmed by browser)" : res.ok ? "sent (" + res.status + ")" : "failed (" + res.status + ")"; }
+    catch (e) { turn.webhook = "failed (unreachable or blocked)"; }
+    save("pocketdesk.walkie.log", log); g("wkHookStat").textContent = "Webhook: " + turn.webhook; drawLog();
+  }
+  function counts(r) { return { notes: r.notes.length, events: r.events.length, reminders: r.reminders.length, bot: r.bot.length }; }
+  function srcBadge(s) { return s === "speech_ptt" ? '<span class="pill src speech">SPEECH PTT</span>' : '<span class="pill src typed">TYPED</span>'; }
+  function logMd() {
+    return "# PocketDesk Walkie Thread Log\n\n" + log.map((t) => { const c = counts(t.result); return "## " + new Date(t.at).toLocaleString() + " — " + (t.input_source === "speech_ptt" ? "SPEECH PTT" : "TYPED") + "\n\n> " + t.text.replace(/\n/g, " ") + "\n\n- Notes: " + c.notes + "\n- Calendar events: " + c.events + "\n- Reminders: " + c.reminders + "\n- Bot tasks: " + c.bot + "\n- Reply: " + (t.reply || "") + "\n"; }).join("\n");
+  }
+  function drawLog() {
+    g("wkLogCount").textContent = log.length + " turn(s) saved on this device";
+    g("wkLog").innerHTML = log.length ? log.slice().reverse().map((t) => { const c = counts(t.result);
+      return '<li><div class="grow"><div>' + srcBadge(t.input_source) + '<span class="small muted">' + esc(new Date(t.at).toLocaleString()) + (t.webhook ? " · webhook " + esc(t.webhook) : "") + '</span></div><div style="margin-top:4px">' + esc(t.text) + '</div>' +
+        '<div class="small muted">📝 ' + c.notes + " notes · 📅 " + c.events + " events · ⏰ " + c.reminders + " reminders · 🤖 " + c.bot + " bot tasks</div>" + (t.reply ? '<div class="small" style="color:var(--amber2)">🔊 ' + esc(t.reply) + "</div>" : "") + '</div>' +
+        '<div class="wkexp"><button class="btn ghost sm" data-wk="md:' + t.id + '">.md</button><button class="btn ghost sm" data-wk="ics:' + t.id + '" ' + (c.events ? "" : "disabled") + '>.ics</button><button class="btn ghost sm" data-wk="rem:' + t.id + '" ' + (c.reminders ? "" : "disabled") + '>⏰ .ics</button><button class="btn ghost sm" data-wk="bot:' + t.id + '">bot-inbox.json</button></div></li>'; }).join("") : '<li class="muted">No Walkie turns yet.</li>';
+    $$("[data-wk]", g("wkLog")).forEach((b) => b.onclick = () => {
+      const [k, id] = b.dataset.wk.split(":"); const t = log.find((x) => x.id === id); if (!t) return; const st = stamp(new Date(t.at));
+      if (k === "md") download("pocketdesk-walkie-" + st + ".md", "# PocketDesk Walkie Turn — " + new Date(t.at).toLocaleString() + "\n\nInput source: " + t.input_source + "\n\n> " + t.text + "\n\n" + notesMarkdown(t.result.notes, "") + (t.result.events.length ? "\n## Calendar events\n\n" + t.result.events.map((e) => "- " + e.text + (e.when ? " (" + fmtDate(new Date(e.when)) + ")" : "")).join("\n") + "\n" : "") + (t.result.reminders.length ? "\n## Reminders\n\n" + t.result.reminders.map((e) => "- " + e.text + (e.when ? " (" + fmtDate(new Date(e.when)) + ")" : "")).join("\n") + "\n" : ""), "text/markdown");
+      if (k === "ics") download("pocketdesk-walkie-events-" + st + ".ics", buildICS(t.result.events, false), "text/calendar");
+      if (k === "rem") download("pocketdesk-walkie-reminders-" + st + ".ics", buildICS(t.result.reminders, true), "text/calendar");
+      if (k === "bot") download("bot-inbox.json", botInboxJSON(t.text, t.result, t.input_source, { turn_id: t.id, captured: t.at }), "application/json");
+    });
+  }
+  function sendTyped() { const v = g("wkTyped").value.trim(); if (!v) { toast("Type a message first"); return; } g("wkTyped").value = ""; interim.textContent = v; handleTurn(v, "typed_fallback"); }
+  g("wkSend").onclick = sendTyped;
+  g("wkTyped").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); sendTyped(); } };
+  g("wkAllMd").onclick = () => { if (!log.length) { toast("Log is empty"); return; } download("pocketdesk-walkie-log-" + stamp() + ".md", logMd(), "text/markdown"); };
+  g("wkAllBot").onclick = () => { if (!log.length) { toast("Log is empty"); return; } const tasks = []; log.forEach((t) => t.result.bot.forEach((b) => tasks.push({ id: b.id, action: b.action, text: b.text, due: b.when, status: "pending", input_source: t.input_source, turn_id: t.id, captured: t.at })));
+    download("bot-inbox.json", JSON.stringify({ source: "Handtrue PocketDesk Walkie Mode", created: new Date().toISOString(), turns: log.map((t) => ({ id: t.id, at: t.at, input_source: t.input_source })), tasks }, null, 2), "application/json"); };
+  g("wkClearLog").onclick = () => { if (log.length && confirm("Clear the Walkie Thread Log?")) { log = []; save("pocketdesk.walkie.log", log); drawLog(); } };
+  drawLog();
+  setMode(prefs.mode === "standard" ? "standard" : "walkie");
 }
 
 /* =========================================================
@@ -815,5 +998,5 @@ buildNav();
 route();
 
 /* expose pure functions for testing */
-window.HandtrueApp = { parseRamble, buildICS, safeScrub, safeRestore, draftLint, trimPrompt, estTokens, cleanText, rsRender, mcpDiagnose, quorumRun, quorumMemo, TOOLS };
+window.HandtrueApp = { walkieConfirm, botInboxJSON, parseRamble, buildICS, safeScrub, safeRestore, draftLint, trimPrompt, estTokens, cleanText, rsRender, mcpDiagnose, quorumRun, quorumMemo, TOOLS };
 })();
