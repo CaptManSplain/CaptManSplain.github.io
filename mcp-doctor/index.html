@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Doctor — 100% Offline MCP Config Linter, Secret Auditor &amp; Handshake Prober</title>
+<meta name="description" content="Diagnose broken Claude Desktop, Cursor, VS Code, Windsurf, and Claude Code MCP configs in seconds. 100% offline Python stdlib tool with auto-fix, secret auditing, stdio handshake probes, and a local dashboard. Try the browser-local demo.">
+<link rel="canonical" href="https://ctwebrescue.com/mcp-doctor/">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--charcoal:#171b21;--slate:#232a34;--amber:#E07A1F;--amber-dark:#c46613;--bg:#F5F6F8;--card:#ffffff;--ink:#1b1f24;--muted:#586069;--line:#d8dde4;--green:#1f7a3a;--red:#b42318;--warn:#b54708;--info:#1f3a5f}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--charcoal)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+header{background:var(--charcoal);color:#fff;border-bottom:6px solid var(--amber)}
+header .wrap{padding-top:34px;padding-bottom:34px}
+.eyebrow{color:#ffd2a6;font-weight:700;font-size:.84rem;letter-spacing:.05em;text-transform:uppercase}
+h1{font-size:2.05rem;line-height:1.18;margin:.35rem 0 .65rem}
+.lead{font-size:1.06rem;max-width:760px;margin:0 0 18px;color:#dbe1e8}
+.btn{display:inline-block;background:var(--amber);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:8px;border:0;font-size:.96rem;cursor:pointer}
+.btn:hover{background:var(--amber-dark)}
+.btn.alt{background:#fff;color:var(--charcoal)}
+.btn.alt:hover{background:#eef1f5}
+.btn.dark{background:var(--charcoal);color:#fff}
+.btn.dark:hover{background:var(--slate)}
+.btn.ghost{background:#eceff4;color:var(--charcoal)}
+.btn.ghost:hover{background:#dfe4ec}
+section{padding:26px 0}
+h2{color:var(--charcoal);margin:0 0 12px;font-size:1.45rem}
+h3{color:var(--charcoal);margin:0 0 8px;font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.cols{display:grid;grid-template-columns:1.08fr .92fr;gap:16px}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.cols,.cols-2{grid-template-columns:1fr}h1{font-size:1.6rem}}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+label{display:block;font-size:.84rem;font-weight:700;color:var(--charcoal);margin-bottom:4px}
+textarea{width:100%;min-height:255px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+.score-panel{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;margin-bottom:12px}
+.score-num{font-size:2.35rem;font-weight:800;line-height:1;min-width:96px}
+.score-num.ok{color:var(--green)}
+.score-num.warn{color:var(--warn)}
+.score-num.bad{color:var(--red)}
+.bar{height:10px;background:#e4e8ef;border-radius:999px;overflow:hidden;margin:6px 0}
+.bar>div{height:100%;transition:width .2s}
+.bar.ok>div{background:var(--green)}
+.bar.warn>div{background:var(--amber)}
+.bar.bad>div{background:var(--red)}
+.pill{display:inline-block;font-weight:700;border-radius:999px;padding:3px 10px;font-size:.79rem}
+.pill.ok{background:#e8f5ec;color:var(--green)}
+.pill.crit{background:#fdecec;color:var(--red)}
+.pill.warn{background:#fff4e5;color:var(--warn)}
+.pill.info{background:#eaf1fa;color:var(--info)}
+.issue{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:.88rem}
+.issue.CRITICAL{border-left-color:var(--red)}
+.issue.WARNING{border-left-color:var(--amber)}
+.issue.INFO{border-left-color:var(--info)}
+.issue .meta{font-weight:700;font-size:.79rem;margin-bottom:3px;color:var(--charcoal)}
+.issue .hint{color:var(--muted);font-size:.82rem;margin-top:4px}
+pre{background:#11161d;color:#e6edf3;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;font-size:.8rem;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.93rem}
+th{background:#eef1f6;color:var(--charcoal)}
+td.c,th.c{text-align:center}
+.price{font-size:2.05rem;font-weight:800;color:var(--charcoal);margin:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:.87rem}
+.license-box{background:#f0f2f5;border:1px solid var(--line);border-left:4px solid var(--charcoal);border-radius:8px;padding:12px 14px;font-size:.88rem}
+footer{padding:24px 0 34px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">100% offline · Python 3.9+ stdlib only · zero pip installs · one-time purchase</div>
+    <h1>MCP Doctor: fix broken MCP configs and catch leaked API keys before your client crashes</h1>
+    <p class="lead">A hardware-grade local linter, secret auditor, and stdio JSON-RPC handshake prober for Claude Desktop, Cursor, VS Code, Windsurf, and Claude Code. Runs completely offline on your own machine—nothing ever leaves your computer.</p>
+    <div class="row">
+      <a class="btn" href="#demo">Try Live Browser-Local Demo</a>
+      <a class="btn alt" href="#pricing">Compare Core ($29) &amp; Pro ($59)</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="demo">
+    <h2>Interactive MCP Config Doctor <span class="pill ok">100% Browser-Local · Zero Network Calls</span></h2>
+    <div class="card">
+      <p class="muted small" style="margin-top:0">Load one of the sample presets below or paste your own <code>claude_desktop_config.json</code> / <code>mcp.json</code>. See your live 0–100 Health Score, Critical/Warning/Info breakdown, and one-click Auto-Fix JSON repair right in your browser.</p>
+      <div class="row">
+        <button class="btn dark" id="btnPresetBroken" type="button">Broken Claude Desktop Config</button>
+        <button class="btn dark" id="btnPresetSecrets" type="button">Cursor Exposed Secrets</button>
+        <button class="btn ghost" id="btnPresetClean" type="button">Clean Multi-Server Config</button>
+        <button class="btn ghost" id="btnClear" type="button">Clear</button>
+      </div>
+
+      <div class="cols">
+        <div>
+          <label for="cfgInput">MCP Config JSON</label>
+          <textarea id="cfgInput" spellcheck="false" placeholder='Paste your mcp.json or claude_desktop_config.json here...'></textarea>
+          <div class="row">
+            <button class="btn" id="btnAutoFix" type="button">Auto-Fix JSON</button>
+            <button class="btn ghost" id="btnCopyFixed" type="button" style="display:none">Copy Fixed JSON</button>
+            <button class="btn ghost" id="btnApplyFixed" type="button" style="display:none">Load Fixed into Editor</button>
+          </div>
+          <div id="fixPanel" style="display:none;margin-top:10px">
+            <div id="fixSummary" class="small" style="font-weight:700;color:var(--charcoal)"></div>
+            <pre id="fixOutput"></pre>
+          </div>
+        </div>
+
+        <div>
+          <label>Instant Health Score &amp; Findings</label>
+          <div class="score-panel">
+            <div class="score-num ok" id="scoreNum">--</div>
+            <div style="flex:1">
+              <div style="font-weight:700" id="scoreStatus">Waiting for config...</div>
+              <div class="bar ok" id="scoreBar"><div style="width:0%"></div></div>
+              <div class="row" style="margin:4px 0 0">
+                <span class="pill crit" id="cntCrit">0 Critical</span>
+                <span class="pill warn" id="cntWarn">0 Warning</span>
+                <span class="pill info" id="cntInfo">0 Info</span>
+              </div>
+            </div>
+          </div>
+          <div id="issuesList" style="max-height:360px;overflow:auto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Built for Real Local Workflows—No Cloud, No Subscriptions</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Auto-Discovers 5 Clients</h3>
+        <p class="small muted">Finds configs across Claude Desktop (Mac/Win/Linux), Cursor, VS Code (<code>mcp.json</code> &amp; <code>settings.json</code>), Windsurf, and Claude Code automatically.</p>
+      </div>
+      <div class="card">
+        <h3>Catches Silent JSON Breakage</h3>
+        <p class="small muted">Pinpoints UTF-8 BOM, smart/curly quotes, trailing commas, duplicate server keys, and exact line/column errors—then repairs safely with timestamped <code>.bak</code> backups.</p>
+      </div>
+      <div class="card">
+        <h3>Masked Secret Auditing</h3>
+        <p class="small muted">Flags plaintext OpenAI, Anthropic, GitHub, Slack, AWS, Stripe, Bearer, and long generic tokens in <code>env</code>, <code>headers</code>, and <code>args</code> without ever printing raw keys.</p>
+      </div>
+      <div class="card">
+        <h3>Live Stdio Handshake Probe</h3>
+        <p class="small muted">Optional <code>--probe</code> sends a safe JSON-RPC <code>initialize</code> handshake with timeout and reports protocol version, startup ms, or exact stderr failure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Choose Core or Pro — One-Time Purchase</h2>
+    <div class="cols-2" style="margin-bottom:18px">
+      <div class="card">
+        <span class="pill info">Solo Builders</span>
+        <h3 style="margin-top:8px">MCP Doctor — Core</h3>
+        <div class="price">$29 <span class="small muted" style="font-weight:400">one-time</span></div>
+        <ul class="small">
+          <li><code>mcp_doctor.py</code> CLI + library (auto-discovery across 5 clients)</li>
+          <li>JSON syntax, schema, binary PATH, URL &amp; secret auditing</li>
+          <li>Optional <code>--probe</code> stdio JSON-RPC handshake tester</li>
+          <li>Safe <code>--fix</code> with automatic timestamped <code>.bak</code> backups</li>
+          <li>Local browser dashboard on <code>127.0.0.1:8791</code> + 1-click Mac/Win launchers</li>
+          <li>Terminal, JSON, and Markdown reports + offline self-test suite</li>
+        </ul>
+        <div class="row">
+          <a class="btn" id="buyCore" href="#">Get MCP Doctor Core — $29</a>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:var(--amber);border-width:2px">
+        <span class="pill warn">Multi-Client Power Users</span>
+        <h3 style="margin-top:8px">MCP Doctor — Pro</h3>
+        <div class="price">$59 <span class="small muted" style="font-weight:400">one-time</span></div>
+        <ul class="small">
+          <li><strong>Everything in Core</strong>, plus 4 Pro automation &amp; security modules:</li>
+          <li><code>mcp_doctor_sync.py</code>: Convert &amp; sync configs between Claude Desktop, Cursor, VS Code (<code>servers</code>), Windsurf &amp; Claude Code with <code>--dry-run</code> diff</li>
+          <li><code>mcp_doctor_vault.py</code>: Extract plaintext secrets into <code>chmod 0600</code> <code>.env.mcp</code>, replace with <code>${VAR}</code>, verify <code>.gitignore</code></li>
+          <li><code>mcp_doctor_watch.py</code>: JSONL regression watchdog + standalone HTML/Markdown audit reports</li>
+          <li><code>mcp_doctor_mcp_server.py</code>: Read-only local stdio MCP server for Claude Desktop &amp; Cursor</li>
+        </ul>
+        <div class="row">
+          <a class="btn" id="buyPro" href="#">Get MCP Doctor Pro — $59</a>
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th class="c">Core ($29)</th>
+          <th class="c">Pro ($59)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Auto-discover Claude Desktop, Cursor, VS Code, Windsurf, Claude Code</td><td class="c">✓</td><td class="c">✓</td></tr>
+        <tr><td>JSON BOM, smart quotes, trailing commas, duplicate keys &amp; schema linter</td><td class="c">✓</td><td class="c">✓</td></tr>
+        <tr><td>Executable PATH/permission check + HTTP/SSE URL &amp; duplicate port audit</td><td class="c">✓</td><td class="c">✓</td></tr>
+        <tr><td>Plaintext API key/token &amp; placeholder auditor (masked output)</td><td class="c">✓</td><td class="c">✓</td></tr>
+        <tr><td>Safe <code>--fix</code> with timestamped <code>.bak</code> + stdio <code>--probe</code> handshake</td><td class="c">✓</td><td class="c">✓</td></tr>
+        <tr><td>Local browser dashboard (<code>127.0.0.1:8791</code>) + Mac/Windows launchers</td><td class="c">✓</td><td class="c">✓</td></tr>
+        <tr><td>Cross-client config converter &amp; syncer (<code>mcp_doctor_sync.py</code>)</td><td class="c">—</td><td class="c">✓</td></tr>
+        <tr><td>Secret externalizer to <code>0600 .env.mcp</code> + <code>.gitignore</code> guard</td><td class="c">—</td><td class="c">✓</td></tr>
+        <tr><td>Regression watchdog (JSONL) + standalone HTML audit reports</td><td class="c">—</td><td class="c">✓</td></tr>
+        <tr><td>Built-in read-only local MCP server (4 tools for Claude/Cursor)</td><td class="c">—</td><td class="c">✓</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="license">
+    <div class="license-box">
+      <strong>Proprietary Single-User License:</strong> Copyright &copy; 2026 Thomas Coady. All Rights Reserved.
+      MCP Doctor is strictly proprietary software—not open-source and not free-sourced. Each paid purchase grants a non-transferable single-user license for personal or internal business use. Redistribution, resale, mirroring, or unauthorized duplication is strictly prohibited.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    MCP Doctor v1.0.0 · 100% offline Python 3.9+ standard library · Zero cloud calls · Zero telemetry · Copyright &copy; 2026 Thomas Coady. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+const PRESETS = {
+  broken: "\ufeff{\n  \u201cmcpServers\u201d: {\n    \"filesystem\": {\n      \"command\": \"nonexistent_mcp_binary\",\n      \"args\": [\"/Users/demo/My Projects/docs\"],\n      \"env\": {\n        \"API_KEY\": \"YOUR_API_KEY\",\n      },\n    },\n    \"openai-tools\": {\n      \"command\": \"python3\",\n      \"args\": [\"-m\", \"demo_server\"],\n      \"env\": {\n        \"OPENAI_API_KEY\": \"sk-proj-DEMO000000000000000000000000000000\",\n      },\n    },\n  },\n}",
+  secrets: JSON.stringify({
+    mcpServers: {
+      github: {
+        command: "npx",
+        args: ["-y", "@modelcontextprotocol/server-github"],
+        env: {
+          GITHUB_TOKEN: "ghp_DEMO0000000000000000000000000000000000",
+          SLACK_BOT_TOKEN: "xoxb-DEMO-000000000000-000000000000"
+        }
+      },
+      "remote-docs": {
+        url: "http://mcp.example.com/sse",
+        transport: "sse",
+        headers: {
+          Authorization: "Bearer sk-ant-DEMO000000000000000000000000000000"
+        }
+      },
+      "local-alpha": { url: "http://127.0.0.1:8787/mcp", transport: "http" },
+      "local-beta": { url: "http://localhost:8787/mcp", transport: "http" }
+    }
+  }, null, 2),
+  clean: JSON.stringify({
+    mcpServers: {
+      "local-python-tools": {
+        command: "python3",
+        args: ["-m", "local_tools"],
+        env: {
+          OPENAI_API_KEY: "${OPENAI_API_KEY}",
+          GITHUB_TOKEN: "${GITHUB_TOKEN}"
+        }
+      },
+      "docs-https": {
+        url: "https://mcp.example.com/v1/mcp",
+        transport: "streamable-http",
+        headers: {
+          Authorization: "Bearer ${DOCS_API_TOKEN}"
+        }
+      }
+    }
+  }, null, 2)
+};
+
+const SECRET_RULES = [
+  ["OpenAI API key", /^sk-(?:proj-|svcacct-|live-)?[A-Za-z0-9_\-]{20,}$/],
+  ["Anthropic API key", /^sk-ant-[A-Za-z0-9_\-]{20,}$/],
+  ["GitHub token", /^(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9]{20,}|ghs_[A-Za-z0-9]{20,})$/],
+  ["Slack token", /^xox[baprs]-[A-Za-z0-9\-]{10,}$/],
+  ["AWS access key ID", /^AKIA[0-9A-Z]{16}$/],
+  ["Stripe live key", /^(?:sk_live_|rk_live_)[A-Za-z0-9]{16,}$/],
+  ["Bearer token", /^Bearer\s+[A-Za-z0-9._\-]{20,}$/i]
+];
+const SECRET_KEY_RE = /(?:KEY|TOKEN|SECRET|PASS(?:WORD)?|AUTH|CREDENTIAL|APIKEY|PRIVATE)/i;
+const ENV_REF_RE = /^(?:\$\{[A-Za-z_][A-Za-z0-9_]*\}|\$[A-Za-z_][A-Za-z0-9_]*|%[A-Za-z_][A-Za-z0-9_]*%|\$\{env:[A-Za-z_][A-Za-z0-9_]*\}|\$\{input:[A-Za-z0-9_\-]+\})$/;
+const PLACEHOLDER_RE = /^(?:YOUR[_\-].*|REPLACE[_\-]?ME|CHANGE[_\-]?ME|TODO|FIXME|INSERT[_\-].*|EXAMPLE[_\-].*|<[^>]{2,40}>|xxx+|placeholder|changeme|dummy)$/i;
+const VALID_TRANSPORTS = new Set(["stdio", "sse", "http", "streamable-http", "streamablehttp"]);
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function maskVal(v) {
+  const s = String(v);
+  return s.length <= 8 ? "***" : s.slice(0, 4) + "..." + s.slice(-3) + " (len=" + s.length + ")";
+}
+
+function isEnvRef(v) {
+  const s = v.trim();
+  if (ENV_REF_RE.test(s)) return true;
+  if (s.toLowerCase().startsWith("bearer ")) return ENV_REF_RE.test(s.slice(7).trim());
+  return false;
+}
+
+function detectSecret(key, val) {
+  const s = val.trim();
+  if (!s || isEnvRef(s) || PLACEHOLDER_RE.test(s)) return null;
+  for (const [label, re] of SECRET_RULES) {
+    if (re.test(s)) return label;
+  }
+  if (s.toLowerCase().startsWith("bearer ")) {
+    const tok = s.slice(7).trim();
+    for (const [label, re] of SECRET_RULES) if (re.test(tok)) return "Bearer " + label;
+    if (tok.length >= 24 && !/\s/.test(tok)) return "Generic Bearer token";
+  }
+  if (SECRET_KEY_RE.test(key) && s.length >= 24 && !/\s/.test(s) && !/^(?:https?:\/\/|\/|\.\.?\/)/.test(s)) {
+    return "Generic long plaintext token";
+  }
+  return null;
+}
+
+function stripTrailingCommas(text) {
+  let out = "", inStr = false, escaped = false, removed = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inStr) {
+      out += ch;
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') { inStr = true; out += ch; continue; }
+    if (ch === ",") {
+      let j = i + 1;
+      while (j < text.length && " \t\r\n".includes(text[j])) j++;
+      if (j < text.length && (text[j] === "}" || text[j] === "]")) {
+        removed++;
+        continue;
+      }
+    }
+    out += ch;
+  }
+  return { text: out, removed };
+}
+
+function auditConfig(raw) {
+  const issues = [];
+  if (!raw.trim()) {
+    return { score: 0, status: "Empty", issues: [{ severity: "INFO", code: "EMPTY_INPUT", message: "Paste an MCP JSON config or click a preset above." }], serverCount: 0 };
+  }
+
+  if (raw.startsWith("\ufeff")) {
+    issues.push({ severity: "WARNING", code: "JSON_UTF8_BOM", message: "File starts with a UTF-8 BOM, which breaks several MCP clients.", hint: "Click Auto-Fix JSON to strip the BOM." });
+  }
+  const smartMatches = raw.match(/[\u201c\u201d\u2018\u2019]/g);
+  if (smartMatches) {
+    issues.push({ severity: "CRITICAL", code: "JSON_SMART_QUOTES", message: "Found " + smartMatches.length + " smart/curly quote character(s).", hint: "Click Auto-Fix JSON to replace with ASCII quotes." });
+  }
+  const cleanForTc = raw.replace(/^\ufeff/, "").replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+  const tcRes = stripTrailingCommas(cleanForTc);
+  if (tcRes.removed > 0) {
+    issues.push({ severity: "CRITICAL", code: "JSON_TRAILING_COMMA", message: "Found " + tcRes.removed + " trailing comma(s) before '}' or ']'.", hint: "Click Auto-Fix JSON to remove trailing commas." });
+  }
+
+  let data = null;
+  try {
+    data = JSON.parse(raw.replace(/^\ufeff/, ""));
+  } catch (err) {
+    issues.push({ severity: "CRITICAL", code: "JSON_SYNTAX_ERROR", message: "Invalid JSON: " + err.message, hint: "Click Auto-Fix JSON if caused by smart quotes or trailing commas." });
+    let score = 100 - issues.reduce((a, i) => a + (i.severity === "CRITICAL" ? 20 : i.severity === "WARNING" ? 7 : 2), 0);
+    score = Math.max(0, Math.min(35, score));
+    return { score, status: "Critical", issues, serverCount: 0 };
+  }
+
+  const servers = data && typeof data === "object" ? (data.mcpServers || data.servers || (data.mcp && data.mcp.servers)) : null;
+  if (!servers || typeof servers !== "object" || Array.isArray(servers)) {
+    issues.push({ severity: "WARNING", code: "SCHEMA_NO_SERVERS_KEY", message: "No 'mcpServers' or 'servers' object found at top level.", hint: "Expected 'mcpServers' (Claude/Cursor/Windsurf) or 'servers' (VS Code)." });
+  } else {
+    const localPorts = {};
+    for (const [name, cfg] of Object.entries(servers)) {
+      if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) {
+        issues.push({ severity: "CRITICAL", code: "SCHEMA_SERVER_NOT_OBJECT", server: name, message: "Server '" + name + "' must be a JSON object." });
+        continue;
+      }
+      if (!cfg.command && !cfg.url) {
+        issues.push({ severity: "CRITICAL", code: "SCHEMA_MISSING_COMMAND_OR_URL", server: name, message: "Server '" + name + "' has neither 'command' nor 'url'." });
+      }
+      const tr = cfg.transport || cfg.type;
+      if (tr !== undefined && (typeof tr !== "string" || !VALID_TRANSPORTS.has(tr.toLowerCase()))) {
+        issues.push({ severity: "WARNING", code: "SCHEMA_INVALID_TRANSPORT", server: name, message: "Unrecognized transport/type '" + tr + "'." });
+      }
+      if (cfg.args !== undefined) {
+        if (!Array.isArray(cfg.args) || !cfg.args.every(a => typeof a === "string")) {
+          issues.push({ severity: "CRITICAL", code: "SCHEMA_INVALID_ARGS", server: name, message: "'args' must be an array of strings." });
+        } else {
+          cfg.args.forEach((arg, idx) => {
+            if (/^(\/Users\/|\/Applications\/|\/home\/|[A-Za-z]:\\).*\s/.test(arg)) {
+              issues.push({ severity: "WARNING", code: "UNQUOTED_PATH_WITH_SPACES", server: name, message: "args[" + idx + "] contains an unquoted path with spaces: '" + arg + "'." });
+            }
+          });
+        }
+      }
+      if (typeof cfg.url === "string") {
+        try {
+          const u = new URL(cfg.url);
+          if (u.protocol !== "http:" && u.protocol !== "https:") {
+            issues.push({ severity: "CRITICAL", code: "URL_INVALID_SCHEME", server: name, message: "Invalid URL scheme '" + u.protocol + "'." });
+          } else {
+            const isLocal = ["localhost", "127.0.0.1", "::1", "0.0.0.0"].includes(u.hostname.toLowerCase());
+            if (u.protocol === "http:" && !isLocal) {
+              issues.push({ severity: "WARNING", code: "URL_REMOTE_NO_HTTPS", server: name, message: "Remote host '" + u.hostname + "' uses unencrypted HTTP.", hint: "Switch to https:// so traffic and headers are encrypted." });
+            }
+            if (isLocal && u.port) {
+              (localPorts[u.port] = localPorts[u.port] || []).push(name);
+            }
+          }
+        } catch (e) {
+          issues.push({ severity: "CRITICAL", code: "SCHEMA_INVALID_URL", server: name, message: "Malformed URL: '" + cfg.url + "'." });
+        }
+      }
+      if (cfg.env && typeof cfg.env === "object" && !Array.isArray(cfg.env)) {
+        for (const [k, v] of Object.entries(cfg.env)) {
+          if (typeof v !== "string") {
+            issues.push({ severity: "WARNING", code: "ENV_NON_STRING_VALUE", server: name, message: "env['" + k + "'] should be a string." });
+            continue;
+          }
+          if (!v.trim() || PLACEHOLDER_RE.test(v.trim())) {
+            issues.push({ severity: "WARNING", code: "ENV_PLACEHOLDER_OR_EMPTY", server: name, message: "env['" + k + "'] is empty or still a placeholder ('" + v + "').", hint: "Replace with an env reference like ${" + k + "}." });
+            continue;
+          }
+          const sec = detectSecret(k, v);
+          if (sec) {
+            issues.push({ severity: "CRITICAL", code: "PLAINTEXT_SECRET", server: name, message: "env['" + k + "'] contains a hardcoded " + sec + " (" + maskVal(v) + ").", hint: "Replace with ${" + k + "} or externalize with MCP Doctor Pro Vault." });
+          }
+        }
+      }
+      if (cfg.headers && typeof cfg.headers === "object" && !Array.isArray(cfg.headers)) {
+        for (const [k, v] of Object.entries(cfg.headers)) {
+          if (typeof v !== "string") continue;
+          const sec = detectSecret(k, v);
+          if (sec) {
+            issues.push({ severity: "CRITICAL", code: "PLAINTEXT_SECRET_HEADER", server: name, message: "headers['" + k + "'] contains a hardcoded " + sec + " (" + maskVal(v) + ").", hint: "Use an environment variable reference instead of a literal token." });
+          }
+        }
+      }
+    }
+    for (const [port, list] of Object.entries(localPorts)) {
+      if (list.length > 1) {
+        issues.push({ severity: "WARNING", code: "DUPLICATE_LOCAL_PORT", message: "Local port " + port + " is shared by: " + list.join(", ") + "." });
+      }
+    }
+  }
+
+  let score = 100 - issues.reduce((a, i) => a + (i.severity === "CRITICAL" ? 20 : i.severity === "WARNING" ? 7 : 2), 0);
+  score = Math.max(0, Math.min(100, score));
+  const status = score >= 85 ? "Healthy" : score >= 60 ? "Needs Attention" : "Critical";
+  return { score, status, issues, serverCount: servers ? Object.keys(servers).length : 0 };
+}
+
+let lastFixedJson = "";
+const inputEl = document.getElementById("cfgInput");
+
+function renderAudit() {
+  const res = auditConfig(inputEl.value);
+  const cls = res.score >= 85 ? "ok" : res.score >= 60 ? "warn" : "bad";
+  const scoreEl = document.getElementById("scoreNum");
+  scoreEl.textContent = res.score + "/100";
+  scoreEl.className = "score-num " + cls;
+  document.getElementById("scoreStatus").textContent = res.status + " · " + res.serverCount + " server(s)";
+  const bar = document.getElementById("scoreBar");
+  bar.className = "bar " + cls;
+  bar.firstElementChild.style.width = res.score + "%";
+
+  const crit = res.issues.filter(i => i.severity === "CRITICAL").length;
+  const warn = res.issues.filter(i => i.severity === "WARNING").length;
+  const info = res.issues.filter(i => i.severity === "INFO").length;
+  document.getElementById("cntCrit").textContent = crit + " Critical";
+  document.getElementById("cntWarn").textContent = warn + " Warning";
+  document.getElementById("cntInfo").textContent = info + " Info";
+
+  const list = document.getElementById("issuesList");
+  if (!res.issues.length) {
+    list.innerHTML = '<div class="pill ok">No issues detected — clean 100/100 MCP config!</div>';
+    return;
+  }
+  list.innerHTML = res.issues.map(i => {
+    const srv = i.server ? " · server: " + esc(i.server) : "";
+    const hint = i.hint ? '<div class="hint">Hint: ' + esc(i.hint) + "</div>" : "";
+    return '<div class="issue ' + esc(i.severity) + '"><div class="meta">[' + esc(i.severity) + "] " + esc(i.code) + srv + "</div><div>" + esc(i.message) + "</div>" + hint + "</div>";
+  }).join("");
+}
+
+document.getElementById("btnPresetBroken").onclick = () => { inputEl.value = PRESETS.broken; document.getElementById("fixPanel").style.display = "none"; renderAudit(); };
+document.getElementById("btnPresetSecrets").onclick = () => { inputEl.value = PRESETS.secrets; document.getElementById("fixPanel").style.display = "none"; renderAudit(); };
+document.getElementById("btnPresetClean").onclick = () => { inputEl.value = PRESETS.clean; document.getElementById("fixPanel").style.display = "none"; renderAudit(); };
+document.getElementById("btnClear").onclick = () => { inputEl.value = ""; document.getElementById("fixPanel").style.display = "none"; renderAudit(); };
+inputEl.addEventListener("input", renderAudit);
+
+document.getElementById("btnAutoFix").onclick = () => {
+  const raw = inputEl.value;
+  const changes = [];
+  let t = raw;
+  if (t.startsWith("\ufeff")) { t = t.slice(1); changes.push("Stripped UTF-8 BOM"); }
+  const sm = (t.match(/[\u201c\u201d\u2018\u2019]/g) || []).length;
+  if (sm) {
+    t = t.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+    changes.push("Replaced " + sm + " smart quote(s)");
+  }
+  const tc = stripTrailingCommas(t);
+  if (tc.removed) { t = tc.text; changes.push("Removed " + tc.removed + " trailing comma(s)"); }
+
+  const panel = document.getElementById("fixPanel");
+  panel.style.display = "block";
+  try {
+    const parsed = JSON.parse(t);
+    lastFixedJson = JSON.stringify(parsed, null, 2) + "\n";
+    document.getElementById("fixSummary").textContent = changes.length ? "Repaired: " + changes.join(" · ") : "Formatted clean 2-space JSON.";
+    document.getElementById("fixOutput").textContent = lastFixedJson;
+    document.getElementById("btnCopyFixed").style.display = "inline-block";
+    document.getElementById("btnApplyFixed").style.display = "inline-block";
+  } catch (err) {
+    lastFixedJson = "";
+    document.getElementById("fixSummary").textContent = "Could not auto-fix: " + err.message;
+    document.getElementById("fixOutput").textContent = "";
+    document.getElementById("btnCopyFixed").style.display = "none";
+    document.getElementById("btnApplyFixed").style.display = "none";
+  }
+};
+
+document.getElementById("btnCopyFixed").onclick = () => {
+  if (!lastFixedJson) return;
+  navigator.clipboard.writeText(lastFixedJson);
+  const b = document.getElementById("btnCopyFixed");
+  b.textContent = "Copied!";
+  setTimeout(() => { b.textContent = "Copy Fixed JSON"; }, 1400);
+};
+
+document.getElementById("btnApplyFixed").onclick = () => {
+  if (!lastFixedJson) return;
+  inputEl.value = lastFixedJson;
+  renderAudit();
+};
+
+// Load Broken preset on initial paint so visitors immediately see live diagnostics
+inputEl.value = PRESETS.broken;
+renderAudit();
+</script>
+</body>
+</html>
