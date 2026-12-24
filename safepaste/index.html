@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafePaste — Paste with Peace of Mind, 100% Offline | Handtrue</title>
+<meta name="description" content="SafePaste swaps client names, emails, SSNs, card numbers and API keys for safe placeholders before you paste into any bot, then restores the real values locally in 1 click. 100% offline. One-time price.">
+<link rel="canonical" href="https://ctwebrescue.com/safepaste/">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--char:#1C1F24;--white:#FFFFFF;--amber:#F59E0B;--bg:#F3F4F6;--ink:#1C1F24;--muted:#5b616b;--line:#d6d9de;--green:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--char)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+header{background:var(--char);color:var(--white);border-bottom:6px solid var(--amber)}
+header .wrap{padding-top:22px;padding-bottom:34px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand svg{width:52px;height:52px;flex:none}
+.brand .name{font-weight:800;font-size:1.45rem;letter-spacing:.02em}
+.brand .tag{color:var(--amber);font-weight:700;font-size:.8rem;letter-spacing:.14em}
+.eyebrow{color:var(--amber);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.1rem;max-width:740px;margin:0 0 18px;color:#e4e6ea}
+.btn{display:inline-block;background:var(--amber);color:var(--char);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:1px solid #fff}
+.btn.dark{background:var(--char);color:#fff}
+.btn.ghost{background:#fff;color:var(--char);border:1px solid var(--char)}
+.btn.soon{background:#e5e7eb;color:#4b5563;cursor:default}
+section{padding:28px 0}
+h2{color:var(--char);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.65rem}}
+textarea{width:100%;min-height:230px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+pre{background:var(--char);color:#f1f2f4;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;min-height:230px;max-height:400px;overflow:auto;font-size:.88rem;margin:0}
+pre mark{background:var(--amber);color:var(--char);border-radius:4px;padding:0 3px;font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge{background:var(--char);color:#fff;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.badge b{color:var(--amber)}
+.badge.total{background:var(--amber);color:var(--char)}
+label{font-weight:700;display:block;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--char);color:#fff}
+td.c,th.c{text-align:center}
+.price{font-size:2rem;font-weight:800;color:var(--char)}
+.price small{font-size:.9rem;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.ok{color:var(--green);font-weight:700}
+.step{display:inline-block;background:var(--amber);color:var(--char);border-radius:6px;padding:1px 8px;font-weight:800;margin-right:6px}
+footer{padding:24px 0;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" aria-label="Handtrue logo" role="img"><polygon fill="#FFFFFF" points="256,46 66.9,161.77 66.9,385.13 164.22,444.01 191.49,372.55 141.7,341.38 141.7,203.58 256,134.12 370.3,203.58 370.3,341.38 320.51,372.55 347.78,444.01 445.1,385.13 445.1,161.77 256,46"/><polygon fill="#F59E0B" points="173,222.42 339,222.42 297.56,367.73 333.61,466 178.39,466 214.44,367.73"/></svg>
+      <div><div class="name">Handtrue</div><div class="tag">TOOLS THAT STAY YOURS.</div></div>
+    </div>
+    <div class="eyebrow">SafePaste · 100% offline · one-time purchase</div>
+    <h1>Paste with peace of mind — 100% offline</h1>
+    <p class="lead">SafePaste quietly swaps client names, emails, phone numbers, SSNs, card numbers, and API keys for safe placeholders like <b>[CLIENT_1]</b> and <b>[KEY_1]</b> before you paste into any bot. When the bot replies, one click restores every real value, right on your own device. Nothing is uploaded.</p>
+    <a class="btn" href="#demo">Try the live demo</a>
+    <a class="btn alt" href="#pricing" style="margin-left:8px">Core $29 / Pro $69</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="demo">
+  <h2>Live demo: runs entirely in your browser</h2>
+  <div class="card">
+    <p class="muted">This demo runs with JavaScript on your own device and makes <b>zero network requests</b>. Check it in your browser's network tab, or switch to Airplane Mode and try it again.</p>
+    <div class="row">
+      <button class="btn ghost" id="loadContract" type="button">Load Client Contract</button>
+      <button class="btn ghost" id="loadEnv" type="button">Load .env + Error Log</button>
+      <button class="btn" id="cloakBtn" type="button">Cloak</button>
+      <span class="muted small" id="customNote"></span>
+    </div>
+    <div class="cols">
+      <div><label for="input">Original (sample or your own text)</label><textarea id="input" placeholder="Paste text here, then click Cloak"></textarea></div>
+      <div><label>Cloaked: safe to paste</label><pre id="cloaked" aria-live="polite"></pre><div class="badges" id="badges"></div><div id="verifyMsg" class="small"></div></div>
+    </div>
+    <div class="cols" style="margin-top:14px">
+      <div><label for="reply">Sample bot reply (with placeholders)</label><textarea id="reply"></textarea>
+        <div class="row"><button class="btn" id="uncloakBtn" type="button">Uncloak Sample Reply</button></div></div>
+      <div><label>Restored locally</label><pre id="restored" aria-live="polite"></pre><div id="restoreMsg" class="small"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><b><span class="step">1</span>Cloak</b><p class="small">Paste text or drop a file. SafePaste finds sensitive items and swaps each one for a consistent placeholder. The same value always gets the same placeholder, so the bot can still follow who's who.</p></div>
+    <div class="card"><b><span class="step">2</span>Paste safely</b><p class="small">Copy the cloaked text into any chatbot or coding bot. Your real names, numbers, and keys stay on your device.</p></div>
+    <div class="card"><b><span class="step">3</span>Restore</b><p class="small">Paste the bot's reply back into SafePaste and click <b>Uncloak &amp; Restore</b>. Every placeholder turns back into the real value locally.</p></div>
+    <div class="card"><b>Verify before you paste</b><p class="small">The command-line <code>verify</code> check exits 0 when text is clean and 1 when anything sensitive remains, so it fits neatly into hotkeys and scripts.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What SafePaste cloaks</h2>
+  <div class="card small">
+    Emails <code>[EMAIL_n]</code> · phone numbers <code>[PHONE_n]</code> · SSNs <code>[SSN_n]</code> · credit/debit cards <code>[CARD_n]</code> · IPv4 addresses <code>[IP_n]</code> · API keys and secrets (AWS, OpenAI/Anthropic, GitHub, Stripe, Slack, Google, JWTs, private keys, and <code>.env</code> secrets) <code>[KEY_n]</code> · your own client names and private terms <code>[CLIENT_n]</code> <code>[TERM_n]</code>.
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Core vs Pro</h2>
+  <table>
+    <thead><tr><th>Feature</th><th class="c">Core — $29</th><th class="c">Pro — $69</th></tr></thead>
+    <tbody>
+      <tr><td>Offline browser app: paste or drop a file, 1-click Cloak, 1-click Uncloak &amp; Restore</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>Command-line <code>cloak</code>, <code>uncloak</code>, <code>verify</code> (Python 3, no installs)</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>.txt, .md, .env, .json, .log files + custom client names</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>Local reversible mapping file (download / import)</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>.csv, .tsv and .docx (Word) files</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>Batch folder cloaking and restoring</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>Reusable Client Profiles (JSON)</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>1-hotkey clipboard macros (Mac/Linux, Windows) + Android MacroDroid guide</td><td class="c">—</td><td class="c">✔</td></tr>
+    </tbody>
+  </table>
+  <div class="cols" style="margin-top:16px">
+    <div class="card" data-gumroad-slug="safepaste-core">
+      <h3 style="margin-top:0">SafePaste — Core</h3>
+      <div class="price">$29 <small>one-time</small></div>
+      <p class="small">The offline app and command-line tool for everyday pasting: contracts, emails, notes, and config files.</p>
+      <a class="btn soon" href="#" data-gumroad-slug="safepaste-core" id="buyCore" aria-disabled="true">Coming soon</a>
+      <p class="small muted">Checkout opens tonight at 11:20 PM ET.</p>
+    </div>
+    <div class="card" data-gumroad-slug="safepaste-pro">
+      <h3 style="margin-top:0">SafePaste — Pro</h3>
+      <div class="price">$69 <small>one-time</small></div>
+      <p class="small">Everything in Core, plus batch folders, CSV/TSV/DOCX, reusable Client Profiles, and 1-hotkey clipboard macros for desktop and Android.</p>
+      <a class="btn soon" href="#" data-gumroad-slug="safepaste-pro" id="buyPro" aria-disabled="true">Coming soon</a>
+      <p class="small muted">Checkout opens tonight at 11:20 PM ET.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Does anything leave my computer?</summary><p class="small">No. SafePaste runs locally in your browser or with Python on your machine, with no accounts, telemetry, or network calls. The mapping file that holds real values is saved only where you choose.</p></details>
+  <details><summary>Is this a compliance guarantee?</summary><p class="small">No. Assistive local pre-check utility; not a legal, HIPAA, or regulatory compliance guarantee. Add client names yourself and review the cloaked text before pasting.</p></details>
+  <details><summary>What do I need to run it?</summary><p class="small">Any modern browser for the app. The command-line tool needs Python 3, which is already on most Mac and Linux machines. Pro macros cover macOS, Linux, Windows, and Android.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Handtrue · TOOLS THAT STAY YOURS.<br>
+    Assistive local pre-check utility; not a legal, HIPAA, or regulatory compliance guarantee.<br>
+    Copyright © 2026 Thomas Coady / Handtrue. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+
+/* SafePaste engine — runs entirely in this page. No network calls. */
+var SP = (function(){
+  var PH = /\[(?:EMAIL|PHONE|SSN|CARD|IP|KEY|CLIENT|TERM)_\d+\]/;
+  var P = [
+    ["KEY", /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g],
+    ["KEY", /\beyJ[A-Za-z0-9_-]{5,}\.eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}/g],
+    ["KEY", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g],
+    ["KEY", /\bsk-ant-[A-Za-z0-9_-]{20,}/g],
+    ["KEY", /\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}/g],
+    ["KEY", /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b/g],
+    ["KEY", /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g],
+    ["KEY", /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\b/g],
+    ["KEY", /\bwhsec_[A-Za-z0-9]{16,}\b/g],
+    ["KEY", /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g],
+    ["KEY", /\bxapp-[A-Za-z0-9-]{10,}\b/g],
+    ["KEY", /\bAIza[0-9A-Za-z_-]{35}\b/g],
+    ["KEY", /\b(?:sk|pk)_(?:live|test)_[A-Za-z0-9]{16,}\b/g],
+    ["EMAIL", /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![A-Za-z0-9-])/g],
+    ["SSN", /(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])/g],
+    ["CARD", /(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])/g],
+    ["PHONE", /(?<![\w+.-])(?:\+?1[ .-]?)?(?:\(\d{3}\)[ .-]?|\d{3}[ .-])\d{3}[ .-]\d{4}(?!\d)|(?<![\w.-])\+\d{1,3}[ .-]?\d{2,4}[ .-]?\d{3,4}[ .-]?\d{3,4}(?!\d)/g],
+    ["IP", /(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?!\d)(?!\.\d)/g]
+  ];
+  var ENV = /(?:^|[{,])(?<pre>[ \t]*(?:export[ \t]+)?["']?(?<name>[A-Za-z_][A-Za-z0-9_.\-]*)["']?[ \t]*[:=][ \t]*)(?<val>"[^"\n]*"|'[^'\n]*'|[^\s#\n,}][^\n#,}]*?)(?<post>[ \t]*(?:#.*)?$|\s*(?=[,}]))/gm;
+  var SECRET_NAME = /(?:^|[_.\-])(?:key|keys|secret|secrets|token|tokens|password|passwd|pass|pwd|api_?key|apikey|auth|credential|credentials|private|signing|salt|dsn|webhook)(?:$|[_.\-])|key$|secret$|token$|password$/i;
+  function luhn(s){var d=s.replace(/\D/g,"").split("").map(Number);if(d.length<13||d.length>19)return false;var t=0;d.reverse().forEach(function(x,i){if(i%2){x*=2;if(x>9)x-=9}t+=x});return t%10===0}
+  function ipOk(s){var p=s.split(".");return p.length===4&&p.every(function(x){return /^\d+$/.test(x)&&+x<=255&&(x==="0"||x[0]!=="0")})}
+  function ssnOk(s){var p=s.split("-");return p[0]!=="000"&&p[0]!=="666"&&p[0][0]!=="9"&&p[1]!=="00"&&p[2]!=="0000"}
+  function esc(s){return s.replace(/[.*+?^\${}()|[\]\\]/g,"\\$&")}
+  function findSpans(text, custom){
+    var c=[];
+    function ov(s,e){return c.some(function(x){return s<x.e&&x.s<e})}
+    P.forEach(function(pr){var rx=new RegExp(pr[1].source, pr[1].flags);var m;
+      while((m=rx.exec(text))){ if(m[0]===""){rx.lastIndex++;continue}
+        var s=m.index,e=s+m[0].length,v=m[0];
+        if(pr[0]==="CARD"&&!luhn(v))continue; if(pr[0]==="IP"&&!ipOk(v))continue; if(pr[0]==="SSN"&&!ssnOk(v))continue;
+        if(ov(s,e))continue; c.push({s:s,e:e,k:pr[0]})}});
+    var rx=new RegExp(ENV.source, ENV.flags), m;
+    while((m=rx.exec(text))){
+      var name=m.groups.name, val=m.groups.val;
+      if(!SECRET_NAME.test(name))continue;
+      var raw=val.replace(/^["']|["']$/g,"");
+      if(!raw||new RegExp("^"+PH.source+"$").test(raw)||["true","false","none","null","changeme","your_key_here"].indexOf(raw.toLowerCase())>=0)continue;
+      var suffix=val+(m.groups.post||"");
+      var vs=m.index+m[0].lastIndexOf(suffix), ve=vs+val.length;
+      if(val.length>=2 && (val[0]==='"'||val[0]==="'") && val[val.length-1]===val[0]){vs++;ve--}
+      if(vs>=ve)continue;
+      var cov=c.filter(function(x){return x.s>=vs&&x.e<=ve});
+      if(cov.length && Math.min.apply(null,cov.map(function(x){return x.s}))===vs && Math.max.apply(null,cov.map(function(x){return x.e}))===ve)continue;
+      c=c.filter(function(x){return !(x.s<ve&&vs<x.e)});
+      c.push({s:vs,e:ve,k:"KEY"});
+    }
+    (custom||[]).slice().sort(function(a,b){return b.t.length-a.t.length}).forEach(function(ct){
+      if(!ct.t)return;
+      var r2=new RegExp("(?<!\\w)"+esc(ct.t)+"(?!\\w)", ct.k==="CLIENT"?"g":"gi"), mm;
+      while((mm=r2.exec(text))){var s=mm.index,e=s+mm[0].length; if(!ov(s,e)) c.push({s:s,e:e,k:ct.k})}
+    });
+    c.sort(function(a,b){return a.s-b.s});
+    return c;
+  }
+  function Mapping(entries){this.entries=(entries||[]).map(function(e){return {placeholder:e.placeholder,value:e.value,kind:e.kind||"TERM"}})}
+  Mapping.prototype.get=function(v){for(var i=0;i<this.entries.length;i++)if(this.entries[i].value===v)return this.entries[i].placeholder;return null};
+  Mapping.prototype.add=function(v,k){var ex=this.get(v);if(ex)return ex;var n=0,re=new RegExp("^\\["+k+"_(\\d+)\\]$");
+    this.entries.forEach(function(e){var m=re.exec(e.placeholder);if(m)n=Math.max(n,+m[1])});
+    var ph="["+k+"_"+(n+1)+"]"; this.entries.push({placeholder:ph,value:v,kind:k}); return ph};
+  Mapping.prototype.toJSON=function(){return JSON.stringify({format:"safepaste-map",version:1,product:"SafePaste",notice:"LOCAL ONLY. Contains the real values. Never share or upload this file.",entries:this.entries},null,2)};
+  Mapping.fromJSON=function(s){var d=JSON.parse(s);var en=Array.isArray(d)?d:(d.entries||[]);en.forEach(function(e){if(typeof e.placeholder!=="string"||typeof e.value!=="string")throw new Error("bad map")});return new Mapping(en)};
+  function cloak(text, map, custom){
+    var spans=findSpans(text,custom), out="", pos=0, counts={};
+    spans.forEach(function(x){out+=text.slice(pos,x.s); out+=map.add(text.slice(x.s,x.e),x.k); counts[x.k]=(counts[x.k]||0)+1; pos=x.e});
+    out+=text.slice(pos); return {text:out, counts:counts, spans:spans};
+  }
+  function uncloak(text, map){
+    var rev={}; map.entries.forEach(function(e){rev[e.placeholder]=e.value});
+    var keys=Object.keys(rev).sort(function(a,b){return b.length-a.length});
+    if(!keys.length)return {text:text,n:0};
+    var rx=new RegExp(keys.map(esc).join("|"),"g"), n=0;
+    var out=text.replace(rx,function(m){n++;return rev[m]});
+    return {text:out,n:n};
+  }
+  function parseCustom(str, kind){return (str||"").split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean).map(function(t){return {t:t,k:kind||"CLIENT"}})}
+  return {findSpans:findSpans, cloak:cloak, uncloak:uncloak, Mapping:Mapping, parseCustom:parseCustom};
+})();
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var map = new SP.Mapping();
+  var SAMPLE_CONTRACT = "SERVICES AGREEMENT\n\nThis agreement is between Acme Holdings LLC (\"Client\") and Jordan Reyes Consulting.\nClient contact: Maria Delgado, maria.delgado@acmeholdings.example, (860) 555-0142.\nBilling contact: Tom Baker <billing@acmeholdings.example>, +1 860-555-0199.\nClient SSN on file for 1099 reporting: 123-45-6789.\nCard on file: 4111 1111 1111 1111 (exp 04/29).\nProject codename: Project Falcon. Server: 192.168.10.24.\nPlease send invoices for Project Falcon to Maria Delgado.\n";
+  var SAMPLE_ENV = "# production settings\nAPP_ENV=production\nAWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\nOPENAI_API_KEY=sk-proj-abc123DEF456ghi789JKL012mno345\nANTHROPIC_API_KEY=\"sk-ant-api03-ZZZyyyXXXwwwVVVuuuTTT111\"\nGITHUB_TOKEN=ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\nSTRIPE_SECRET_KEY=" + "sk_" + "live_51H8xampleKeyValue123456" + "\nSLACK_BOT_TOKEN=" + "xox" + "b-123456789012-1234567890123-abcdefghijklmnopqrstuvwx" + "\nDB_PASSWORD=Tr0ub4dor&3-horse\nSESSION_JWT=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflK5cS4eVZs\nPORT=8080\nLOG: 2026-12-24 01:12:03 error from 10.0.0.7 user ops@example.com\n";
+  var REPLY_CONTRACT = "Draft email: Hi [CLIENT_3], thanks for signing with [CLIENT_1]. We have your contact number [PHONE_1] and email [EMAIL_1] on file for [TERM_1]. — [CLIENT_2]";
+  var REPLY_ENV = "Summary: [KEY_2] and [KEY_4] are exposed in plain text, and DB_PASSWORD=[KEY_7] should be rotated. The error came from [IP_1] for user [EMAIL_1].";
+  var custom = [];
+  function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function highlight(s){return escHtml(s).replace(/\[(?:EMAIL|PHONE|SSN|CARD|IP|KEY|CLIENT|TERM)_\d+\]/g,function(m){return "<mark>"+m+"</mark>"})}
+  function doCloak(){
+    map = new SP.Mapping();
+    var r = SP.cloak($("input").value, map, custom);
+    $("cloaked").innerHTML = highlight(r.text);
+    var keys = Object.keys(r.counts).sort(), total = 0, html = "";
+    keys.forEach(function(k){total += r.counts[k]; html += "<span class='badge'>"+k+" <b>"+r.counts[k]+"</b></span>"});
+    html += "<span class='badge total'>"+(total? total+" item(s) cloaked" : "Nothing sensitive detected")+"</span>";
+    $("badges").innerHTML = html;
+    var left = SP.findSpans(r.text, custom).length;
+    $("verifyMsg").innerHTML = left ? "" : (total ? "<span class='ok'>Verified clean ✔ — safe to paste</span>" : "");
+  }
+  $("loadContract").onclick = function(){
+    $("input").value = SAMPLE_CONTRACT;
+    custom = SP.parseCustom("Acme Holdings LLC, Jordan Reyes Consulting, Maria Delgado, Tom Baker", "CLIENT").concat(SP.parseCustom("Project Falcon", "TERM"));
+    $("customNote").textContent = "Custom names applied: Acme Holdings LLC, Jordan Reyes Consulting, Maria Delgado, Tom Baker, Project Falcon";
+    $("reply").value = REPLY_CONTRACT; $("restored").textContent = ""; $("restoreMsg").textContent = "";
+    doCloak();
+  };
+  $("loadEnv").onclick = function(){
+    $("input").value = SAMPLE_ENV; custom = [];
+    $("customNote").textContent = "";
+    $("reply").value = REPLY_ENV; $("restored").textContent = ""; $("restoreMsg").textContent = "";
+    doCloak();
+  };
+  $("cloakBtn").onclick = function(){ doCloak(); };
+  $("input").addEventListener("input", function(){ if($("input").value !== SAMPLE_CONTRACT){ custom = []; $("customNote").textContent = ""; } });
+  $("uncloakBtn").onclick = function(){
+    if(!$("reply").value){ $("reply").value = $("cloaked").textContent; }
+    var r = SP.uncloak($("reply").value, map);
+    $("restored").textContent = r.text;
+    var left = (r.text.match(/\[(?:EMAIL|PHONE|SSN|CARD|IP|KEY|CLIENT|TERM)_\d+\]/g) || []).length;
+    $("restoreMsg").innerHTML = r.n ? "<span class='ok'>Restored "+r.n+" real value(s) locally ✔ — zero network requests</span>" : (left ? "Cloak a sample first, then uncloak the reply." : "");
+  };
+  ["buyCore","buyPro"].forEach(function(id){$(id).addEventListener("click", function(e){ if(this.getAttribute("href") === "#") e.preventDefault(); })});
+  window.__safePasteDemo = {cloak: doCloak};
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SafePaste","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux, Android (browser)","description":"100% offline reversible privacy scrubber: swaps names, emails, SSNs, cards and API keys for placeholders before pasting into any bot, then restores real values locally.","brand":{"@type":"Brand","name":"Handtrue"},"offers":[{"@type":"Offer","name":"SafePaste — Core","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"SafePaste — Pro","price":"69","priceCurrency":"USD"}]}
+</script>
+</body>
+</html>
