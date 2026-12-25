@@ -42,7 +42,7 @@ const TOOLS = [
   { id: "rulesync", name: "RuleSync", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: GUM, page: "/rulesync/" },
   { id: "mcpdoctor", name: "MCP Doctor", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: "https://ttbnco.gumroad.com/l/mcp-doctor-core", page: "/mcp-doctor/" },
   { id: "voiceprint", name: "VoicePrint Macro", ic: "🗣️", desc: "Voice-profile calibration checklist & phrase templates", pack: "https://ttbnco.gumroad.com/l/tulsij", page: null },
-  { id: "quorum", name: "Quorum", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: GUM, page: "/quorum/" }
+  { id: "quorum", name: "Quorum", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: "https://ttbnco.gumroad.com/l/quorum-core", page: "/quorum/" }
 ];
 
 /* =========================================================
