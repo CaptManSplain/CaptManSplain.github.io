@@ -1,8 +1,8 @@
 {
   "id": "/app/",
-  "name": "Handtrue — Tools That Stay Yours",
-  "short_name": "Handtrue",
-  "description": "12 offline Handtrue tools that run 100% in your browser. Nothing is uploaded.",
+  "name": "GuardAnvil — Tools That Stay Yours",
+  "short_name": "GuardAnvil",
+  "description": "12 offline GuardAnvil tools that run 100% in your browser. Nothing is uploaded.",
   "start_url": "/app/",
   "scope": "/app/",
   "display": "standalone",

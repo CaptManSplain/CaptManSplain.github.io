@@ -1,5 +1,5 @@
-/* Handtrue App — offline-first service worker. (c) Tom Coady — All Rights Reserved. */
-const VERSION = "handtrue-app-v5";
+/* GuardAnvil App — offline-first service worker. (c) Tom Coady — All Rights Reserved. */
+const VERSION = "guardanvil-app-v6";
 const PRECACHE = [
   "/app/", "/app/index.html", "/app/app.js", "/app/styles.css", "/app/manifest.webmanifest",
   "/app/icons/icon-192.png", "/app/icons/icon-512.png", "/app/icons/icon-maskable-512.png", "/app/icons/apple-touch-icon.png"
@@ -8,7 +8,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k.startsWith("handtrue-app-")).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k.startsWith("guardanvil-app-")).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;

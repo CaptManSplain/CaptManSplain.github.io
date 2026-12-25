@@ -1,4 +1,4 @@
-/* Handtrue App — 12 browser-local tools. (c) 2026 Tom Coady / Handtrue — All Rights Reserved. Proprietary. */
+/* GuardAnvil App — 12 browser-local tools. (c) 2026 Tom Coady / GuardAnvil — All Rights Reserved. Proprietary. */
 (function () {
 "use strict";
 
@@ -6,7 +6,7 @@
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-const STORE = "handtrue.app.";
+const STORE = "guardanvil.app.";
 function load(k, d) { try { const v = localStorage.getItem(STORE + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch (e) { toast("Storage full or blocked"); } }
 let toastT;
@@ -125,12 +125,12 @@ function parseRamble(text, now) {
 function icsDate(d, utc) { return utc ? d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "") : d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; }
 function icsEsc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
 function buildICS(items, alarm) {
-  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Handtrue//PocketDesk//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GuardAnvil//PocketDesk//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
   items.forEach((it) => {
     const start = it.when ? new Date(it.when) : new Date(Date.now() + 86400000);
     const end = new Date(start.getTime() + 3600000);
-    L.push("BEGIN:VEVENT", "UID:" + it.id + "@handtrue-pocketdesk", "DTSTAMP:" + icsDate(new Date(), true),
-      "DTSTART:" + icsDate(start), "DTEND:" + icsDate(end), "SUMMARY:" + icsEsc(it.text), "DESCRIPTION:Captured with Handtrue PocketDesk");
+    L.push("BEGIN:VEVENT", "UID:" + it.id + "@guardanvil-pocketdesk", "DTSTAMP:" + icsDate(new Date(), true),
+      "DTSTART:" + icsDate(start), "DTEND:" + icsDate(end), "SUMMARY:" + icsEsc(it.text), "DESCRIPTION:Captured with GuardAnvil PocketDesk");
     if (alarm) L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(it.text), "TRIGGER:-PT0M", "END:VALARM");
     L.push("END:VEVENT");
   });
@@ -184,7 +184,7 @@ function PocketDesk(root) {
     return '<ul class="list">' + arr.map((it) => '<li><div class="grow">' + esc(it.text) + (it.when ? '<div class="small muted">🕒 ' + esc(fmtDate(new Date(it.when))) + (it.hasTime ? "" : " (default time)") + "</div>" : "") + '</div><button class="btn ghost sm" data-del="' + kind + ":" + it.id + '" aria-label="Remove">✕</button></li>').join("") + "</ul>";
   }
   function render(r, text) {
-    const botJson = JSON.stringify({ source: "Handtrue PocketDesk", created: new Date().toISOString(), transcript: text, tasks: r.bot.map((b) => ({ id: b.id, action: b.action, text: b.text, due: b.when, status: "pending" })) }, null, 2);
+    const botJson = JSON.stringify({ source: "GuardAnvil PocketDesk", created: new Date().toISOString(), transcript: text, tasks: r.bot.map((b) => ({ id: b.id, action: b.action, text: b.text, due: b.when, status: "pending" })) }, null, 2);
     $("#emOut", root).innerHTML = `<div class="grid2" style="grid-template-columns:repeat(4,1fr)"><div class="stat"><b>${r.notes.length}</b><span>Notes</span></div><div class="stat"><b>${r.events.length}</b><span>Calendar</span></div><div class="stat"><b>${r.reminders.length}</b><span>Reminders</span></div><div class="stat"><b>${r.bot.length}</b><span>Bot tasks</span></div></div>
     <div class="card" style="margin-top:14px"><h3>📝 Notes (Markdown)</h3><div class="out" id="emNotes">${esc(notesMarkdown(r.notes, text))}</div>
       <div class="row"><button class="btn sm" data-dl="notes">Download .md</button><button class="btn ghost sm" data-cp="notes">Copy</button></div></div>
@@ -220,7 +220,7 @@ function walkieConfirm(r) {
   return "Got it — logged " + parts.slice(0, -1).join(", ") + ", and " + parts[parts.length - 1] + ".";
 }
 function botInboxJSON(text, r, source, extra) {
-  return JSON.stringify(Object.assign({ source: "Handtrue PocketDesk", input_source: source || "typed_fallback", created: new Date().toISOString(), transcript: text,
+  return JSON.stringify(Object.assign({ source: "GuardAnvil PocketDesk", input_source: source || "typed_fallback", created: new Date().toISOString(), transcript: text,
     tasks: r.bot.map((b) => ({ id: b.id, action: b.action, text: b.text, due: b.when, status: "pending", input_source: source || "typed_fallback" })) }, extra || {}), null, 2);
 }
 let walkieAudio = null;
@@ -383,7 +383,7 @@ function setupPocketDeskModes(root, showInStandard) {
   g("wkTyped").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); sendTyped(); } };
   g("wkAllMd").onclick = () => { if (!log.length) { toast("Log is empty"); return; } download("pocketdesk-walkie-log-" + stamp() + ".md", logMd(), "text/markdown"); };
   g("wkAllBot").onclick = () => { if (!log.length) { toast("Log is empty"); return; } const tasks = []; log.forEach((t) => t.result.bot.forEach((b) => tasks.push({ id: b.id, action: b.action, text: b.text, due: b.when, status: "pending", input_source: t.input_source, turn_id: t.id, captured: t.at })));
-    download("bot-inbox.json", JSON.stringify({ source: "Handtrue PocketDesk Walkie Mode", created: new Date().toISOString(), turns: log.map((t) => ({ id: t.id, at: t.at, input_source: t.input_source })), tasks }, null, 2), "application/json"); };
+    download("bot-inbox.json", JSON.stringify({ source: "GuardAnvil PocketDesk Walkie Mode", created: new Date().toISOString(), turns: log.map((t) => ({ id: t.id, at: t.at, input_source: t.input_source })), tasks }, null, 2), "application/json"); };
   g("wkClearLog").onclick = () => { if (log.length && confirm("Clear the Walkie Thread Log?")) { log = []; save("pocketdesk.walkie.log", log); drawLog(); } };
   drawLog();
   setMode(prefs.mode === "standard" ? "standard" : "walkie");
@@ -599,7 +599,7 @@ function ThreadVault(root) {
   g("tvSearch").oninput = (e) => { q = e.target.value; draw(); };
   const toMd = () => "# ThreadVault export — " + new Date().toLocaleString() + "\n\n" + items.map((i) => "## " + (i.title || "Untitled") + "\n\n" + (i.tags.length ? "Tags: " + i.tags.map((t) => "#" + t).join(" ") + "\n\n" : "") + i.body + "\n\n_Saved " + new Date(i.updated).toISOString() + "_\n").join("\n---\n\n");
   g("tvMd").onclick = () => download("threadvault-" + stamp() + ".md", toMd(), "text/markdown");
-  g("tvJson").onclick = () => download("threadvault-" + stamp() + ".json", JSON.stringify({ app: "Handtrue ThreadVault", exported: new Date().toISOString(), items }, null, 2), "application/json");
+  g("tvJson").onclick = () => download("threadvault-" + stamp() + ".json", JSON.stringify({ app: "GuardAnvil ThreadVault", exported: new Date().toISOString(), items }, null, 2), "application/json");
   g("tvImp").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d) ? d : d.items; if (!Array.isArray(arr)) throw new Error("bad"); const ids = new Set(items.map((i) => i.id)); arr.forEach((x) => { if (x && typeof x.body === "string" && !ids.has(x.id)) items.push({ id: x.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: x.title || "", body: x.body, tags: Array.isArray(x.tags) ? x.tags : [], created: x.created || Date.now(), updated: x.updated || Date.now() }); }); save("threadvault", items); draw(); toast("Imported"); } catch (err) { toast("Not a valid ThreadVault JSON"); } e.target.value = ""; };
   draw();
 }
@@ -627,12 +627,12 @@ function SnapLock(root) {
   async function setFile(f) { fileInfo = { name: f.name, size: f.size, type: f.type, buf: await f.arrayBuffer() }; drop.textContent = "File: " + f.name + " (" + f.size.toLocaleString() + " bytes)"; }
   g("slClearFile").onclick = () => { fileInfo = null; drop.innerHTML = 'Or drop a file here / <u>choose a file</u><input type="file" id="slFile" hidden>'; g("slFile").onchange = (e) => { if (e.target.files[0]) setFile(e.target.files[0]); }; };
   async function currentHash() { if (fileInfo) return { hash: await sha256Hex(fileInfo.buf), kind: "file", name: fileInfo.name, size: fileInfo.size }; const t = g("slText").value; if (!t) return null; return { hash: await sha256Hex(t), kind: "text", name: "(pasted text)", size: new TextEncoder().encode(t).length }; }
-  function receiptText(r) { return ["SNAPLOCK PROOF-OF-EXISTENCE RECEIPT", "-----------------------------------", "Label:      " + (r.label || "-"), "Owner:      " + (r.owner || "-"), "Source:     " + r.name + " [" + r.kind + "]", "Bytes:      " + r.size, "Algorithm:  SHA-256", "Hash:       " + r.hash, "Timestamp:  " + r.iso + " (" + r.local + ")", "Generator:  Handtrue SnapLock (browser-local)"].join("\n"); }
+  function receiptText(r) { return ["SNAPLOCK PROOF-OF-EXISTENCE RECEIPT", "-----------------------------------", "Label:      " + (r.label || "-"), "Owner:      " + (r.owner || "-"), "Source:     " + r.name + " [" + r.kind + "]", "Bytes:      " + r.size, "Algorithm:  SHA-256", "Hash:       " + r.hash, "Timestamp:  " + r.iso + " (" + r.local + ")", "Generator:  GuardAnvil SnapLock (browser-local)"].join("\n"); }
   function drawHist() { g("slHist").innerHTML = receipts.length ? receipts.slice().reverse().map((r) => '<li><div class="grow"><b>' + esc(r.label || r.name) + '</b><div class="small" style="word-break:break-all">' + esc(r.hash) + '</div><div class="small muted">' + esc(r.local) + '</div></div><button class="btn ghost sm" data-rcpt="' + esc(r.hash + r.iso) + '">TXT</button></li>').join("") : '<li class="muted">No receipts yet.</li>';
     $$("[data-rcpt]", g("slHist")).forEach((b) => b.onclick = () => { const r = receipts.find((x) => x.hash + x.iso === b.dataset.rcpt); download("snaplock-receipt-" + stamp(new Date(r.iso)) + ".txt", receiptText(r)); }); }
   g("slRun").onclick = async () => {
     try { const c = await currentHash(); if (!c) { toast("Paste text or choose a file"); return; }
-      const now = new Date(); const r = Object.assign(c, { label: g("slLabel").value.trim(), owner: g("slOwner").value.trim(), iso: now.toISOString(), local: now.toString(), algorithm: "SHA-256", generator: "Handtrue SnapLock" });
+      const now = new Date(); const r = Object.assign(c, { label: g("slLabel").value.trim(), owner: g("slOwner").value.trim(), iso: now.toISOString(), local: now.toString(), algorithm: "SHA-256", generator: "GuardAnvil SnapLock" });
       receipts.push(r); if (receipts.length > 200) receipts = receipts.slice(-200); save("snaplock", receipts);
       g("slOut").innerHTML = '<h3>Receipt</h3><div class="out" id="slRcpt">' + esc(receiptText(r)) + '</div><div class="row"><button class="btn sm" id="slTxt">Download .txt</button><button class="btn ghost sm" id="slJson">Download .json</button><button class="btn ghost sm" id="slCp">Copy hash</button></div>';
       g("slTxt").onclick = () => download("snaplock-receipt-" + stamp(now) + ".txt", receiptText(r));
@@ -699,8 +699,8 @@ function rsRender(rules, meta, kind) {
   const list = rules.map((r) => r.trim()).filter(Boolean);
   const title = meta.title || "Project Rules";
   const bullets = list.map((r) => "- " + r.replace(/^[-*]\s+/, "")).join("\n");
-  if (kind === "cursorrules") return "# " + title + "\n# Synced by Handtrue RuleSync — edit the master list, not this file.\n\n" + bullets + "\n";
-  if (kind === "claude") return "# " + title + "\n\nThis file provides guidance to Claude Code when working with code in this repository.\n\n## Rules\n\n" + bullets + "\n\n<!-- Synced by Handtrue RuleSync -->\n";
+  if (kind === "cursorrules") return "# " + title + "\n# Synced by GuardAnvil RuleSync — edit the master list, not this file.\n\n" + bullets + "\n";
+  if (kind === "claude") return "# " + title + "\n\nThis file provides guidance to Claude Code when working with code in this repository.\n\n## Rules\n\n" + bullets + "\n\n<!-- Synced by GuardAnvil RuleSync -->\n";
   if (kind === "agents") return "# AGENTS.md — " + title + "\n\nInstructions for coding agents working in this repository.\n\n## Rules\n\n" + list.map((r, i) => (i + 1) + ". " + r.replace(/^[-*]\s+/, "")).join("\n") + "\n";
   return "# Copilot Instructions — " + title + "\n\nFollow these repository rules:\n\n" + bullets + "\n";
 }
@@ -846,9 +846,9 @@ function VoicePrint(root) {
     } catch (e) { g("vpRecStat").textContent = "Mic unavailable or denied."; }
   };
   g("vpStop").onclick = () => { if (mr && mr.state !== "inactive") mr.stop(); };
-  const exportObj = () => ({ app: "Handtrue VoicePrint Macro", exported: new Date().toISOString(), calibration: VP_STEPS.map(([t], i) => ({ step: t, done: !!st.checks[i] })), phrases: st.phrases });
+  const exportObj = () => ({ app: "GuardAnvil VoicePrint Macro", exported: new Date().toISOString(), calibration: VP_STEPS.map(([t], i) => ({ step: t, done: !!st.checks[i] })), phrases: st.phrases });
   g("vpJson").onclick = () => download("voiceprint-templates-" + stamp() + ".json", JSON.stringify(exportObj(), null, 2), "application/json");
-  g("vpYaml").onclick = () => { const y = "app: Handtrue VoicePrint Macro\nphrases:\n" + st.phrases.map((p) => "  - say: " + JSON.stringify(p.say) + "\n    does: " + JSON.stringify(p.does)).join("\n") + "\n"; download("voiceprint-templates-" + stamp() + ".yaml", y, "text/yaml"); };
+  g("vpYaml").onclick = () => { const y = "app: GuardAnvil VoicePrint Macro\nphrases:\n" + st.phrases.map((p) => "  - say: " + JSON.stringify(p.say) + "\n    does: " + JSON.stringify(p.does)).join("\n") + "\n"; download("voiceprint-templates-" + stamp() + ".yaml", y, "text/yaml"); };
   g("vpMd").onclick = () => download("voiceprint-checklist-" + stamp() + ".md", "# VoicePrint Macro — Calibration Checklist\n\n" + VP_STEPS.map(([t, d], i) => "- [" + (st.checks[i] ? "x" : " ") + "] **" + t + "** — " + d).join("\n") + "\n\n## Phrase templates\n\n| Say | Do |\n|---|---|\n" + st.phrases.map((p) => "| " + p.say + " | " + p.does + " |").join("\n") + "\n", "text/markdown");
   drawChecks(); drawPhrases(); drawSamples();
 }
@@ -909,7 +909,7 @@ function quorumRun(boardKey, pitch, maxTurns) {
   return { board: board.name, pitch: p, turns, votes, total, verdict, risks, maxTurns };
 }
 function quorumMemo(r) {
-  return "# Quorum Decision Memo — " + r.board + "\n\n_Generated " + new Date().toLocaleString() + " by Handtrue Quorum (browser-local)_\n\n## Pitch\n\n> " + r.pitch.replace(/\n/g, "\n> ") + "\n\n## Debate (" + r.turns.length + " turns, cap " + r.maxTurns + ")\n\n" + r.turns.map((t) => t.n + ". **" + t.role + "** _(" + t.stance + ")_ — " + t.text).join("\n") + "\n\n## Votes\n\n| Role | Score |\n|---|---|\n" + Object.keys(r.votes).map((k) => "| " + k + " | " + (r.votes[k] > 0 ? "+" : "") + r.votes[k] + " |").join("\n") + "\n| **Total** | **" + (r.total > 0 ? "+" : "") + r.total + "** |\n\n## Chair Verdict: " + r.verdict + "\n\n" + (r.verdict === "GO" ? "The board supports moving ahead. Ship a small version and measure." : r.verdict === "NO-GO" ? "The board does not support this as pitched. Rework the weak points below before revisiting." : "Proceed only after addressing the conditions below with a low-cost test.") + "\n\n### Conditions / open risks\n\n" + (r.risks.length ? r.risks.map((x) => "- " + x).join("\n") : "- None raised.") + "\n\n_Note: the in-app board uses local rule-based debate roles. The full Quorum desktop pack runs real model-backed boards with your own keys._\n";
+  return "# Quorum Decision Memo — " + r.board + "\n\n_Generated " + new Date().toLocaleString() + " by GuardAnvil Quorum (browser-local)_\n\n## Pitch\n\n> " + r.pitch.replace(/\n/g, "\n> ") + "\n\n## Debate (" + r.turns.length + " turns, cap " + r.maxTurns + ")\n\n" + r.turns.map((t) => t.n + ". **" + t.role + "** _(" + t.stance + ")_ — " + t.text).join("\n") + "\n\n## Votes\n\n| Role | Score |\n|---|---|\n" + Object.keys(r.votes).map((k) => "| " + k + " | " + (r.votes[k] > 0 ? "+" : "") + r.votes[k] + " |").join("\n") + "\n| **Total** | **" + (r.total > 0 ? "+" : "") + r.total + "** |\n\n## Chair Verdict: " + r.verdict + "\n\n" + (r.verdict === "GO" ? "The board supports moving ahead. Ship a small version and measure." : r.verdict === "NO-GO" ? "The board does not support this as pitched. Rework the weak points below before revisiting." : "Proceed only after addressing the conditions below with a low-cost test.") + "\n\n### Conditions / open risks\n\n" + (r.risks.length ? r.risks.map((x) => "- " + x).join("\n") : "- None raised.") + "\n\n_Note: the in-app board uses local rule-based debate roles. The full Quorum desktop pack runs real model-backed boards with your own keys._\n";
 }
 function Quorum(root) {
   const st = load("quorum", { board: "founder", pitch: "", turns: 6, last: null });
@@ -938,11 +938,11 @@ function packBox(tool) {
   const links = [];
   if (tool.page) links.push('<a class="btn ghost sm" href="' + tool.page + '">Product page</a>');
   links.push('<a class="btn sm" href="' + tool.pack + '" target="_blank" rel="noopener">Get the full ' + esc(tool.name) + ' desktop/CLI pack →</a>');
-  return '<div class="pack"><span>This in-app version runs locally in your browser. ' + (tool.pack === ALL_ACCESS ? "The full pack is included in Handtrue All-Access ($119/yr or $199 Lifetime)." : "") + '</span><span class="row" style="margin:0">' + links.join("") + "</span></div>";
+  return '<div class="pack"><span>This in-app version runs locally in your browser. ' + (tool.pack === ALL_ACCESS ? "The full pack is included in GuardAnvil All-Access ($119/yr or $199 Lifetime)." : "") + '</span><span class="row" style="margin:0">' + links.join("") + "</span></div>";
 }
 const RENDER = { pocketdesk: PocketDesk, safepaste: SafePaste, draftguard: DraftGuard, tokentrim: TokenTrim, burnguard: BurnGuard, threadvault: ThreadVault, snaplock: SnapLock, cleanfile: CleanFile, rulesync: RuleSync, mcpdoctor: MCPDoctor, voiceprint: VoicePrint, quorum: Quorum };
 function home() {
-  $("#view").innerHTML = '<div class="card"><h2>Handtrue App Suite</h2><p class="sub">12 offline tools in one installable app for Android, iPhone, Mac and Windows. Everything runs in your browser — no account, no uploads, works offline once installed.</p><div class="home-grid">' + TOOLS.map((t) => '<button class="tile" data-go="' + t.id + '"><span class="ic">' + t.ic + "</span><b>" + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></button>").join("") + "</div></div>";
+  $("#view").innerHTML = '<div class="card"><h2>GuardAnvil App Suite</h2><p class="sub">12 offline tools in one installable app for Android, iPhone, Mac and Windows. Everything runs in your browser — no account, no uploads, works offline once installed.</p><div class="home-grid">' + TOOLS.map((t) => '<button class="tile" data-go="' + t.id + '"><span class="ic">' + t.ic + "</span><b>" + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></button>").join("") + "</div></div>";
   $$("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
 }
 function go(id) { if (location.hash.slice(1) !== id) location.hash = id; else route(); }
@@ -950,10 +950,10 @@ function route() {
   const id = location.hash.slice(1);
   const tool = TOOLS.find((t) => t.id === id);
   $$(".tool").forEach((b) => b.classList.toggle("active", b.dataset.id === (tool ? id : "home")));
-  if (!tool) { home(); document.title = "Handtrue — Tools That Stay Yours"; window.scrollTo(0, 0); return; }
+  if (!tool) { home(); document.title = "GuardAnvil — Tools That Stay Yours"; window.scrollTo(0, 0); return; }
   $("#view").innerHTML = "";
   try { RENDER[id]($("#view")); } catch (e) { $("#view").innerHTML = '<div class="card"><h2>' + esc(tool.name) + '</h2><p class="pill bad">Error: ' + esc(e.message) + "</p></div>"; console.error(e); }
-  document.title = tool.name + " · Handtrue";
+  document.title = tool.name + " · GuardAnvil";
   window.scrollTo(0, 0);
 }
 function buildNav() {
@@ -970,7 +970,7 @@ const installBtn = $("#installBtn");
 const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; if (!isStandalone()) installBtn.hidden = false; });
-window.addEventListener("appinstalled", () => { installBtn.hidden = true; deferredPrompt = null; toast("Handtrue installed"); });
+window.addEventListener("appinstalled", () => { installBtn.hidden = true; deferredPrompt = null; toast("GuardAnvil installed"); });
 if (isIOS && !isStandalone()) { installBtn.hidden = false; }
 installBtn.onclick = async () => {
   if (deferredPrompt) { deferredPrompt.prompt(); const c = await deferredPrompt.userChoice; deferredPrompt = null; if (c && c.outcome === "accepted") installBtn.hidden = true; return; }
@@ -999,5 +999,5 @@ buildNav();
 route();
 
 /* expose pure functions for testing */
-window.HandtrueApp = { walkieConfirm, botInboxJSON, parseRamble, buildICS, safeScrub, safeRestore, draftLint, trimPrompt, estTokens, cleanText, rsRender, mcpDiagnose, quorumRun, quorumMemo, TOOLS };
+window.GuardAnvilApp = { walkieConfirm, botInboxJSON, parseRamble, buildICS, safeScrub, safeRestore, draftLint, trimPrompt, estTokens, cleanText, rsRender, mcpDiagnose, quorumRun, quorumMemo, TOOLS };
 })();

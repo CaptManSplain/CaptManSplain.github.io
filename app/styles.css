@@ -1,4 +1,4 @@
-/* Handtrue App — (c) Tom Coady — All Rights Reserved. */
+/* GuardAnvil App — (c) Tom Coady — All Rights Reserved. */
 :root{--bg:#1C1F24;--panel:#24282F;--panel2:#2C313A;--line:#3A404B;--fg:#FFFFFF;--muted:#A7ADB8;--amber:#F59E0B;--amber2:#FBBF24;--ok:#34D399;--bad:#F87171;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
