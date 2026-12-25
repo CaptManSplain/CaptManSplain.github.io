@@ -7,6 +7,7 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 const STORE = "guardanvil.app.";
+try { for (const [o, n] of [["safepaste", "scrubcloak"], ["tokentrim", "promptcrimp"], ["burnguard", "fusebrake"], ["threadvault", "chatstrongbox"], ["snaplock", "pointlatch"], ["quorum", "benchgavel"], ["voiceprint", "voiceetch"], ["mcpdoctor", "probegauge"]]) { const ov = localStorage.getItem(STORE + o); if (ov != null && localStorage.getItem(STORE + n) == null) localStorage.setItem(STORE + n, ov); } } catch (e) {}
 function load(k, d) { try { const v = localStorage.getItem(STORE + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch (e) { toast("Storage full or blocked"); } }
 let toastT;
@@ -33,17 +34,17 @@ const ALL_ACCESS = "https://ttbnco.gumroad.com/l/guardanvil-all-access-annual";
 /* ---------- tool registry ---------- */
 const TOOLS = [
   { id: "pocketdesk", name: "PocketDesk", ic: "🎙️", desc: "1-tap voice-to-action: ramble → notes, calendar, reminders, bot queue", pack: "https://ttbnco.gumroad.com/l/pocketdesk", page: null },
-  { id: "safepaste", name: "SafePaste", ic: "🛡️", desc: "Reversible PII & secret scrubber", pack: "https://ttbnco.gumroad.com/l/safepaste-core", page: "/safepaste/" },
+  { id: "scrubcloak", name: "ScrubCloak", ic: "🛡️", desc: "Reversible PII & secret scrubber", pack: "https://ttbnco.gumroad.com/l/safepaste-core", page: "/scrubcloak/" },
   { id: "draftguard", name: "DraftGuard", ic: "✉️", desc: "Pre-send lint score for outgoing messages", pack: ALL_ACCESS, page: "/draftguard/" },
-  { id: "tokentrim", name: "TokenTrim", ic: "✂️", desc: "Stage 1 of the Two-Stage Token Pipeline: token estimate, compressor & savings calculator", pack: ALL_ACCESS, page: "/tokentrim/" },
-  { id: "burnguard", name: "BurnGuard", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: ALL_ACCESS, page: "/burnguard/" },
-  { id: "threadvault", name: "ThreadVault", ic: "🗄️", desc: "Local snippet vault with search, tags & export", pack: "https://ttbnco.gumroad.com/l/threadvault-core", page: "/threadvault/" },
-  { id: "snaplock", name: "SnapLock", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: ALL_ACCESS, page: "/snaplock/" },
+  { id: "promptcrimp", name: "PromptCrimp", ic: "✂️", desc: "Stage 1 of the Two-Stage Token Pipeline: token estimate, compressor & savings calculator", pack: ALL_ACCESS, page: "/promptcrimp/" },
+  { id: "fusebrake", name: "FuseBrake", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: ALL_ACCESS, page: "/fusebrake/" },
+  { id: "chatstrongbox", name: "ChatStrongbox", ic: "🗄️", desc: "Local snippet vault with search, tags & export", pack: "https://ttbnco.gumroad.com/l/threadvault-core", page: "/chatstrongbox/" },
+  { id: "pointlatch", name: "PointLatch", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: ALL_ACCESS, page: "/pointlatch/" },
   { id: "fileguard", name: "FileGuard", ic: "🧹", desc: "Dedupe, trim & clean messy CSV/text/logs", pack: ALL_ACCESS, page: "/fileguard/" },
   { id: "syncguard", name: "SyncGuard", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: ALL_ACCESS, page: "/syncguard/" },
-  { id: "mcpdoctor", name: "MCP Doctor", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: ALL_ACCESS, page: "/mcp-doctor/" },
-  { id: "voiceprint", name: "VoicePrint Macro", ic: "🗣️", desc: "Voice-profile calibration checklist & phrase templates", pack: "https://ttbnco.gumroad.com/l/tulsij", page: null },
-  { id: "quorum", name: "Quorum", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: "https://ttbnco.gumroad.com/l/quorum-core", page: "/quorum/" }
+  { id: "probegauge", name: "ProbeGauge", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: ALL_ACCESS, page: "/probegauge/" },
+  { id: "voiceetch", name: "VoiceEtch", ic: "🗣️", desc: "Voice-profile calibration checklist & phrase templates", pack: "https://ttbnco.gumroad.com/l/tulsij", page: null },
+  { id: "benchgavel", name: "BenchGavel", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: "https://ttbnco.gumroad.com/l/quorum-core", page: "/benchgavel/" }
 ];
 
 /* =========================================================
@@ -390,7 +391,7 @@ function setupPocketDeskModes(root, showInStandard) {
 }
 
 /* =========================================================
-   SafePaste
+   ScrubCloak
    ========================================================= */
 const SP_PATTERNS = [
   { tag: "KEY", re: /\b(?:sk-(?:ant-|proj-|live-|test-)?[A-Za-z0-9_\-]{16,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xai-[A-Za-z0-9_\-]{16,}|xox[baprs]-[A-Za-z0-9\-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_\-]{30,})\b/g },
@@ -416,9 +417,9 @@ function safeScrub(text, names, prevMap) {
   return { out, map };
 }
 function safeRestore(text, map) { let out = text; Object.keys(map || {}).sort((a, b) => b.length - a.length).forEach((p) => { out = out.split(p).join(map[p]); }); return out; }
-function SafePaste(root) {
-  const st = load("safepaste", { input: "", names: "", map: {}, output: "" });
-  root.innerHTML = `<div class="card"><h2>🛡️ SafePaste</h2><p class="sub">Swap emails, phones, SSNs, card numbers, IPs and API keys (sk-, ghp_, xai-…) for stable placeholders like [EMAIL_1]. The same value always gets the same placeholder. Paste the bot's reply back and tap Restore.</p>
+function ScrubCloak(root) {
+  const st = load("scrubcloak", { input: "", names: "", map: {}, output: "" });
+  root.innerHTML = `<div class="card"><h2>🛡️ ScrubCloak</h2><p class="sub">Swap emails, phones, SSNs, card numbers, IPs and API keys (sk-, ghp_, xai-…) for stable placeholders like [EMAIL_1]. The same value always gets the same placeholder. Paste the bot's reply back and tap Restore.</p>
     <label for="spIn">Text to scrub — or a bot reply containing placeholders to restore</label><textarea id="spIn"></textarea>
     <label for="spNames">Client / private names to scrub too (comma-separated, optional)</label><input type="text" id="spNames">
     <div class="row"><button class="btn" id="spScrub">Scrub</button><button class="btn ghost" id="spRestore">Restore</button><button class="btn ghost" id="spSample">Sample</button><button class="btn ghost" id="spReset">Reset map</button></div>
@@ -427,7 +428,7 @@ function SafePaste(root) {
     <h3>Placeholder map (stays on this device)</h3><div id="spMap"></div></div>` + packBox(TOOLS[1]);
   const inp = $("#spIn", root), names = $("#spNames", root), out = $("#spOut", root);
   inp.value = st.input; names.value = st.names; out.textContent = st.output;
-  function persist(output) { save("safepaste", { input: inp.value, names: names.value, map: st.map, output }); out.textContent = output; st.output = output; drawMap(); }
+  function persist(output) { save("scrubcloak", { input: inp.value, names: names.value, map: st.map, output }); out.textContent = output; st.output = output; drawMap(); }
   function drawMap() { const ks = Object.keys(st.map); $("#spCount", root).textContent = ks.length + " value(s) mapped"; $("#spMap", root).innerHTML = ks.length ? "<table><tr><th>Placeholder</th><th>Original</th></tr>" + ks.map((k) => "<tr><td>" + esc(k) + "</td><td>" + esc(st.map[k]) + "</td></tr>").join("") + "</table>" : '<p class="small muted">Empty.</p>'; }
   $("#spScrub", root).onclick = () => { const r = safeScrub(inp.value, names.value.split(",").map((s) => s.trim()), st.map); st.map = r.map; persist(r.out); toast("Scrubbed"); };
   $("#spRestore", root).onclick = () => { persist(safeRestore(inp.value, st.map)); toast("Restored"); };
@@ -452,7 +453,7 @@ function draftLint(text) {
   if (ph) add("bad", 20, "Unfilled placeholder(s): " + Array.from(new Set(ph)).join(", "), "Fill in every placeholder before sending.");
   if (/^(hi|hello|hey|dear)\s*[,!.]/im.test(t)) add("warn", 8, "Greeting has no name (e.g. “Hi,”)", "Add the recipient's name.");
   const secrets = [[/\bsk-[A-Za-z0-9_\-]{16,}/, "API key (sk-)"], [/\bghp_[A-Za-z0-9]{20,}/, "GitHub token"], [/\bxai-[A-Za-z0-9_\-]{16,}/, "xAI key"], [/\b\d{3}-\d{2}-\d{4}\b/, "SSN"], [/password\s*[:=]\s*\S+/i, "password"], [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "private key"]];
-  secrets.forEach(([re, w]) => { if (re.test(t)) add("bad", 25, "Possible secret leak: " + w, "Remove it or scrub with SafePaste."); });
+  secrets.forEach(([re, w]) => { if (re.test(t)) add("bad", 25, "Possible secret leak: " + w, "Remove it or scrub with ScrubCloak."); });
   if (/\battach(ed|ment|ing)?\b/i.test(t)) add("warn", 6, "Mentions an attachment", "Double-check the file is actually attached.");
   if (/\breply[- ]all\b/i.test(t)) add("warn", 8, "Mentions reply-all", "Confirm every recipient should see this.");
   if (/\b(confidential|internal only|do not forward|off the record)\b/i.test(t)) add("warn", 6, "Confidential marker present", "Check the recipient list.");
@@ -485,7 +486,7 @@ function DraftGuard(root) {
 }
 
 /* =========================================================
-   TokenTrim
+   PromptCrimp
    ========================================================= */
 function estTokens(s) { if (!s) return 0; const words = s.trim() ? s.trim().split(/\s+/).length : 0; const chars = s.length; return Math.max(1, Math.round(Math.max(chars / 4, words * 1.3))); }
 const BOILER = [/^\s*(sure|certainly|of course|absolutely)[!,.]?\s*(here(?:'s| is)[^\n]*)?$/gim, /^\s*(i hope this (helps|email finds you well))[!.]?\s*$/gim, /^\s*(let me know if you (have any|need) (questions|anything else|help))[!.]?\s*$/gim, /^\s*as an ai (language )?model[^\n]*$/gim, /^\s*(feel free to ask|happy to help)[^\n]*$/gim, /^\s*(great question)[!.]?\s*$/gim];
@@ -498,9 +499,9 @@ function trimPrompt(s, opt) {
   if (opt.space) out = out.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   return out;
 }
-function TokenTrim(root) {
-  const st = load("tokentrim", { text: "", price: 3, boiler: true, dupes: true, space: true });
-  root.innerHTML = `<div class="card"><h2>✂️ TokenTrim</h2><p class="sub">Estimate tokens, strip repeated lines/sentences and filler, compress whitespace, and see exactly how many tokens and dollars you save.</p>
+function PromptCrimp(root) {
+  const st = load("promptcrimp", { text: "", price: 3, boiler: true, dupes: true, space: true });
+  root.innerHTML = `<div class="card"><h2>✂️ PromptCrimp</h2><p class="sub">Estimate tokens, strip repeated lines/sentences and filler, compress whitespace, and see exactly how many tokens and dollars you save.</p>
   <label for="ttIn">Prompt / context</label><textarea id="ttIn"></textarea>
   <div class="row"><label style="margin:0"><input type="checkbox" id="ttDupes"> Remove duplicates</label><label style="margin:0"><input type="checkbox" id="ttBoiler"> Strip filler/boilerplate</label><label style="margin:0"><input type="checkbox" id="ttSpace"> Compress whitespace</label></div>
   <div class="grid2"><div><label for="ttPrice">Price per 1M input tokens ($)</label><input type="number" id="ttPrice" step="0.01" min="0"></div><div><label for="ttCalls">Calls per month using this prompt</label><input type="number" id="ttCalls" min="1" value="1000"></div></div>
@@ -514,28 +515,28 @@ function TokenTrim(root) {
     trimmed = trimPrompt(ta.value, opt);
     const a = estTokens(ta.value), b = estTokens(trimmed), saved = Math.max(0, a - b), pct = a ? (saved / a * 100) : 0;
     const price = +$("#ttPrice", root).value || 0, calls = +$("#ttCalls", root).value || 1, usd = saved * calls * price / 1e6;
-    save("tokentrim", { text: ta.value, price, calls, dupes: opt.dupes, boiler: opt.boiler, space: opt.space, trimmed });
+    save("promptcrimp", { text: ta.value, price, calls, dupes: opt.dupes, boiler: opt.boiler, space: opt.space, trimmed });
     $("#ttStats", root).innerHTML = '<div class="grid3" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><div class="stat"><b>' + a.toLocaleString() + '</b><span>Tokens before</span></div><div class="stat"><b>' + b.toLocaleString() + '</b><span>Tokens after</span></div><div class="stat"><b>' + pct.toFixed(1) + '%</b><span>Saved (' + saved.toLocaleString() + ' tok)</span></div><div class="stat"><b>$' + usd.toFixed(usd < 1 ? 4 : 2) + '</b><span>Saved / month</span></div></div><p class="small muted">Token counts are estimates (~4 characters or ~1.3 per word).</p>';
     $("#ttOut", root).textContent = trimmed;
   }
   $("#ttRun", root).onclick = run;
   $("#ttSample", root).onclick = () => { ta.value = "Sure! Here is the summary.\nYou are a helpful assistant.   You are a helpful assistant.\n\nPlease review the attached contract   and   list every deadline.\nPlease review the attached contract and list every deadline.\n\n\nLet me know if you have any questions!"; run(); };
   $("#ttCopy", root).onclick = () => copyText(trimmed);
-  $("#ttDl", root).onclick = () => download("tokentrim-" + stamp() + ".txt", trimmed);
+  $("#ttDl", root).onclick = () => download("promptcrimp-" + stamp() + ".txt", trimmed);
   if (st.text) run();
 }
 
 /* =========================================================
-   BurnGuard
+   FuseBrake
    ========================================================= */
 const BG_MODELS = [
   ["Budget model ($0.15 in / $0.60 out per 1M)", 0.15, 0.6], ["Mid model ($1 in / $5 out per 1M)", 1, 5],
   ["Standard model ($3 in / $15 out per 1M)", 3, 15], ["Premium model ($5 in / $25 out per 1M)", 5, 25],
   ["Frontier model ($15 in / $75 out per 1M)", 15, 75], ["Custom", 0, 0]
 ];
-function BurnGuard(root) {
-  const st = load("burnguard", { model: 2, pin: 3, pout: 15, calls: 500, tin: 4000, tout: 800, budget: 50, cap: 40, loop: 25 });
-  root.innerHTML = `<div class="card"><h2>🔥 BurnGuard</h2><p class="sub">Estimate daily and monthly API burn, set hard-cap alert thresholds, and see what a runaway loop would cost.</p>
+function FuseBrake(root) {
+  const st = load("fusebrake", { model: 2, pin: 3, pout: 15, calls: 500, tin: 4000, tout: 800, budget: 50, cap: 40, loop: 25 });
+  root.innerHTML = `<div class="card"><h2>🔥 FuseBrake</h2><p class="sub">Estimate daily and monthly API burn, set hard-cap alert thresholds, and see what a runaway loop would cost.</p>
   <label for="bgModel">Model price tier</label><select id="bgModel">${BG_MODELS.map((m, i) => '<option value="' + i + '">' + m[0] + "</option>").join("")}</select>
   <div class="grid2"><div><label for="bgPin">Input $ / 1M tokens</label><input type="number" id="bgPin" step="0.01" min="0"></div><div><label for="bgPout">Output $ / 1M tokens</label><input type="number" id="bgPout" step="0.01" min="0"></div></div>
   <div class="grid3"><div><label for="bgCalls">Calls / day</label><input type="number" id="bgCalls" min="0"></div><div><label for="bgTin">Avg input tokens / call</label><input type="number" id="bgTin" min="0"></div><div><label for="bgTout">Avg output tokens / call</label><input type="number" id="bgTout" min="0"></div></div>
@@ -546,7 +547,7 @@ function BurnGuard(root) {
   g("bgModel").onchange = () => { const m = BG_MODELS[+g("bgModel").value]; if (m[1] || m[2]) { g("bgPin").value = m[1]; g("bgPout").value = m[2]; } run(); };
   function run() {
     const v = { model: +g("bgModel").value }; ["Pin", "Pout", "Calls", "Tin", "Tout", "Budget", "Cap", "Loop"].forEach((k) => { v[k.toLowerCase()] = +g(k === "Pin" || k === "Pout" ? "bg" + k : "bg" + k).value || 0; });
-    save("burnguard", v);
+    save("fusebrake", v);
     const perCall = (v.tin * v.pin + v.tout * v.pout) / 1e6;
     const day = perCall * v.calls, month = day * 30;
     const pctMonth = v.budget ? month / v.budget * 100 : 0;
@@ -565,12 +566,12 @@ function BurnGuard(root) {
 }
 
 /* =========================================================
-   ThreadVault
+   ChatStrongbox
    ========================================================= */
-function ThreadVault(root) {
-  let items = load("threadvault", []);
+function ChatStrongbox(root) {
+  let items = load("chatstrongbox", []);
   let q = "", tag = "";
-  root.innerHTML = `<div class="card"><h2>🗄️ ThreadVault</h2><p class="sub">Save note and thread snippets locally on this device. Search instantly, tag, and export to Markdown or JSON. Stored only in this browser's storage.</p>
+  root.innerHTML = `<div class="card"><h2>🗄️ ChatStrongbox</h2><p class="sub">Save note and thread snippets locally on this device. Search instantly, tag, and export to Markdown or JSON. Stored only in this browser's storage.</p>
   <div class="grid2"><div><label for="tvTitle">Title</label><input type="text" id="tvTitle" placeholder="e.g. Claude thread: deck quote"></div><div><label for="tvTags">Tags (comma-separated)</label><input type="text" id="tvTags" placeholder="client, quote"></div></div>
   <label for="tvBody">Snippet</label><textarea id="tvBody"></textarea>
   <div class="row"><button class="btn" id="tvAdd">Save snippet</button><button class="btn ghost" id="tvMd">Export Markdown</button><button class="btn ghost" id="tvJson">Export JSON</button><label class="btn ghost sm" style="margin:0;color:var(--fg)">Import JSON<input type="file" id="tvImp" accept="application/json,.json" hidden></label></div></div>
@@ -585,7 +586,7 @@ function ThreadVault(root) {
     g("tvCount").textContent = shown.length + " of " + items.length + " snippet(s)";
     g("tvList").innerHTML = shown.length ? shown.map((i) => '<li><div class="grow"><b>' + esc(i.title || "Untitled") + "</b> " + i.tags.map((t) => '<span class="pill">#' + esc(t) + "</span>").join("") + '<div class="small" style="white-space:pre-wrap">' + esc(i.body) + '</div><div class="small muted">' + esc(new Date(i.updated).toLocaleString()) + '</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn ghost sm" data-copy="' + i.id + '">Copy</button><button class="btn ghost sm" data-edit="' + i.id + '">Edit</button><button class="btn ghost sm" data-rm="' + i.id + '">Delete</button></div></li>').join("") : '<li class="muted">No snippets yet.</li>';
     $$("[data-copy]", g("tvList")).forEach((b) => b.onclick = () => copyText(items.find((i) => i.id === b.dataset.copy).body));
-    $$("[data-rm]", g("tvList")).forEach((b) => b.onclick = () => { if (confirm("Delete this snippet?")) { items = items.filter((i) => i.id !== b.dataset.rm); save("threadvault", items); draw(); } });
+    $$("[data-rm]", g("tvList")).forEach((b) => b.onclick = () => { if (confirm("Delete this snippet?")) { items = items.filter((i) => i.id !== b.dataset.rm); save("chatstrongbox", items); draw(); } });
     $$("[data-edit]", g("tvList")).forEach((b) => b.onclick = () => { const it = items.find((i) => i.id === b.dataset.edit); g("tvTitle").value = it.title; g("tvTags").value = it.tags.join(", "); g("tvBody").value = it.body; g("tvAdd").dataset.editing = it.id; g("tvAdd").textContent = "Update snippet"; g("tvTitle").focus(); });
   }
   g("tvAdd").onclick = () => {
@@ -594,23 +595,23 @@ function ThreadVault(root) {
     const id = g("tvAdd").dataset.editing;
     if (id) { const it = items.find((i) => i.id === id); Object.assign(it, { title: g("tvTitle").value.trim(), body, tags, updated: Date.now() }); delete g("tvAdd").dataset.editing; g("tvAdd").textContent = "Save snippet"; }
     else items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: g("tvTitle").value.trim(), body, tags, created: Date.now(), updated: Date.now() });
-    save("threadvault", items); g("tvTitle").value = ""; g("tvTags").value = ""; g("tvBody").value = ""; draw(); toast("Saved");
+    save("chatstrongbox", items); g("tvTitle").value = ""; g("tvTags").value = ""; g("tvBody").value = ""; draw(); toast("Saved");
   };
   g("tvSearch").oninput = (e) => { q = e.target.value; draw(); };
-  const toMd = () => "# ThreadVault export — " + new Date().toLocaleString() + "\n\n" + items.map((i) => "## " + (i.title || "Untitled") + "\n\n" + (i.tags.length ? "Tags: " + i.tags.map((t) => "#" + t).join(" ") + "\n\n" : "") + i.body + "\n\n_Saved " + new Date(i.updated).toISOString() + "_\n").join("\n---\n\n");
-  g("tvMd").onclick = () => download("threadvault-" + stamp() + ".md", toMd(), "text/markdown");
-  g("tvJson").onclick = () => download("threadvault-" + stamp() + ".json", JSON.stringify({ app: "GuardAnvil ThreadVault", exported: new Date().toISOString(), items }, null, 2), "application/json");
-  g("tvImp").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d) ? d : d.items; if (!Array.isArray(arr)) throw new Error("bad"); const ids = new Set(items.map((i) => i.id)); arr.forEach((x) => { if (x && typeof x.body === "string" && !ids.has(x.id)) items.push({ id: x.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: x.title || "", body: x.body, tags: Array.isArray(x.tags) ? x.tags : [], created: x.created || Date.now(), updated: x.updated || Date.now() }); }); save("threadvault", items); draw(); toast("Imported"); } catch (err) { toast("Not a valid ThreadVault JSON"); } e.target.value = ""; };
+  const toMd = () => "# ChatStrongbox export — " + new Date().toLocaleString() + "\n\n" + items.map((i) => "## " + (i.title || "Untitled") + "\n\n" + (i.tags.length ? "Tags: " + i.tags.map((t) => "#" + t).join(" ") + "\n\n" : "") + i.body + "\n\n_Saved " + new Date(i.updated).toISOString() + "_\n").join("\n---\n\n");
+  g("tvMd").onclick = () => download("chatstrongbox-" + stamp() + ".md", toMd(), "text/markdown");
+  g("tvJson").onclick = () => download("chatstrongbox-" + stamp() + ".json", JSON.stringify({ app: "GuardAnvil ChatStrongbox", exported: new Date().toISOString(), items }, null, 2), "application/json");
+  g("tvImp").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); const arr = Array.isArray(d) ? d : d.items; if (!Array.isArray(arr)) throw new Error("bad"); const ids = new Set(items.map((i) => i.id)); arr.forEach((x) => { if (x && typeof x.body === "string" && !ids.has(x.id)) items.push({ id: x.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: x.title || "", body: x.body, tags: Array.isArray(x.tags) ? x.tags : [], created: x.created || Date.now(), updated: x.updated || Date.now() }); }); save("chatstrongbox", items); draw(); toast("Imported"); } catch (err) { toast("Not a valid ChatStrongbox JSON"); } e.target.value = ""; };
   draw();
 }
 
 /* =========================================================
-   SnapLock
+   PointLatch
    ========================================================= */
-function SnapLock(root) {
-  let receipts = load("snaplock", []);
+function PointLatch(root) {
+  let receipts = load("pointlatch", []);
   let fileInfo = null;
-  root.innerHTML = `<div class="card"><h2>🔒 SnapLock</h2><p class="sub">Create a SHA-256 fingerprint of any text or file with a timestamp — proof it existed in this exact form at that moment. Hashes are computed on this device with Web Crypto.</p>
+  root.innerHTML = `<div class="card"><h2>🔒 PointLatch</h2><p class="sub">Create a SHA-256 fingerprint of any text or file with a timestamp — proof it existed in this exact form at that moment. Hashes are computed on this device with Web Crypto.</p>
   <label for="slText">Text</label><textarea id="slText" placeholder="Paste text, contract, idea, code…"></textarea>
   <div class="drop" id="slDrop">Or drop a file here / <u>choose a file</u><input type="file" id="slFile" hidden></div>
   <div class="grid2"><div><label for="slLabel">Label (optional)</label><input type="text" id="slLabel"></div><div><label for="slOwner">Owner / author (optional)</label><input type="text" id="slOwner"></div></div>
@@ -627,20 +628,20 @@ function SnapLock(root) {
   async function setFile(f) { fileInfo = { name: f.name, size: f.size, type: f.type, buf: await f.arrayBuffer() }; drop.textContent = "File: " + f.name + " (" + f.size.toLocaleString() + " bytes)"; }
   g("slClearFile").onclick = () => { fileInfo = null; drop.innerHTML = 'Or drop a file here / <u>choose a file</u><input type="file" id="slFile" hidden>'; g("slFile").onchange = (e) => { if (e.target.files[0]) setFile(e.target.files[0]); }; };
   async function currentHash() { if (fileInfo) return { hash: await sha256Hex(fileInfo.buf), kind: "file", name: fileInfo.name, size: fileInfo.size }; const t = g("slText").value; if (!t) return null; return { hash: await sha256Hex(t), kind: "text", name: "(pasted text)", size: new TextEncoder().encode(t).length }; }
-  function receiptText(r) { return ["SNAPLOCK PROOF-OF-EXISTENCE RECEIPT", "-----------------------------------", "Label:      " + (r.label || "-"), "Owner:      " + (r.owner || "-"), "Source:     " + r.name + " [" + r.kind + "]", "Bytes:      " + r.size, "Algorithm:  SHA-256", "Hash:       " + r.hash, "Timestamp:  " + r.iso + " (" + r.local + ")", "Generator:  GuardAnvil SnapLock (browser-local)"].join("\n"); }
+  function receiptText(r) { return ["POINTLATCH PROOF-OF-EXISTENCE RECEIPT", "-----------------------------------", "Label:      " + (r.label || "-"), "Owner:      " + (r.owner || "-"), "Source:     " + r.name + " [" + r.kind + "]", "Bytes:      " + r.size, "Algorithm:  SHA-256", "Hash:       " + r.hash, "Timestamp:  " + r.iso + " (" + r.local + ")", "Generator:  GuardAnvil PointLatch (browser-local)"].join("\n"); }
   function drawHist() { g("slHist").innerHTML = receipts.length ? receipts.slice().reverse().map((r) => '<li><div class="grow"><b>' + esc(r.label || r.name) + '</b><div class="small" style="word-break:break-all">' + esc(r.hash) + '</div><div class="small muted">' + esc(r.local) + '</div></div><button class="btn ghost sm" data-rcpt="' + esc(r.hash + r.iso) + '">TXT</button></li>').join("") : '<li class="muted">No receipts yet.</li>';
-    $$("[data-rcpt]", g("slHist")).forEach((b) => b.onclick = () => { const r = receipts.find((x) => x.hash + x.iso === b.dataset.rcpt); download("snaplock-receipt-" + stamp(new Date(r.iso)) + ".txt", receiptText(r)); }); }
+    $$("[data-rcpt]", g("slHist")).forEach((b) => b.onclick = () => { const r = receipts.find((x) => x.hash + x.iso === b.dataset.rcpt); download("pointlatch-receipt-" + stamp(new Date(r.iso)) + ".txt", receiptText(r)); }); }
   g("slRun").onclick = async () => {
     try { const c = await currentHash(); if (!c) { toast("Paste text or choose a file"); return; }
-      const now = new Date(); const r = Object.assign(c, { label: g("slLabel").value.trim(), owner: g("slOwner").value.trim(), iso: now.toISOString(), local: now.toString(), algorithm: "SHA-256", generator: "GuardAnvil SnapLock" });
-      receipts.push(r); if (receipts.length > 200) receipts = receipts.slice(-200); save("snaplock", receipts);
+      const now = new Date(); const r = Object.assign(c, { label: g("slLabel").value.trim(), owner: g("slOwner").value.trim(), iso: now.toISOString(), local: now.toString(), algorithm: "SHA-256", generator: "GuardAnvil PointLatch" });
+      receipts.push(r); if (receipts.length > 200) receipts = receipts.slice(-200); save("pointlatch", receipts);
       g("slOut").innerHTML = '<h3>Receipt</h3><div class="out" id="slRcpt">' + esc(receiptText(r)) + '</div><div class="row"><button class="btn sm" id="slTxt">Download .txt</button><button class="btn ghost sm" id="slJson">Download .json</button><button class="btn ghost sm" id="slCp">Copy hash</button></div>';
-      g("slTxt").onclick = () => download("snaplock-receipt-" + stamp(now) + ".txt", receiptText(r));
-      g("slJson").onclick = () => download("snaplock-receipt-" + stamp(now) + ".json", JSON.stringify(r, null, 2), "application/json");
+      g("slTxt").onclick = () => download("pointlatch-receipt-" + stamp(now) + ".txt", receiptText(r));
+      g("slJson").onclick = () => download("pointlatch-receipt-" + stamp(now) + ".json", JSON.stringify(r, null, 2), "application/json");
       g("slCp").onclick = () => copyText(r.hash); drawHist();
     } catch (e) { toast(e.message); }
   };
-  g("slAll").onclick = () => download("snaplock-receipts-" + stamp() + ".json", JSON.stringify(receipts, null, 2), "application/json");
+  g("slAll").onclick = () => download("pointlatch-receipts-" + stamp() + ".json", JSON.stringify(receipts, null, 2), "application/json");
   g("slVerifyBtn").onclick = async () => { try { const c = await currentHash(); const want = g("slVerify").value.trim().toLowerCase(); if (!c || !want) { toast("Need content and a hash"); return; } const ok = c.hash === want; g("slVerifyOut").innerHTML = ok ? '<span class="pill ok">MATCH — unchanged</span>' : '<span class="pill bad">NO MATCH — content differs</span>'; } catch (e) { toast(e.message); } };
   drawHist();
 }
@@ -726,7 +727,7 @@ function SyncGuard(root) {
 }
 
 /* =========================================================
-   MCP Doctor
+   ProbeGauge
    ========================================================= */
 function jsonErrorLocation(text, err) {
   const m = /position (\d+)/.exec(err.message || "");
@@ -781,15 +782,15 @@ function mcpDiagnose(text) {
   if (!bad) findings.push({ sev: "ok", msg: "No blocking problems found." });
   return { ok: !bad, findings, servers: names.length };
 }
-function MCPDoctor(root) {
-  const st = load("mcpdoctor", { text: "" });
-  root.innerHTML = `<div class="card"><h2>🩺 MCP Doctor</h2><p class="sub">Paste an mcp.json or config snippet: JSON syntax check with line/column, secret-leak scan, duplicate server check, and transport/command lint.</p>
+function ProbeGauge(root) {
+  const st = load("probegauge", { text: "" });
+  root.innerHTML = `<div class="card"><h2>🩺 ProbeGauge</h2><p class="sub">Paste an mcp.json or config snippet: JSON syntax check with line/column, secret-leak scan, duplicate server check, and transport/command lint.</p>
   <label for="mdIn">mcp.json</label><textarea id="mdIn" style="min-height:200px"></textarea>
   <div class="row"><button class="btn" id="mdRun">Diagnose</button><button class="btn ghost" id="mdSample">Sample</button><button class="btn ghost" id="mdFmt">Format JSON</button></div>
   <div id="mdOut"></div></div>` + packBox(TOOLS[9]);
   const g = (id) => $("#" + id, root); g("mdIn").value = st.text;
   function run() {
-    save("mcpdoctor", { text: g("mdIn").value }); const r = mcpDiagnose(g("mdIn").value);
+    save("probegauge", { text: g("mdIn").value }); const r = mcpDiagnose(g("mdIn").value);
     const bad = r.findings.filter((f) => f.sev === "bad").length, warn = r.findings.filter((f) => f.sev === "warn").length;
     const health = Math.max(0, 100 - bad * 25 - warn * 8);
     g("mdOut").innerHTML = '<div class="grid3" style="margin-top:12px"><div class="stat"><b>' + health + '</b><span>Health score</span></div><div class="stat"><b>' + r.servers + '</b><span>Servers</span></div><div class="stat"><b>' + bad + " / " + warn + '</b><span>Errors / warnings</span></div></div><ul class="list" style="margin-top:10px">' + r.findings.map((f) => '<li><div class="grow"><span class="pill ' + (f.sev === "ok" ? "ok" : f.sev === "bad" ? "bad" : "") + '">' + (f.sev === "ok" ? "OK" : f.sev === "bad" ? "ERROR" : "WARN") + "</span>" + esc(f.msg) + (f.loc ? '<div class="small muted">Line ' + f.loc.line + ", column " + f.loc.col + "</div>" : "") + "</div></li>").join("") + "</ul>";
@@ -801,7 +802,7 @@ function MCPDoctor(root) {
 }
 
 /* =========================================================
-   VoicePrint Macro
+   VoiceEtch
    ========================================================= */
 const VP_STEPS = [
   ["Quiet room", "Calibrate in the room where you'll normally use it, with typical background noise."],
@@ -813,9 +814,9 @@ const VP_STEPS = [
   ["Re-calibrate after changes", "New mic, cold/illness, or a new room → capture fresh samples."],
   ["Keep it local", "Store the voice profile only on your own device; never upload raw audio."]
 ];
-function VoicePrint(root) {
-  const st = load("voiceprint", { checks: {}, phrases: [{ say: "Hey desk, take a note", does: "Start PocketDesk capture" }, { say: "Desk, log expense", does: "Add a bot-inbox expense task" }], samples: [] });
-  root.innerHTML = `<div class="card"><h2>🗣️ VoicePrint Macro</h2><p class="sub">Interactive voice-profile calibration and speaker-gate checklist, plus a local phrase-template builder. Nothing leaves this device.</p>
+function VoiceEtch(root) {
+  const st = load("voiceetch", { checks: {}, phrases: [{ say: "Hey desk, take a note", does: "Start PocketDesk capture" }, { say: "Desk, log expense", does: "Add a bot-inbox expense task" }], samples: [] });
+  root.innerHTML = `<div class="card"><h2>🗣️ VoiceEtch</h2><p class="sub">Interactive voice-profile calibration and speaker-gate checklist, plus a local phrase-template builder. Nothing leaves this device.</p>
   <h3>Calibration & speaker-gate checklist</h3><ul class="list" id="vpList"></ul><div class="bar"><i id="vpBar"></i></div><div class="small muted" id="vpPct" style="margin-top:4px"></div>
   <h3>Sample recorder (optional)</h3><p class="small muted">Records short samples in your browser to count calibration takes and play them back for review. Audio stays in memory on this device and is not uploaded.</p>
   <div class="row"><button class="btn" id="vpRec">● Record sample</button><button class="btn ghost" id="vpStop" disabled>■ Stop</button><span class="small muted" id="vpRecStat"></span></div><ul class="list" id="vpSamples"></ul></div>
@@ -826,35 +827,35 @@ function VoicePrint(root) {
   const g = (id) => $("#" + id, root);
   function drawChecks() {
     g("vpList").innerHTML = VP_STEPS.map(([t, d], i) => '<li><label style="margin:0;display:flex;gap:10px;color:var(--fg);font-weight:400;cursor:pointer"><input type="checkbox" data-vp="' + i + '" ' + (st.checks[i] ? "checked" : "") + ' style="margin-top:4px"><span><b>' + esc(t) + '</b><div class="small muted">' + esc(d) + "</div></span></label></li>").join("");
-    $$("[data-vp]", g("vpList")).forEach((c) => c.onchange = () => { st.checks[c.dataset.vp] = c.checked; save("voiceprint", st); drawChecks(); });
+    $$("[data-vp]", g("vpList")).forEach((c) => c.onchange = () => { st.checks[c.dataset.vp] = c.checked; save("voiceetch", st); drawChecks(); });
     const done = VP_STEPS.filter((_, i) => st.checks[i]).length, pct = Math.round(done / VP_STEPS.length * 100);
     g("vpBar").style.width = pct + "%"; g("vpPct").textContent = done + " / " + VP_STEPS.length + " complete (" + pct + "%)" + (pct === 100 ? " — speaker gate ready" : "");
   }
   function drawPhrases() {
     g("vpPhrases").innerHTML = st.phrases.length ? st.phrases.map((p, i) => '<li><div class="grow"><span class="pill">SAY</span>' + esc(p.say) + '<div><span class="pill ok">DO</span>' + esc(p.does) + '</div></div><button class="btn ghost sm" data-vprm="' + i + '">✕</button></li>').join("") : '<li class="muted">No phrases yet.</li>';
-    $$("[data-vprm]", g("vpPhrases")).forEach((b) => b.onclick = () => { st.phrases.splice(+b.dataset.vprm, 1); save("voiceprint", st); drawPhrases(); });
+    $$("[data-vprm]", g("vpPhrases")).forEach((b) => b.onclick = () => { st.phrases.splice(+b.dataset.vprm, 1); save("voiceetch", st); drawPhrases(); });
   }
-  g("vpAdd").onclick = () => { const say = g("vpSay").value.trim(), does = g("vpDoes").value.trim(); if (!say || !does) { toast("Fill both fields"); return; } st.phrases.push({ say, does }); save("voiceprint", st); g("vpSay").value = ""; g("vpDoes").value = ""; drawPhrases(); };
+  g("vpAdd").onclick = () => { const say = g("vpSay").value.trim(), does = g("vpDoes").value.trim(); if (!say || !does) { toast("Fill both fields"); return; } st.phrases.push({ say, does }); save("voiceetch", st); g("vpSay").value = ""; g("vpDoes").value = ""; drawPhrases(); };
   let mr = null, chunks = [], t0 = 0;
-  function drawSamples() { g("vpSamples").innerHTML = st.samples.map((s, i) => '<li><div class="grow">Sample ' + (i + 1) + ' <span class="small muted">' + s.secs + "s · " + esc(s.at) + "</span>" + (s.url ? '<audio controls src="' + s.url + '" style="width:100%;margin-top:4px"></audio>' : '<div class="small muted">(playback available only in this session)</div>') + "</div></li>").join("") + (st.samples.length ? '<li><button class="btn ghost sm" id="vpClearS">Clear samples</button></li>' : ""); const c = $("#vpClearS", root); if (c) c.onclick = () => { st.samples = []; save("voiceprint", Object.assign({}, st, { samples: [] })); drawSamples(); }; }
+  function drawSamples() { g("vpSamples").innerHTML = st.samples.map((s, i) => '<li><div class="grow">Sample ' + (i + 1) + ' <span class="small muted">' + s.secs + "s · " + esc(s.at) + "</span>" + (s.url ? '<audio controls src="' + s.url + '" style="width:100%;margin-top:4px"></audio>' : '<div class="small muted">(playback available only in this session)</div>') + "</div></li>").join("") + (st.samples.length ? '<li><button class="btn ghost sm" id="vpClearS">Clear samples</button></li>' : ""); const c = $("#vpClearS", root); if (c) c.onclick = () => { st.samples = []; save("voiceetch", Object.assign({}, st, { samples: [] })); drawSamples(); }; }
   g("vpRec").onclick = async () => {
     if (!navigator.mediaDevices || !window.MediaRecorder) { g("vpRecStat").textContent = "Recording not supported here — use the checklist."; return; }
     try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); chunks = []; mr = new MediaRecorder(stream); t0 = Date.now();
       mr.ondataavailable = (e) => chunks.push(e.data);
-      mr.onstop = () => { stream.getTracks().forEach((t) => t.stop()); const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" }); st.samples.push({ secs: ((Date.now() - t0) / 1000).toFixed(1), at: new Date().toLocaleTimeString(), url: URL.createObjectURL(blob) }); save("voiceprint", Object.assign({}, st, { samples: st.samples.map((s) => ({ secs: s.secs, at: s.at })) })); g("vpRecStat").textContent = st.samples.length + " sample(s) — aim for 5–10"; g("vpRec").disabled = false; g("vpStop").disabled = true; drawSamples(); };
+      mr.onstop = () => { stream.getTracks().forEach((t) => t.stop()); const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" }); st.samples.push({ secs: ((Date.now() - t0) / 1000).toFixed(1), at: new Date().toLocaleTimeString(), url: URL.createObjectURL(blob) }); save("voiceetch", Object.assign({}, st, { samples: st.samples.map((s) => ({ secs: s.secs, at: s.at })) })); g("vpRecStat").textContent = st.samples.length + " sample(s) — aim for 5–10"; g("vpRec").disabled = false; g("vpStop").disabled = true; drawSamples(); };
       mr.start(); g("vpRec").disabled = true; g("vpStop").disabled = false; g("vpRecStat").textContent = "Recording…";
     } catch (e) { g("vpRecStat").textContent = "Mic unavailable or denied."; }
   };
   g("vpStop").onclick = () => { if (mr && mr.state !== "inactive") mr.stop(); };
-  const exportObj = () => ({ app: "GuardAnvil VoicePrint Macro", exported: new Date().toISOString(), calibration: VP_STEPS.map(([t], i) => ({ step: t, done: !!st.checks[i] })), phrases: st.phrases });
-  g("vpJson").onclick = () => download("voiceprint-templates-" + stamp() + ".json", JSON.stringify(exportObj(), null, 2), "application/json");
-  g("vpYaml").onclick = () => { const y = "app: GuardAnvil VoicePrint Macro\nphrases:\n" + st.phrases.map((p) => "  - say: " + JSON.stringify(p.say) + "\n    does: " + JSON.stringify(p.does)).join("\n") + "\n"; download("voiceprint-templates-" + stamp() + ".yaml", y, "text/yaml"); };
-  g("vpMd").onclick = () => download("voiceprint-checklist-" + stamp() + ".md", "# VoicePrint Macro — Calibration Checklist\n\n" + VP_STEPS.map(([t, d], i) => "- [" + (st.checks[i] ? "x" : " ") + "] **" + t + "** — " + d).join("\n") + "\n\n## Phrase templates\n\n| Say | Do |\n|---|---|\n" + st.phrases.map((p) => "| " + p.say + " | " + p.does + " |").join("\n") + "\n", "text/markdown");
+  const exportObj = () => ({ app: "GuardAnvil VoiceEtch", exported: new Date().toISOString(), calibration: VP_STEPS.map(([t], i) => ({ step: t, done: !!st.checks[i] })), phrases: st.phrases });
+  g("vpJson").onclick = () => download("voiceetch-templates-" + stamp() + ".json", JSON.stringify(exportObj(), null, 2), "application/json");
+  g("vpYaml").onclick = () => { const y = "app: GuardAnvil VoiceEtch\nphrases:\n" + st.phrases.map((p) => "  - say: " + JSON.stringify(p.say) + "\n    does: " + JSON.stringify(p.does)).join("\n") + "\n"; download("voiceetch-templates-" + stamp() + ".yaml", y, "text/yaml"); };
+  g("vpMd").onclick = () => download("voiceetch-checklist-" + stamp() + ".md", "# VoiceEtch — Calibration Checklist\n\n" + VP_STEPS.map(([t, d], i) => "- [" + (st.checks[i] ? "x" : " ") + "] **" + t + "** — " + d).join("\n") + "\n\n## Phrase templates\n\n| Say | Do |\n|---|---|\n" + st.phrases.map((p) => "| " + p.say + " | " + p.does + " |").join("\n") + "\n", "text/markdown");
   drawChecks(); drawPhrases(); drawSamples();
 }
 
 /* =========================================================
-   Quorum — local 3-bot boardroom
+   BenchGavel — local 3-bot boardroom
    ========================================================= */
 const Q_BOARDS = {
   founder: { name: "Founder C-Suite", roles: [["Strategist", "growth"], ["CFO", "money"], ["Skeptic", "risk"]] },
@@ -872,7 +873,7 @@ const Q_LENS = {
   quality: { pro: ["clear scope makes quality measurable", "simple design is easier to maintain"], con: ["needs tests for failure cases", "documentation must match what ships"] }
 };
 function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function quorumRun(boardKey, pitch, maxTurns) {
+function benchgavelRun(boardKey, pitch, maxTurns) {
   const board = Q_BOARDS[boardKey]; const p = pitch.trim();
   const words = p.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || [];
   const stop = new Set(["that", "this", "with", "from", "have", "will", "would", "should", "about", "their", "there", "they", "them", "into", "your", "what", "when", "make", "just", "like", "than", "then", "also", "been", "were", "more", "some", "only", "very", "want", "need"]);
@@ -908,12 +909,12 @@ function quorumRun(boardKey, pitch, maxTurns) {
   const risks = Array.from(new Set(turns.filter((t) => t.stance !== "FOR").map((t) => t.text.replace(/^.*?On [^:]+: /, "").replace(/^(Pushing back on [^.]+\. )/, "")))).slice(0, 3);
   return { board: board.name, pitch: p, turns, votes, total, verdict, risks, maxTurns };
 }
-function quorumMemo(r) {
-  return "# Quorum Decision Memo — " + r.board + "\n\n_Generated " + new Date().toLocaleString() + " by GuardAnvil Quorum (browser-local)_\n\n## Pitch\n\n> " + r.pitch.replace(/\n/g, "\n> ") + "\n\n## Debate (" + r.turns.length + " turns, cap " + r.maxTurns + ")\n\n" + r.turns.map((t) => t.n + ". **" + t.role + "** _(" + t.stance + ")_ — " + t.text).join("\n") + "\n\n## Votes\n\n| Role | Score |\n|---|---|\n" + Object.keys(r.votes).map((k) => "| " + k + " | " + (r.votes[k] > 0 ? "+" : "") + r.votes[k] + " |").join("\n") + "\n| **Total** | **" + (r.total > 0 ? "+" : "") + r.total + "** |\n\n## Chair Verdict: " + r.verdict + "\n\n" + (r.verdict === "GO" ? "The board supports moving ahead. Ship a small version and measure." : r.verdict === "NO-GO" ? "The board does not support this as pitched. Rework the weak points below before revisiting." : "Proceed only after addressing the conditions below with a low-cost test.") + "\n\n### Conditions / open risks\n\n" + (r.risks.length ? r.risks.map((x) => "- " + x).join("\n") : "- None raised.") + "\n\n_Note: the in-app board uses local rule-based debate roles. The full Quorum desktop pack runs real model-backed boards with your own keys._\n";
+function benchgavelMemo(r) {
+  return "# BenchGavel Decision Memo — " + r.board + "\n\n_Generated " + new Date().toLocaleString() + " by GuardAnvil BenchGavel (browser-local)_\n\n## Pitch\n\n> " + r.pitch.replace(/\n/g, "\n> ") + "\n\n## Debate (" + r.turns.length + " turns, cap " + r.maxTurns + ")\n\n" + r.turns.map((t) => t.n + ". **" + t.role + "** _(" + t.stance + ")_ — " + t.text).join("\n") + "\n\n## Votes\n\n| Role | Score |\n|---|---|\n" + Object.keys(r.votes).map((k) => "| " + k + " | " + (r.votes[k] > 0 ? "+" : "") + r.votes[k] + " |").join("\n") + "\n| **Total** | **" + (r.total > 0 ? "+" : "") + r.total + "** |\n\n## Chair Verdict: " + r.verdict + "\n\n" + (r.verdict === "GO" ? "The board supports moving ahead. Ship a small version and measure." : r.verdict === "NO-GO" ? "The board does not support this as pitched. Rework the weak points below before revisiting." : "Proceed only after addressing the conditions below with a low-cost test.") + "\n\n### Conditions / open risks\n\n" + (r.risks.length ? r.risks.map((x) => "- " + x).join("\n") : "- None raised.") + "\n\n_Note: the in-app board uses local rule-based debate roles. The full BenchGavel desktop pack runs real model-backed boards with your own keys._\n";
 }
-function Quorum(root) {
-  const st = load("quorum", { board: "founder", pitch: "", turns: 6, last: null });
-  root.innerHTML = `<div class="card"><h2>⚖️ Quorum</h2><p class="sub">Quick 3-bot boardroom debate. Pick a board, type your pitch, and run a turn-capped local debate for a Chair verdict and a downloadable decision memo. Runs entirely on this device.</p>
+function BenchGavel(root) {
+  const st = load("benchgavel", { board: "founder", pitch: "", turns: 6, last: null });
+  root.innerHTML = `<div class="card"><h2>⚖️ BenchGavel</h2><p class="sub">Quick 3-bot boardroom debate. Pick a board, type your pitch, and run a turn-capped local debate for a Chair verdict and a downloadable decision memo. Runs entirely on this device.</p>
   <label for="qBoard">Board</label><select id="qBoard">${Object.keys(Q_BOARDS).map((k) => '<option value="' + k + '">' + Q_BOARDS[k].name + " — " + Q_BOARDS[k].roles.map((r) => r[0]).join(", ") + "</option>").join("")}</select>
   <label for="qPitch">Your pitch / decision</label><textarea id="qPitch" placeholder="e.g. Sell a $29 offline voice-to-action tool to contractors"></textarea>
   <label for="qTurns">Max turns (turn cap)</label><select id="qTurns"><option>3</option><option>6</option><option>9</option><option>12</option></select>
@@ -922,11 +923,11 @@ function Quorum(root) {
   function render(r) {
     g("qOut").innerHTML = '<div class="card"><h3>' + esc(r.board) + " debate</h3>" + r.turns.map((t) => '<div class="turn"><b>' + esc(t.role) + '</b> <span class="pill ' + (t.stance === "FOR" ? "ok" : t.stance === "AGAINST" ? "bad" : "") + '">' + t.stance + "</span><div>" + esc(t.text) + "</div></div>").join("") +
       '<h3>Chair Verdict</h3><div class="stat"><b>' + r.verdict + "</b><span>Board score " + (r.total > 0 ? "+" : "") + r.total + "</span></div>" +
-      '<div class="row"><button class="btn sm" id="qDl">Download Decision Memo (.md)</button><button class="btn ghost sm" id="qCp">Copy memo</button></div><h3>Memo preview</h3><div class="out">' + esc(quorumMemo(r)) + "</div></div>";
-    g("qDl").onclick = () => download("quorum-decision-memo-" + stamp() + ".md", quorumMemo(r), "text/markdown");
-    g("qCp").onclick = () => copyText(quorumMemo(r));
+      '<div class="row"><button class="btn sm" id="qDl">Download Decision Memo (.md)</button><button class="btn ghost sm" id="qCp">Copy memo</button></div><h3>Memo preview</h3><div class="out">' + esc(benchgavelMemo(r)) + "</div></div>";
+    g("qDl").onclick = () => download("benchgavel-decision-memo-" + stamp() + ".md", benchgavelMemo(r), "text/markdown");
+    g("qCp").onclick = () => copyText(benchgavelMemo(r));
   }
-  g("qRun").onclick = () => { const pitch = g("qPitch").value.trim(); if (pitch.length < 8) { toast("Describe your pitch first"); return; } const r = quorumRun(g("qBoard").value, pitch, +g("qTurns").value); save("quorum", { board: g("qBoard").value, pitch, turns: +g("qTurns").value, last: r }); render(r); };
+  g("qRun").onclick = () => { const pitch = g("qPitch").value.trim(); if (pitch.length < 8) { toast("Describe your pitch first"); return; } const r = benchgavelRun(g("qBoard").value, pitch, +g("qTurns").value); save("benchgavel", { board: g("qBoard").value, pitch, turns: +g("qTurns").value, last: r }); render(r); };
   g("qSample").onclick = () => { g("qPitch").value = "Sell a $29 offline voice-to-action tool to contractors who dictate notes while driving."; };
   if (st.last) render(st.last);
 }
@@ -940,14 +941,16 @@ function packBox(tool) {
   links.push('<a class="btn sm" href="' + tool.pack + '" target="_blank" rel="noopener">Get the full ' + esc(tool.name) + ' desktop/CLI pack →</a>');
   return '<div class="pack"><span>This in-app version runs locally in your browser. ' + (tool.pack === ALL_ACCESS ? "The full pack is included in GuardAnvil All-Access ($119/yr or $199 Lifetime)." : "") + '</span><span class="row" style="margin:0">' + links.join("") + "</span></div>";
 }
-const RENDER = { pocketdesk: PocketDesk, safepaste: SafePaste, draftguard: DraftGuard, tokentrim: TokenTrim, burnguard: BurnGuard, threadvault: ThreadVault, snaplock: SnapLock, fileguard: FileGuard, syncguard: SyncGuard, mcpdoctor: MCPDoctor, voiceprint: VoicePrint, quorum: Quorum };
+const RENDER = { pocketdesk: PocketDesk, scrubcloak: ScrubCloak, draftguard: DraftGuard, promptcrimp: PromptCrimp, fusebrake: FuseBrake, chatstrongbox: ChatStrongbox, pointlatch: PointLatch, fileguard: FileGuard, syncguard: SyncGuard, probegauge: ProbeGauge, voiceetch: VoiceEtch, benchgavel: BenchGavel };
 function home() {
   $("#view").innerHTML = '<div class="card"><h2>GuardAnvil App Suite</h2><p class="sub">12 offline tools in one installable app for Android, iPhone, Mac and Windows. Everything runs in your browser — no account, no uploads, works offline once installed.</p><div class="home-grid">' + TOOLS.map((t) => '<button class="tile" data-go="' + t.id + '"><span class="ic">' + t.ic + "</span><b>" + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></button>").join("") + "</div></div>";
   $$("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
 }
 function go(id) { if (location.hash.slice(1) !== id) location.hash = id; else route(); }
+const LEGACY_IDS = { safepaste: "scrubcloak", tokentrim: "promptcrimp", burnguard: "fusebrake", threadvault: "chatstrongbox", snaplock: "pointlatch", quorum: "benchgavel", voiceprint: "voiceetch", "voiceprint-macro": "voiceetch", mcpdoctor: "probegauge", "mcp-doctor": "probegauge" };
 function route() {
-  const id = location.hash.slice(1);
+  let id = location.hash.slice(1);
+  if (LEGACY_IDS[id]) { id = LEGACY_IDS[id]; history.replaceState(null, "", "#" + id); }
   const tool = TOOLS.find((t) => t.id === id);
   $$(".tool").forEach((b) => b.classList.toggle("active", b.dataset.id === (tool ? id : "home")));
   if (!tool) { home(); document.title = "GuardAnvil — Tools That Stay Yours"; window.scrollTo(0, 0); return; }
@@ -999,5 +1002,5 @@ buildNav();
 route();
 
 /* expose pure functions for testing */
-window.GuardAnvilApp = { walkieConfirm, botInboxJSON, parseRamble, buildICS, safeScrub, safeRestore, draftLint, trimPrompt, estTokens, cleanText, rsRender, mcpDiagnose, quorumRun, quorumMemo, TOOLS };
+window.GuardAnvilApp = { walkieConfirm, botInboxJSON, parseRamble, buildICS, safeScrub, safeRestore, draftLint, trimPrompt, estTokens, cleanText, rsRender, mcpDiagnose, benchgavelRun, benchgavelMemo, TOOLS };
 })();

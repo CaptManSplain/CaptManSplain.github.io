@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatStrongbox — Offline ChatGPT, Claude, Grok &amp; Gemini Export Converter &amp; Memory Packs</title>
+<meta name="description" content="Turn your ChatGPT, Claude, Grok and Gemini chat exports into a searchable offline vault and portable Markdown memory packs. 100% offline, one-time price, try the free browser demo.">
+<link rel="canonical" href="https://ctwebrescue.com/chatstrongbox/">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--navy:#1F3A5F;--orange:#E07A1F;--bg:#F6F7F9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#d9dde3;--green:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--orange)}
+header .wrap{padding-top:32px;padding-bottom:32px}
+.eyebrow{color:#ffd2a6;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:2rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.08rem;max-width:720px;margin:0 0 18px;color:#e8edf4}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn.soon{background:#9aa3ad;cursor:default}
+section{padding:28px 0}
+h2{color:var(--navy);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+#drop{border:2px dashed #9aa5b4;border-radius:12px;padding:22px;text-align:center;background:#fbfcfd}
+#drop.over{border-color:var(--orange);background:#fff6ee}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.stat{background:#eef3fb;border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:1.4rem;color:var(--navy)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.6rem}}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto;font-size:.85rem;margin:0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3fb;color:var(--navy)}
+td.c,th.c{text-align:center}
+.price{font-size:2rem;font-weight:800;color:var(--navy)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.pill{display:inline-block;background:#e8f5ec;color:var(--green);font-weight:700;border-radius:999px;padding:3px 10px;font-size:.82rem}
+footer{padding:24px 0;color:var(--muted);font-size:.88rem}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">100% offline · one-time purchase · Mac &amp; Windows</div>
+    <h1>ChatStrongbox: take your AI history with you</h1>
+    <p class="lead">Turn your ChatGPT, Claude, Grok and Gemini chat exports into a <b>searchable offline archive</b> and clean <b>portable Markdown memory packs</b> you can paste into any AI, so you never start from zero again. Nothing is uploaded. It works in Airplane Mode.</p>
+    <a class="btn" href="#demo">Try the free browser demo</a>
+    <a class="btn alt" href="#pricing" style="margin-left:8px">See Core $29 / Pro $59</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="demo">
+  <h2>Live preview: runs entirely in your browser</h2>
+  <div class="card">
+    <p class="muted">This demo parses exports with JavaScript on your own device. <b>No file is uploaded</b>, and you can check that with your browser's network tab or by switching to Airplane Mode. The demo handles <code>.json</code> exports. The full app also opens export <code>.zip</code> files (including nested Claude ZIPs), builds a SQLite vault, and writes all four memory-pack files.</p>
+    <div class="row">
+      <button class="btn" id="sampleBtn" type="button">Load Sample Multi-AI Export</button>
+      <span class="muted">or drop a .json export below</span>
+    </div>
+    <div id="drop">
+      <input type="file" id="file" accept=".json,application/json">
+      <div class="muted small">Drop a ChatGPT / Claude conversations.json, Claude memories.json, Grok prod-grok-backend.json, or Gemini Takeout MyActivity.json</div>
+    </div>
+    <div class="row"><label><input type="checkbox" id="scrub" checked> Scrub secrets &amp; personal info (API keys, emails, SSNs, phones, cards)</label></div>
+    <div id="status" class="muted"></div>
+    <div id="results" hidden>
+      <div class="stats" id="stats"></div>
+      <p class="small muted" id="sources"></p>
+      <div class="cols">
+        <div><h3>Scrubbed conversation preview</h3><pre id="convPrev"></pre></div>
+        <div><h3>Sample PORTABLE_MEMORY.md</h3><pre id="packPrev"></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="card"><b>Reads every major export</b><p class="small">ChatGPT, Claude (including memories, projects and multi-zip exports), Grok, Gemini / Google Takeout, plus generic Markdown and JSON chats.</p></div>
+    <div class="card"><b>Searchable offline vault</b><p class="small">A self-contained vault.html you can search in any browser with Wi-Fi off, plus a SQLite FTS5 database.</p></div>
+    <div class="card"><b>Portable memory packs</b><p class="small">PORTABLE_MEMORY.md, USER_PROFILE.md, DECISIONS.md and PROJECT_BRIEFS.md, deduplicated and trimmed to a 4k / 8k / 32k / 128k token budget.</p></div>
+    <div class="card"><b>Local secret scrubber</b><p class="small">Redacts API keys, tokens, emails, SSNs, phone numbers and card numbers on your own machine before you paste anything into a new AI.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Core vs Pro</h2>
+  <table>
+    <thead><tr><th>Feature</th><th class="c">Core — $29</th><th class="c">Pro — $59</th></tr></thead>
+    <tbody>
+      <tr><td>ChatGPT, Claude, Grok, Gemini &amp; generic exports (JSON + ZIP, nested ZIPs)</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>Offline searchable vault.html + SQLite FTS5 database</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>Portable Markdown memory packs (4k / 8k / 32k / 128k budgets)</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>Local secret &amp; PII scrubber</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>1-click Mac &amp; Windows launchers + local dashboard</td><td class="c">✔</td><td class="c">✔</td></tr>
+      <tr><td>Multi-export merge + cross-platform duplicate report</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>Topic / project clustering</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>Obsidian vault export (frontmatter + wikilinks)</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>Custom token-budget presets</td><td class="c">—</td><td class="c">✔</td></tr>
+      <tr><td>Read-only local MCP server (Claude Desktop / Cursor can search your vault)</td><td class="c">—</td><td class="c">✔</td></tr>
+    </tbody>
+  </table>
+  <div class="cols" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0">ChatStrongbox Core</h3>
+      <div class="price">$29 <span class="small muted">one-time</span></div>
+      <p class="small">Convert one export at a time, search it offline, and make portable memory packs.</p>
+      <!-- GUMROAD_CORE_URL: replace # with the live Gumroad link after publishing -->
+      <a class="btn primary" id="buyCore" href="https://ttbnco.gumroad.com/l/threadvault-core" target="_blank" rel="noopener" data-gumroad="core">Buy Core — $29</a>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">ChatStrongbox Pro</h3>
+      <div class="price">$59 <span class="small muted">one-time</span></div>
+      <p class="small">Everything in Core, plus multi-AI merge, clustering, Obsidian export, custom budgets and the local MCP bridge.</p>
+      <!-- GUMROAD_PRO_URL: replace # with the live Gumroad link after publishing -->
+      <a class="btn primary" id="buyPro" href="https://ttbnco.gumroad.com/l/threadvault-pro" target="_blank" rel="noopener" data-gumroad="pro">Buy Pro — $59</a>
+    </div>
+  </div>
+  <p class="small muted">Requires Python 3.9+ (free from python.org). No subscription. Pay once.</p>
+</section>
+
+<section>
+  <h2>Private by design</h2>
+  <div class="card">
+    <span class="pill">Airplane-Mode test: works offline</span>
+    <ul>
+      <li>Runs locally with the Python standard library only. It has no accounts, telemetry or cloud APIs.</li>
+      <li>The local dashboard listens only on 127.0.0.1 (your own computer).</li>
+      <li>Scrubbing is best-effort pattern matching. <b>Always review scrubbed output before sharing it or pasting it into any AI.</b> Anything you paste into an AI service goes to that service.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <details><summary>Where do I get my export?</summary><p class="small">ChatGPT: Settings → Data controls → Export. Claude: Settings → Privacy → Export data. Grok: Settings → Data Controls. Gemini: Google Takeout → Gemini Apps activity (JSON).</p></details>
+  <details><summary>Does it upload my chats?</summary><p class="small">No. The app and this demo process files on your device only.</p></details>
+  <details><summary>Can I move from ChatGPT to Claude, or the other way around?</summary><p class="small">Yes. The memory packs are plain Markdown, so you can paste them into Claude, ChatGPT, Grok or Gemini.</p></details>
+  <details><summary>Is it affiliated with OpenAI, Anthropic, xAI or Google?</summary><p class="small">No. Product names are trademarks of their owners and are used only to describe compatible export files.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">ChatStrongbox · <a href="https://ctwebrescue.com/">CT Web Rescue</a> · Runs 100% offline.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var SAMPLE = {
+  chatgpt: [
+    {title:"Deck estimate for sample client", create_time:1765000000, update_time:1765000600, conversation_id:"cg-1", current_node:"n4",
+     mapping:{root:{id:"root",message:null,parent:null,children:["n1"]},
+       n1:{id:"n1",parent:"root",children:["n2"],message:{author:{role:"user"},create_time:1765000001,content:{content_type:"text",parts:["I'm a deck builder. I prefer pressure-treated lumber. Email me at jane.sample@example.com or call (860) 555-0142."]}}},
+       n2:{id:"n2",parent:"n1",children:["n3"],message:{author:{role:"assistant"},create_time:1765000002,content:{content_type:"text",parts:["Here is a deck estimate with joist spacing and ledger details."]}}},
+       n3:{id:"n3",parent:"n2",children:["n4"],message:{author:{role:"user"},create_time:1765000003,content:{content_type:"text",parts:["We decided to go with 6x6 posts. My API key is sk-proj-A1b2C3d4E5f6G7h8I9j0K1L2"]}}},
+       n4:{id:"n4",parent:"n3",children:[],message:{author:{role:"assistant"},create_time:1765000004,content:{content_type:"text",parts:["Noted: 6x6 posts approved for the deck."]}}}}},
+    {title:"Python sorting help", create_time:1765100000, update_time:1765100100, conversation_id:"cg-2", current_node:"b2",
+     mapping:{root:{id:"root",message:null,parent:null,children:["b1"]},
+       b1:{id:"b1",parent:"root",children:["b2"],message:{author:{role:"user"},create_time:1765100001,content:{content_type:"text",parts:["How do I sort a list of dicts in Python?"]}}},
+       b2:{id:"b2",parent:"b1",children:[],message:{author:{role:"assistant"},create_time:1765100002,content:{content_type:"text",parts:["Use sorted(items, key=lambda d: d['name'])."]}}}}}
+  ],
+  claude_conversations: [
+    {uuid:"cl-1", name:"Invoice workflow", created_at:"2026-11-02T10:00:00Z", updated_at:"2026-11-02T10:30:00Z",
+     chat_messages:[{sender:"human", text:"I work as a bookkeeper. My GitHub token is ghp_Z9y8X7w6V5u4T3s2R1q0P9o8N7m6L5k4 and card 4111 1111 1111 1111."},
+                    {sender:"assistant", text:"", content:[{type:"text", text:"Let's design an invoice workflow in a spreadsheet."}]}]},
+    {uuid:"cl-2", name:"Deck railing code", created_at:"2026-11-05T10:00:00Z", updated_at:"2026-11-05T10:30:00Z",
+     chat_messages:[{sender:"human", text:"What railing height does deck code require?"},{sender:"assistant", text:"Guard rails on decks are typically 36 inches."}]}
+  ],
+  claude_memories: [{conversations_memory:"User is a licensed contractor in Connecticut.\nUser prefers concise answers."}],
+  grok: {conversations:[
+    {conversation:{id:"gk-1", title:"Meal prep ideas", create_time:"2026-11-10T12:00:00Z"},
+     responses:[{response:{message:"Give me cheap meal prep ideas. My SSN is 123-45-6789.", sender:"human"}},{response:{message:"Try rice bowls, chili, and sheet-pan chicken.", sender:"assistant"}}]}
+  ]},
+  gemini: [
+    {header:"Gemini Apps", title:"Prompted Write a cover letter for a server job", time:"2026-11-12T15:04:05.000Z", products:["Gemini Apps"], subtitles:[{name:"Here is a friendly cover letter draft."}]}
+  ]
+};
+
+function normWs(s){return String(s||"").replace(/\s+/g," ").trim()}
+function textOf(v){
+  if(v==null) return "";
+  if(typeof v==="string") return v;
+  if(typeof v==="number"||typeof v==="boolean") return String(v);
+  if(Array.isArray(v)) return v.map(textOf).filter(Boolean).join("\n");
+  if(typeof v==="object"){var ks=["text","parts","content","message","value","body"];for(var i=0;i<ks.length;i++){if(ks[i] in v){var t=textOf(v[ks[i]]);if(t) return t}}}
+  return "";
+}
+function role(r){if(r&&typeof r==="object") r=r.role||r.name; r=String(r||"").toLowerCase();
+  if(["user","human","me","you"].indexOf(r)>=0) return "user";
+  if(["assistant","ai","model","bot","grok","gemini","claude","chatgpt","gpt"].indexOf(r)>=0) return "assistant";
+  if(["system","developer"].indexOf(r)>=0) return "system";
+  if(["tool","function"].indexOf(r)>=0) return "tool";
+  return r||"assistant"}
+function iso(v){
+  if(v==null||v==="") return "";
+  if(typeof v==="object"){var d=v.$date; if(d&&typeof d==="object") d=d.$numberLong; return iso(d)}
+  if(typeof v==="number"||/^\d{9,14}(\.\d+)?$/.test(String(v))){var n=+v; if(n>1e12) n/=1000; try{return new Date(n*1000).toISOString().slice(0,19)}catch(e){return ""}}
+  var m=String(v).match(/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/); if(m) return m[1]+"T"+m[2];
+  return String(v).slice(0,40)}
+function conv(platform,title,created,msgs,kind){
+  msgs=msgs.filter(function(m){return normWs(m.text)});
+  return {platform:platform,title:normWs(title)||"Untitled",created:iso(created),messages:msgs,kind:kind||"chat"}}
+
+function parseChatGPT(data){var arr=Array.isArray(data)?data:(data.conversations||[]);var out=[];
+  arr.forEach(function(c){if(!c||!c.mapping) return; var mp=c.mapping, chain=[], seen={}, id=c.current_node;
+    while(id&&mp[id]&&!seen[id]){seen[id]=1;chain.push(mp[id]);id=mp[id].parent}
+    if(chain.length) chain.reverse(); else chain=Object.keys(mp).map(function(k){return mp[k]});
+    var msgs=[];
+    chain.forEach(function(node){var m=node&&node.message; if(!m) return; var meta=m.metadata||{}; if(meta.is_visually_hidden_from_conversation) return;
+      var ct=(m.content&&m.content.content_type)||"text"; if(["user_editable_context","model_editable_context","thoughts","reasoning_recap"].indexOf(ct)>=0) return;
+      var r=role(m.author); var t=textOf(m.content); if((r==="system"||r==="tool")&&!normWs(t)) return;
+      msgs.push({role:r,text:t})});
+    out.push(conv("chatgpt",c.title,c.create_time,msgs))});
+  return out}
+function parseClaude(data){var arr=Array.isArray(data)?data:(data.conversations||[]);var out=[];
+  arr.forEach(function(c){if(!c||!c.chat_messages) return; var msgs=[];
+    c.chat_messages.forEach(function(m){var t=m.text||""; var b=(m.content||[]).filter(function(x){return x&&(x.type||"text")==="text"}); var bt=textOf(b); if(bt.length>t.length) t=bt;
+      msgs.push({role:role(m.sender||m.role),text:t})});
+    out.push(conv("claude",c.name||c.title,c.created_at,msgs))});
+  return out}
+function parseMemories(data){var texts=[];
+  function add(v,p){p=p||""; if(typeof v==="string"){if(v.trim()) texts.push(p+v)} else if(Array.isArray(v)){v.forEach(function(x){add(x,p)})}
+    else if(v&&typeof v==="object"){["conversations_memory","memory","text","content"].forEach(function(k){if(k in v) add(v[k],p)});
+      if(v.project_memories&&typeof v.project_memories==="object") Object.keys(v.project_memories).forEach(function(k){add(v.project_memories[k],"Project "+k+": ")});
+      if("memories" in v) add(v.memories,p)}}
+  add(data); var lines=[]; texts.forEach(function(t){t.split(/\n/).forEach(function(l){l=l.replace(/^[\s\-*]+/,""); if(l) lines.push(l)})});
+  if(!lines.length) return [];
+  return [conv("claude","Claude saved memories","",lines.map(function(l){return {role:"memory",text:l}}),"memory")]}
+function parseGrok(data){var arr=Array.isArray(data)?data:(data.conversations||[]);var out=[];
+  arr.forEach(function(c){if(!c) return; var meta=(c.conversation&&typeof c.conversation==="object")?c.conversation:c; var msgs=[];
+    (c.responses||c.messages||[]).forEach(function(r){var rr=(r.response&&typeof r.response==="object")?r.response:r;
+      var t=typeof rr.message==="string"?rr.message:textOf(rr.message||rr.content); msgs.push({role:role(rr.sender||rr.role),text:t||""})});
+    out.push(conv("grok",meta.title,meta.create_time||meta.created_at,msgs))});
+  return out}
+function parseGemini(data){var arr=Array.isArray(data)?data:(data.items||[]);var out=[];
+  arr.forEach(function(it){if(!it||!it.title) return; var p=String(it.title).replace(/^(Prompted|Asked|Said)\s+/,"").trim();
+    var msgs=[{role:"user",text:p}]; var resp=(it.subtitles||[]).filter(function(s){return s&&s.name}).map(function(s){return String(s.name)});
+    if(resp.length) msgs.push({role:"assistant",text:resp.join("\n")});
+    out.push(conv("gemini",p.split("\n")[0].slice(0,80),it.time,msgs))});
+  return out}
+function parseGeneric(data){var arr=data;
+  if(!Array.isArray(arr)){if(arr&&Array.isArray(arr.messages)) arr=[arr]; else if(arr&&Array.isArray(arr.conversations)) arr=arr.conversations; else return []}
+  if(arr.length&&arr.every(function(m){return m&&(m.role||m.sender)&&!m.messages})) arr=[{title:"Imported chat",messages:arr}];
+  var out=[]; arr.forEach(function(c){if(!c) return; var msgs=[];
+    (c.messages||c.chat_messages||[]).forEach(function(m){var content=m.content!=null?m.content:(m.text!=null?m.text:m.message); msgs.push({role:role(m.role||m.sender),text:textOf(content)})});
+    if(msgs.length) out.push(conv("generic",c.title||c.name,c.created||c.created_at,msgs))});
+  return out}
+
+function detect(name,data){
+  name=String(name||"").toLowerCase();
+  if(/grok/.test(name)) return {p:"grok",c:parseGrok(data)};
+  if(data&&!Array.isArray(data)&&Array.isArray(data.conversations)&&data.conversations.slice(0,5).some(function(c){return c&&(c.responses||c.conversation)})) return {p:"grok",c:parseGrok(data)};
+  var arr=Array.isArray(data)?data:(data&&Array.isArray(data.conversations)?data.conversations:null);
+  if(arr&&arr.slice(0,5).some(function(c){return c&&c.mapping})) return {p:"chatgpt",c:parseChatGPT(data)};
+  if(arr&&arr.slice(0,5).some(function(c){return c&&c.chat_messages})) return {p:"claude",c:parseClaude(data)};
+  if(/memor/.test(name)){var m=parseMemories(data); if(m.length) return {p:"claude memories",c:m}}
+  if(Array.isArray(data)&&data.length&&data[0]&&data[0].title&&(data[0].header||data[0].titleUrl||data[0].products)) return {p:"gemini",c:parseGemini(data)};
+  return {p:"generic",c:parseGeneric(data)}}
+
+// ---- scrubber (deterministic) ----
+var RULES=[
+ ["PRIVATE_KEY",/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g],
+ ["API_KEY",/\bsk-(?:ant-|proj-|svcacct-|live-|or-v1-)?[A-Za-z0-9_\-]{16,}/g],
+ ["API_KEY",/\bxai-[A-Za-z0-9]{16,}/g],
+ ["API_KEY",/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/g],
+ ["API_KEY",/\bgithub_pat_[A-Za-z0-9_]{20,}/g],
+ ["API_KEY",/\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g],
+ ["API_KEY",/\bAIza[0-9A-Za-z_\-]{35}\b/g],
+ ["API_KEY",/\b[Bb]earer\s+[A-Za-z0-9\-._~\+\/=]{16,}/g],
+ ["SECRET",/\b(?:api[_\- ]?key|secret[_\- ]?key|client[_\- ]?secret|access[_\- ]?token|auth[_\- ]?token|password|passwd|pwd)\b(\s*[:=]\s*|\s+is\s+)['"]?([^\s'",;]{6,})/gi],
+ ["EMAIL",/\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b/g],
+ ["SSN",/\b\d{3}-\d{2}-\d{4}\b/g],
+ ["CARD",/(^|[^\d])(\d(?:[ \-]?\d){12,18})(?!\d)/g],
+ ["PHONE",/(^|[^\w\d])((?:\+?1[\s.\-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.\-])\d{3}[\s.\-]\d{4})(?!\d)/g]
+];
+function luhn(s){var d=s.replace(/\D/g,"").split("").map(Number); if(d.length<13||d.length>19) return false; var t=0,alt=false;
+  for(var i=d.length-1;i>=0;i--){var x=d[i]; if(alt){x*=2; if(x>9) x-=9} t+=x; alt=!alt} return t%10===0}
+function Scrubber(){this.maps={};this.on=true}
+Scrubber.prototype.tok=function(kind,val){var m=this.maps[kind]||(this.maps[kind]={}); val=val.trim(); if(!(val in m)) m[val]="["+kind+"_"+(Object.keys(m).length+1)+"]"; return m[val]};
+Scrubber.prototype.run=function(text){ if(!this.on||!text) return text; var self=this;
+  RULES.forEach(function(rule){var kind=rule[0], rx=rule[1];
+    if(kind==="SECRET"){text=text.replace(rx,function(full,sep,val,off){ if(val.charAt(0)==="[") return full; var i=full.lastIndexOf(val); return full.slice(0,i)+self.tok(kind,val)+full.slice(i+val.length)})}
+    else if(kind==="CARD"){text=text.replace(rx,function(full,pre,num){return luhn(num)?pre+self.tok("CARD",num):full})}
+    else if(kind==="PHONE"){text=text.replace(rx,function(full,pre,num){return pre+self.tok("PHONE",num)})}
+    else text=text.replace(rx,function(full){return self.tok(kind,full)})});
+  return text};
+Scrubber.prototype.counts=function(){var o={};Object.keys(this.maps).sort().forEach(function(k){o[k]=Object.keys(this.maps[k]).length},this);return o};
+
+// ---- memory pack ----
+var PROFILE=/\b(i am|i'm|my name|i work|i prefer|i like|i hate|i live|i use|call me|always|never|remember that|from now on)\b/i;
+var DECISION=/\b(decided|decision|we(?:'ll| will) go with|going with|let's go with|approved|final(?:ized)?|agreed|chosen|picked|standing rule)\b/i;
+function sentences(t){return String(t||"").split(/(?<=[.!?])\s+|\n+/).map(function(s){return s.replace(/^[\s\-*]+/,"").trim()}).filter(function(s){return s.length>=12&&s.length<=400})}
+function dedupe(lines){var seen={},out=[];lines.forEach(function(l){var k=l.toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); if(!k||seen[k]) return; seen[k]=1; out.push(l)});return out}
+function estTokens(s){return Math.ceil(s.length/4)}
+function pack(convs,scrubbed,budget){
+  var chats=convs.filter(function(c){return c.kind==="chat"});
+  var by={}; convs.forEach(function(c){by[c.platform]=(by[c.platform]||0)+1});
+  var prof=[]; convs.forEach(function(c){c.messages.forEach(function(m){if(m.role==="user"||m.role==="memory") sentences(m.text).forEach(function(s){if(m.role==="memory"||PROFILE.test(s)) prof.push(s)})})});
+  prof=dedupe(prof);
+  var dec=[]; convs.forEach(function(c){c.messages.forEach(function(m){sentences(m.text).forEach(function(s){if(DECISION.test(s)) dec.push("- ["+((m.time||c.created||"").slice(0,10)||"n/a")+"] "+s+" — _"+c.title+"_")})})});
+  dec=dedupe(dec);
+  var lines=["# Portable Memory","","> Paste into Claude, ChatGPT, Grok or Gemini. Generated 100% in your browser.","","- Sources: "+Object.keys(by).sort().map(function(k){return k+" ("+by[k]+")"}).join(", "),
+    "- Conversations: "+chats.length,"- Secrets/PII scrubbing: "+(scrubbed?"ON.":"OFF (review before sharing)."),"","## About the user",""];
+  lines=lines.concat(prof.length?prof.map(function(p){return "- "+p}):["- (none found)"]);
+  lines=lines.concat(["","## Decisions & standing rules",""],dec.length?dec:["- (none detected)"]);
+  lines.push("","## Conversation history (newest first)","");
+  var recent=chats.slice().sort(function(a,b){return (b.created||"").localeCompare(a.created||"")}).map(function(c){
+    var fu=(c.messages.filter(function(m){return m.role==="user"})[0]||{}).text||"";
+    return "- **"+c.title+"** ("+c.platform+(c.created?", "+c.created.slice(0,10):"")+"): "+normWs(fu).slice(0,220)});
+  lines=lines.concat(dedupe(recent));
+  var out=[],used=0; lines.forEach(function(l){var t=estTokens(l)+1; if(used+t>budget) return; out.push(l); used+=t});
+  return out.join("\n")}
+
+// ---- UI ----
+var $=function(id){return document.getElementById(id)};
+var lastParts=null;
+function render(parts,label){
+  lastParts=parts;
+  var convs=[],srcs=[];
+  parts.forEach(function(p){var d=detect(p.name,p.data); var c=d.c.filter(function(x){return x.messages.length}); srcs.push(p.name+" → "+d.p+" ("+c.length+")"); convs=convs.concat(c)});
+  if(!convs.length){$("status").textContent="No conversations recognized in "+label+". Try a ChatGPT, Claude, Grok or Gemini export .json."; $("results").hidden=true; return}
+  var sc=new Scrubber(); sc.on=$("scrub").checked;
+  if(sc.on) convs.forEach(function(c){c.title=sc.run(c.title); c.messages.forEach(function(m){m.text=sc.run(m.text)})});
+  var by={}; convs.forEach(function(c){by[c.platform]=(by[c.platform]||0)+1});
+  var chats=convs.filter(function(c){return c.kind==="chat"}).length, msgs=convs.reduce(function(a,c){return a+c.messages.length},0);
+  var counts=sc.counts();
+  $("stats").innerHTML='<div class="stat"><b>'+chats+'</b>conversations</div><div class="stat"><b>'+msgs+'</b>messages</div>'+
+    Object.keys(by).sort().map(function(k){return '<div class="stat"><b>'+by[k]+'</b>'+k+'</div>'}).join("")+
+    '<div class="stat"><b>'+Object.keys(counts).reduce(function(a,k){return a+counts[k]},0)+'</b>secrets/PII redacted</div>';
+  $("sources").textContent="Detected: "+srcs.join(" · ")+(Object.keys(counts).length?" · Redacted: "+Object.keys(counts).map(function(k){return k+" "+counts[k]}).join(", "):"");
+  $("convPrev").textContent=convs.slice(0,6).map(function(c){return "# "+c.title+"  ["+c.platform+"]\n"+c.messages.slice(0,4).map(function(m){return m.role+": "+m.text}).join("\n")}).join("\n\n");
+  $("packPrev").textContent=pack(convs,sc.on,8000);
+  $("status").textContent="Done, processed locally in your browser.";
+  $("results").hidden=false;
+}
+function loadSample(){
+  render([{name:"conversations.json (ChatGPT)",data:SAMPLE.chatgpt},{name:"claude conversations.json",data:SAMPLE.claude_conversations},
+          {name:"memories.json (Claude)",data:SAMPLE.claude_memories},{name:"prod-grok-backend.json",data:SAMPLE.grok},{name:"MyActivity.json (Gemini)",data:SAMPLE.gemini}],"sample")}
+function loadFile(f){
+  if(!f) return;
+  if(/\.zip$/i.test(f.name)){$("status").textContent="ZIP files are supported by the full app. For this browser demo, drop the .json file from inside the ZIP."; return}
+  var rd=new FileReader();
+  rd.onload=function(){try{render([{name:f.name,data:JSON.parse(String(rd.result))}],f.name)}catch(e){$("status").textContent="That file isn't valid JSON."}};
+  rd.readAsText(f)}
+$("sampleBtn").addEventListener("click",loadSample);
+$("file").addEventListener("change",function(e){loadFile(e.target.files[0])});
+$("scrub").addEventListener("change",function(){if(lastParts) render(lastParts,"")});
+var drop=$("drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0])});
+["buyCore","buyPro"].forEach(function(id){$(id).addEventListener("click",function(e){if(this.getAttribute("href")==="#") e.preventDefault()})});
+window.__amvDemo={loadSample:loadSample,render:render};
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ChatStrongbox","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","description":"100% offline converter for ChatGPT, Claude, Grok and Gemini chat exports: searchable local vault and portable Markdown memory packs.","offers":[{"@type":"Offer","name":"Core","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"59","priceCurrency":"USD"}]}
+</script>
+<!-- GuardAnvil App pill --><a href="/app/" aria-label="Open in GuardAnvil App" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#F59E0B;color:#1C1F24;font:700 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:11px 15px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid #1C1F24">Open in GuardAnvil App &rarr;</a>
+</body>
+</html>

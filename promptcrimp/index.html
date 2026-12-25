@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptCrimp — Offline Token-Bloat Auditor &amp; Context Slicer for AI Workflows</title>
+<meta name="description" content="Trim bloated AI context before you pay for it. 100% offline Python token auditor and PromptCrimp compressor with light, balanced, and strict token-budget modes, Markdown or XML context packs, and a local dashboard. Try the free browser-local demo. Stage 1 of the Two-Stage Token Pipeline.">
+<link rel="canonical" href="https://ctwebrescue.com/promptcrimp/">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--navy:#1F3A5F;--orange:#E07A1F;--bg:#F6F7F9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#d9dde3;--green:#1f7a3a;--red:#b42318;--amber:#b54708}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--orange)}
+header .wrap{padding-top:32px;padding-bottom:32px}
+.eyebrow{color:#ffd2a6;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:2rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.08rem;max-width:740px;margin:0 0 18px;color:#e8edf4}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:8px;border:0;font-size:.98rem;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#eef2f7;color:var(--navy)}
+.btn.soon{background:#8b95a1;color:#fff;cursor:default}
+section{padding:26px 0}
+h2{color:var(--navy);margin:0 0 12px}
+h3{color:var(--navy);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.6rem}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:12px 0;align-items:end}
+label{display:block;font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+select,input[type=range],input[type=number],textarea{width:100%}
+select,input[type=number],textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem;font-family:inherit}
+textarea{min-height:110px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.83rem}
+.sim-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfd}
+.sim-box.bad{border-color:#f3b5b5;background:#fff7f7}
+.sim-box.good{border-color:#b7e1c4;background:#f4fbf6}
+.big-num{font-size:1.9rem;font-weight:800;margin:4px 0}
+.big-num.red{color:var(--red)}
+.big-num.green{color:var(--green)}
+.bar{height:11px;background:#e4e8ef;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>div{height:100%;transition:width .18s}
+.bar.red>div{background:var(--red)}
+.bar.green>div{background:var(--green)}
+.bar.green>div.tripped{background:var(--orange)}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font-size:.8rem;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3fb;color:var(--navy)}
+td.c,th.c{text-align:center}
+.price{font-size:2rem;font-weight:800;color:var(--navy)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.pill{display:inline-block;background:#e8f5ec;color:var(--green);font-weight:700;border-radius:999px;padding:3px 10px;font-size:.82rem}
+.pill.orange{background:#fff4e5;color:var(--amber)}
+footer{padding:24px 0;color:var(--muted);font-size:.88rem}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:#fff;color:var(--navy);border:0;padding:9px 14px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+<!-- All-Access Exclusive banner -->
+<div class="ht-allaccess-banner" role="note" style="background:#F59E0B;color:#1C1F24;border-bottom:4px solid #1C1F24;padding:12px 16px;text-align:center;font:700 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <span style="display:inline-block;background:#1C1F24;color:#F59E0B;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px;vertical-align:middle">ALL-ACCESS EXCLUSIVE</span>
+  <span style="vertical-align:middle">Included Exclusively in the <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" style="color:#1C1F24;text-decoration:underline;font-weight:800">GuardAnvil All-Access Pass</a> ($119/yr or <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" style="color:#1C1F24;text-decoration:underline;font-weight:800">$199 Lifetime</a>) — unlock all 12 offline GuardAnvil tools in one vault.</span>
+  <a href="https://ctwebrescue.com/app/" style="display:inline-block;margin-left:8px;background:#1C1F24;color:#FFFFFF;border-radius:8px;padding:5px 11px;text-decoration:none;font-weight:800;vertical-align:middle">See all 12 in the GuardAnvil App &rarr;</a>
+</div>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">100% offline · zero pip installs · All-Access exclusive · Mac &amp; Windows</div>
+    <h1>PromptCrimp: trim bloated AI context before you pay for it</h1>
+    <p class="lead">A zero-dependency local token-bloat auditor and context slicer for AI coding and document workflows. Scans folders and repos, finds duplicate boilerplate, lockfile noise, and log spam, then compresses everything into a clean Markdown or XML context pack that fits your token budget.</p>
+    <div class="row">
+      <a class="btn" href="#demo">Try Browser-Local Slicer Demo</a>
+      <a class="btn alt" href="#pricing">See All-Access pricing</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="demo">
+    <h2>Interactive PromptCrimp &amp; PromptCrimp Demo <span class="pill">100% Browser-Local · Zero Network Calls</span></h2>
+    <div class="card">
+      <p class="muted small" style="margin-top:0">Load the bloated sample spec &amp; repo, or paste any text or code. Then switch diet modes and token budgets to see the live before/after savings. Nothing leaves your browser.</p>
+      <div class="row">
+        <button class="btn" id="btnSample" type="button">Load Bloated Sample Spec &amp; Repo</button>
+        <button class="btn ghost" id="btnClear" type="button">Clear</button>
+      </div>
+      <label for="demoInput">Input (use <code>=== file: path/name.ext ===</code> lines to separate multiple files)</label>
+      <textarea id="demoInput" style="min-height:200px" placeholder="Paste a spec, code, logs, or notes here…"></textarea>
+
+      <div class="controls">
+        <div>
+          <label>Diet mode</label>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="light">Light</button>
+            <button type="button" data-mode="balanced" class="on">Balanced</button>
+            <button type="button" data-mode="strict">Strict</button>
+          </div>
+        </div>
+        <div>
+          <label for="budgetSel">Strict token budget</label>
+          <select id="budgetSel">
+            <option value="100">100 (tiny demo budget)</option>
+            <option value="250">250 (small demo budget)</option>
+            <option value="500" selected>500 (demo budget)</option>
+            <option value="4000">4k</option>
+            <option value="8000">8k</option>
+            <option value="16000">16k</option>
+            <option value="32000">32k</option>
+            <option value="64000">64k</option>
+            <option value="128000">128k</option>
+          </select>
+        </div>
+        <div>
+          <label for="fmtSel">Output format</label>
+          <select id="fmtSel">
+            <option value="xml">Claude/Cursor XML &lt;context_pack&gt;</option>
+            <option value="md">Markdown prompt pack</option>
+          </select>
+        </div>
+        <div>
+          <label for="modelSel">Model (input price)</label>
+          <select id="modelSel">
+            <option value="15">Claude Opus 4.5 ($15 / 1M)</option>
+            <option value="3" selected>Claude Sonnet 4.5 / Grok 4 ($3 / 1M)</option>
+            <option value="2.5">GPT-4o ($2.50 / 1M)</option>
+            <option value="1.25">GPT-5 ($1.25 / 1M)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:12px">
+        <div class="sim-box bad">
+          <div class="small muted"><b>BEFORE</b> (raw context)</div>
+          <div class="big-num red" id="beforeTok">0</div>
+          <div class="small" id="beforeMeta">tokens · paste or load a sample</div>
+        </div>
+        <div class="sim-box good">
+          <div class="small muted"><b>AFTER</b> (PromptCrimp pack)</div>
+          <div class="big-num green" id="afterTok">0</div>
+          <div class="small" id="afterMeta">tokens</div>
+          <div class="bar green"><div id="afterBar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="pill" id="trimPill">0% trimmed</span>
+        <span class="pill orange" id="savePill">Estimated savings: $0.00 per 1,000 calls</span>
+        <span class="muted small" id="dupInfo"></span>
+      </div>
+      <div class="row">
+        <button class="btn navy" id="btnCopy" type="button">Copy Output</button>
+        <span class="muted small" id="copyStatus"></span>
+      </div>
+      <pre id="demoOut" style="max-height:380px">Output appears here.</pre>
+      <p class="muted small">Token counts are deterministic offline estimates (the same estimator used by the desktop app). Prices are editable estimates and may differ from current provider rates.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What PromptCrimp Does</h2>
+    <div class="grid">
+      <div class="card"><h3>Token &amp; Cost Audit</h3><p class="small muted">Scans folders, repos, or file sets, respects <code>.gitignore</code>, and skips <code>node_modules</code>, <code>.git</code>, lockfiles, binaries, and minified bundles. Shows top bloat files, duplicate blocks, and USD savings.</p></div>
+      <div class="card"><h3>Three PromptCrimp Modes</h3><p class="small muted"><b>Light</b> strips whitespace, duplicates, and log noise. <b>Balanced</b> keeps headings, key paragraphs, and function/class signatures with docstrings. <b>Strict</b> hard-fits an exact 4k–128k token budget by priority.</p></div>
+      <div class="card"><h3>Clean Context Packs</h3><p class="small muted">Outputs a Markdown prompt pack or a Claude/Cursor XML <code>&lt;context_pack&gt;</code> with an auto-generated file and line index.</p></div>
+      <div class="card"><h3>Local Dashboard</h3><p class="small muted">Runs at <code>http://127.0.0.1:8790</code> with diet mode and budget controls, a live savings meter, and one-click copy/export. 1-click Mac and Windows launchers included.</p></div>
+    </div>
+  </section>
+
+  <section id="two-stage-pipeline">
+    <h2>Two-Stage Token Pipeline (Before + During)</h2>
+    <div class="card">
+      <p class="small" style="margin-top:0">PromptCrimp is <b>Stage 1</b> of a seamless Two-Stage Token Pipeline: it cuts token waste before your prompt ever starts, and it is built to pair seamlessly with live runtime compression that keeps cutting waste while your session runs.</p>
+      <div class="cols">
+        <div class="sim-box good">
+          <span class="pill">Stage 1 &middot; Before the Prompt</span>
+          <h3 style="margin-top:8px">PromptCrimp</h3>
+          <p class="small muted" style="margin-bottom:0">Audits and slices static folders, codebases, lockfiles, and docs to your exact token budget before anything enters the chat.</p>
+        </div>
+        <div class="sim-box">
+          <span class="pill orange">Stage 2 &middot; During the Session</span>
+          <h3 style="margin-top:8px">Live Tool-Stream Compression</h3>
+          <p class="small muted" style="margin-bottom:0">Built to pair seamlessly with live runtime tool-output compressors that shrink giant JSON payloads and multi-hundred-line command logs on the fly while preserving every error.</p>
+        </div>
+      </div>
+      <div class="sim-box" style="margin-top:14px;border-left:6px solid var(--orange)">
+        <h3>Additive Savings, Zero Conflict</h3>
+        <p class="small muted" style="margin-bottom:0">PromptCrimp stops bloated files from entering your prompt at the start; live runtime compression stops massive tool outputs from blowing up your context mid-session. Each makes the other stronger&mdash;zero overlap, double the runway.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Get PromptCrimp with GuardAnvil All-Access</h2>
+    <div class="cols">
+      <div class="card">
+        <span class="pill">Core Edition</span>
+        <div class="price">All-Access <span class="small muted" style="font-weight:400">$119/yr or $199 lifetime</span></div>
+        <p class="small muted">Everything an individual developer or writer needs to audit and slim down AI context locally.</p>
+        <ul class="small">
+          <li>Folder/repo scanner with <code>.gitignore</code> support and bloat auto-skip</li>
+          <li>Token &amp; API cost auditor with duplicate detector and GPT/Claude/Grok savings</li>
+          <li>PromptCrimp <code>light</code>, <code>balanced</code>, and <code>strict</code> budget modes</li>
+          <li>Markdown and XML <code>&lt;context_pack&gt;</code> output with file/line index</li>
+          <li>Local dashboard at <code>127.0.0.1:8790</code></li>
+          <li>1-click Mac &amp; Windows launchers + offline self-test</li>
+        </ul>
+        <div class="row"><a class="btn" id="buyCore" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" target="_blank" rel="noopener">Get PromptCrimp Core in All-Access — $119/yr</a> <a class="btn ghost" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" target="_blank" rel="noopener">All-Access Lifetime — $199</a></div>
+      </div>
+
+      <div class="card" style="border:2px solid var(--orange)">
+        <span class="pill orange">Pro Edition</span>
+        <div class="price">All-Access <span class="small muted" style="font-weight:400">$119/yr or $199 lifetime</span></div>
+        <p class="small muted">For power users who feed large repos, contracts, or long multi-turn sessions to AI tools.</p>
+        <ul class="small">
+          <li><b>Everything in Core</b>, plus:</li>
+          <li><b>Query-targeted slicer</b> (BM25 + TF-IDF + symbol-aware) that keeps only what your task needs</li>
+          <li><b>Delta packs</b>: snapshot a folder and send only the changes in follow-up turns</li>
+          <li>Tuned presets: <code>cursor-rules</code>, <code>claude-project</code>, <code>chatgpt-custom-gpt</code>, <code>pr-review</code>, <code>contract-review</code></li>
+          <li><b>Read-only local MCP server</b> for Claude Desktop &amp; Cursor</li>
+        </ul>
+        <div class="row"><a class="btn" id="buyPro" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" target="_blank" rel="noopener">Get PromptCrimp Pro in All-Access — $119/yr</a> <a class="btn ghost" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" target="_blank" rel="noopener">All-Access Lifetime — $199</a></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Core vs. Pro Comparison</h3>
+      <table>
+        <thead><tr><th>Capability</th><th class="c">Core</th><th class="c">Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Folder/repo scanner, .gitignore, bloat auto-skip</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Token &amp; cost audit, duplicate detector, top bloat files</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Light / Balanced / Strict PromptCrimp modes</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Markdown &amp; XML context packs with file/line index</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Local dashboard + Mac/Windows launchers + self-test</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Query-targeted BM25/TF-IDF slicer</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+          <tr><td>Snapshot &amp; delta-only packs</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+          <tr><td>Tuned presets (Cursor, Claude, Custom GPT, PR, contract)</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+          <tr><td>Read-only local MCP server</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Zero-Cloud Privacy Guarantee</h2>
+    <div class="card">
+      <ul class="small" style="margin:0;padding-left:18px">
+        <li><b>Pure Python 3.9+ standard library:</b> zero <code>pip install</code>, readable source you can audit.</li>
+        <li><b>Read-only:</b> never modifies your source files.</li>
+        <li><b>Loopback-only dashboard:</b> listens strictly on <code>127.0.0.1</code>.</li>
+        <li><b>Zero telemetry, zero accounts, no outbound network calls.</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <div class="card">
+      <details><summary>Does it work with Cursor, Claude, ChatGPT, and coding agents?</summary><p class="small muted">Yes. The output is plain Markdown or XML text you paste or attach as context anywhere.</p></details>
+      <details><summary>Are the token counts exact?</summary><p class="small muted">They are deterministic offline estimates that closely track common BPE tokenizers. Exact counts vary slightly by model.</p></details>
+      <details><summary>Do I need Python?</summary><p class="small muted">Yes, Python 3.9 or newer, which is free. No other packages are needed.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    PromptCrimp · Built by <a href="/">CT Web Rescue</a> · 100% Offline · GuardAnvil All-Access Exclusive
+  </div>
+</footer>
+
+<script>
+(function(){
+  const BT = String.fromCharCode(96);
+  const $ = id => document.getElementById(id);
+  let mode = "balanced";
+
+  const SAMPLE_SPEC = [
+"# Checkout Service Spec",
+"",
+"The checkout service handles carts, payments, and receipts for the storefront.   ",
+"",
+"",
+"",
+"Background filler paragraph describing the history of earlier prototypes, team offsites, and unrelated scheduling discussions that add tokens without adding requirements.",
+"",
+"## Payment Requirements",
+"",
+"The payment gateway must retry failed charges up to three times before marking an order as failed.",
+"",
+"- Cards must be tokenized before storage",
+"- Receipts must be emailed within five minutes",
+"",
+"Another filler paragraph about meeting notes, slide decks, and brainstorming sessions from last quarter.",
+"",
+"This boilerplate confidentiality notice is repeated in every document and wastes valuable context window tokens.",
+"",
+"## Deployment",
+"",
+"Deployments run through the staging environment first and require a passing test suite.",
+"",
+"More filler text about lunch orders and calendar invites that nobody needs in the AI context.",
+"",
+"This boilerplate confidentiality notice is repeated in every document and wastes valuable context window tokens.",
+""].join("\n");
+
+  const SAMPLE_PY = [
+"import os",
+"import json",
+"",
+"class PaymentGateway:",
+'    """Processes customer payments through the provider API."""',
+"    def __init__(self, api_key, timeout=30):",
+"        self.api_key = api_key",
+"        self.timeout = timeout",
+"",
+"    def charge(self, amount, currency='USD'):",
+'        """Charge a card and return the provider receipt."""',
+"        payload = {'amount': amount, 'currency': currency}",
+"        response = self._post('/charges', payload)",
+"        return response",
+"",
+"def retry_payment(order_id, attempts=3):",
+'    """Retry a failed payment with exponential backoff."""',
+"    delay = 1",
+"    for i in range(attempts):",
+"        delay *= 2",
+"    return False",
+""].join("\n");
+
+  const SAMPLE_TS = [
+'import { createServer } from "http";',
+"",
+"export function startServer(port: number): void {",
+"  // starts the HTTP listener",
+"  const server = createServer();",
+"  server.listen(port);",
+"}",
+"",
+"export class Router {",
+"  route(path: string) {",
+"    return path.trim();",
+"  }",
+"}",
+""].join("\n");
+
+  const SAMPLE_LOG = (() => {
+    const lines = [];
+    for (let i = 0; i < 60; i++) lines.push("2026-01-01 10:00:" + String(i % 60).padStart(2, "0") + " INFO heartbeat ok seq=" + i);
+    lines.push("2026-01-01 10:05:00 ERROR payment gateway timeout order=42");
+    lines.push("Traceback (most recent call last):");
+    return lines.join("\n") + "\n";
+  })();
+
+  const SAMPLE_LOCK = Array.from({length: 80}, (_, i) => '    "node_modules/pkg-' + i + '": { "version": "1.0.' + i + '", "resolved": "https://registry.example/pkg-' + i + '" },').join("\n");
+
+  const SAMPLE = [
+    "=== file: docs/spec.md ===", SAMPLE_SPEC,
+    "=== file: src/payments.py ===", SAMPLE_PY,
+    "=== file: src/server.ts ===", SAMPLE_TS,
+    "=== file: logs/app.log ===", SAMPLE_LOG,
+    "=== file: package-lock.json ===", SAMPLE_LOCK, ""
+  ].join("\n");
+
+  // ---- token estimator (mirrors promptcrimp.estimate_tokens) ----
+  function estimateTokens(text){
+    if (!text) return 0;
+    const re = /[A-Za-z]+|\d+|\s+|[^\sA-Za-z\d]/g;
+    let n = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      const s = m[0], c = s[0];
+      if (/\s/.test(c)) {
+        n += (s.match(/\n/g) || []).length;
+        if (s.length > 2 && !s.endsWith("\n")) n += 1;
+      } else if (/\d/.test(c)) n += Math.ceil(s.length / 3);
+      else if (/[A-Za-z]/.test(c)) n += 1 + Math.floor((s.length - 1) / 7);
+      else n += 1;
+    }
+    return n;
+  }
+
+  const CODE_EXT = /\.(py|js|mjs|cjs|jsx|ts|tsx|go|rs|java|kt|c|h|cc|cpp|hpp|cs|rb|php|swift|scala|sh)$/i;
+  const DOC_EXT = /\.(md|markdown|rst|txt|adoc)$/i;
+  const LOCK = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|Cargo\.lock|composer\.lock|Gemfile\.lock)$/i;
+
+  function kindOf(path){
+    if (/\.log$/i.test(path)) return "log";
+    if (CODE_EXT.test(path)) return "code";
+    if (DOC_EXT.test(path)) return "doc";
+    if (/\.(json|ya?ml|toml|ini|cfg|xml)$/i.test(path)) return "config";
+    return "text";
+  }
+
+  function parseFiles(input){
+    const lines = input.replace(/\r\n?/g, "\n").split("\n");
+    const files = [];
+    let cur = {path: "pasted_text.txt", lines: []};
+    let sawMarker = false;
+    for (const ln of lines) {
+      const m = ln.match(/^===\s*file:\s*(.+?)\s*===\s*$/);
+      if (m) { if (sawMarker || cur.lines.join("").trim()) files.push(cur); cur = {path: m[1], lines: []}; sawMarker = true; continue; }
+      cur.lines.push(ln);
+    }
+    if (cur.lines.join("").trim() || !files.length) files.push(cur);
+    return files.map(f => { const text = f.lines.join("\n"); return {path: f.path, text, kind: kindOf(f.path), tokens: estimateTokens(text)}; });
+  }
+
+  const normKey = t => t.replace(/\s+/g, " ").trim().toLowerCase();
+  function normalizeWs(text){
+    const out = []; let blank = 0;
+    for (let line of text.split("\n")) {
+      line = line.replace(/\s+$/, "");
+      if (!line.trim()) { blank++; if (blank > 1) continue; out.push(""); }
+      else { blank = 0; out.push(line); }
+    }
+    while (out.length && out[0] === "") out.shift();
+    while (out.length && out[out.length - 1] === "") out.pop();
+    return out.join("\n");
+  }
+
+  function splitParagraphs(text, path){
+    const blocks = []; const lines = text.split("\n"); let cur = [], start = 1;
+    const flush = end => { if (cur.length && cur.some(l => l.trim())) { const first = cur[0].trim(); const heading = first.startsWith("#"); blocks.push({file: path, start, end, text: cur.join("\n"), kind: heading ? "heading" : "section", level: heading ? first.length - first.replace(/^#+/, "").length : 0}); } cur = []; };
+    lines.forEach((line, idx) => {
+      const i = idx + 1;
+      if (!line.trim()) { flush(i - 1); start = i + 1; return; }
+      if (line.trimStart().startsWith("#") && cur.length) { flush(i - 1); start = i; }
+      if (!cur.length) start = i;
+      cur.push(line);
+    });
+    flush(lines.length);
+    return blocks;
+  }
+
+  const PY_SIG = /^(\s*)(async\s+def|def|class)\s+\w+/;
+  const BRACE_SIG = /^\s*(export\s+)?(default\s+)?(pub(\([^)]*\))?\s+)?(public\s+|private\s+|protected\s+|static\s+|async\s+|final\s+|abstract\s+)*(function\b|class\b|interface\b|struct\b|enum\b|trait\b|impl\b|func\b|fn\b|module\b|def\b|(const|let|var)\s+\w+\s*=\s*(async\s*)?(\([^)]*\)|\w+)\s*=>)/;
+  const IMPORT_RE = /^\s*(import\b|from\s+\S+\s+import\b|use\s+\S+;|#include\b|require\(|const\s+\w+\s*=\s*require\(|package\s+\w+)/;
+
+  function splitCode(text, path){
+    const lines = text.split("\n"); const blocks = []; const starts = [];
+    lines.forEach((line, i) => { if (PY_SIG.test(line) || (BRACE_SIG.test(line) && !IMPORT_RE.test(line))) starts.push(i); });
+    if (!starts.length) { if (text.trim()) blocks.push({file: path, start: 1, end: lines.length, text, kind: "preamble", level: 0}); return blocks; }
+    if (starts[0] > 0) { const pre = lines.slice(0, starts[0]); if (pre.join("").trim()) blocks.push({file: path, start: 1, end: starts[0], text: pre.join("\n"), kind: pre.some(l => IMPORT_RE.test(l)) ? "import" : "preamble", level: 0}); }
+    const bounds = starts.concat([lines.length]);
+    starts.forEach((s, k) => {
+      const chunk = lines.slice(s, bounds[k + 1]);
+      while (chunk.length && !chunk[chunk.length - 1].trim()) chunk.pop();
+      blocks.push({file: path, start: s + 1, end: s + chunk.length, text: chunk.join("\n"), kind: "signature", level: lines[s].length - lines[s].trimStart().length});
+    });
+    return blocks;
+  }
+
+  const LOG_NOISE = /\b(DEBUG|TRACE|INFO)\b/;
+  const LOG_KEEP = /\b(ERROR|FATAL|CRITICAL|WARN|WARNING|Exception|Traceback)\b/;
+  const isNoise = b => b.kind === "log" && LOG_NOISE.test(b.text) && !LOG_KEEP.test(b.text);
+
+  function fileBlocks(f){
+    if (f.kind === "code") return splitCode(f.text, f.path);
+    if (f.kind === "log") return f.text.split("\n").map((l, i) => ({file: f.path, start: i + 1, end: i + 1, text: l.replace(/\s+$/, ""), kind: "log", level: 0})).filter(b => b.text.trim());
+    if (f.kind === "doc" || f.kind === "text") return splitParagraphs(f.text, f.path);
+    const n = f.text.split("\n").length;
+    return f.text.trim() ? [{file: f.path, start: 1, end: n, text: f.text, kind: "config", level: 0}] : [];
+  }
+
+  function signatureSummary(b, ext){
+    const lines = b.text.split("\n"); const out = [lines[0].replace(/\s+$/, "")]; let i = 0;
+    let opens = (lines[0].match(/\(/g) || []).length - (lines[0].match(/\)/g) || []).length;
+    while ((opens > 0 || !(/[:{;]\s*$|=>\s*\{?\s*$/.test(out[out.length - 1]))) && i + 1 < lines.length && out.length < 12) {
+      i++; out.push(lines[i].replace(/\s+$/, ""));
+      opens += (lines[i].match(/\(/g) || []).length - (lines[i].match(/\)/g) || []).length;
+      if (lines[i].trim().startsWith("{")) break;
+    }
+    const rest = lines.slice(i + 1); let j = 0;
+    while (j < rest.length && !rest[j].trim()) j++;
+    if (j < rest.length) {
+      const s = rest[j].trim();
+      if (s.startsWith('"""') || s.startsWith("'''")) {
+        const q = s.slice(0, 3); const doc = [rest[j].replace(/\s+$/, "")];
+        if (!(s.length > 3 && s.endsWith(q))) { j++; while (j < rest.length) { doc.push(rest[j].replace(/\s+$/, "")); if (rest[j].includes(q)) break; j++; } }
+        out.push(...doc);
+      } else if (s.startsWith("/*")) { while (j < rest.length) { out.push(rest[j].replace(/\s+$/, "")); if (rest[j].includes("*/")) break; j++; } }
+      else if (s.startsWith("//") || s.startsWith("#")) { while (j < rest.length && (rest[j].trim().startsWith("//") || rest[j].trim().startsWith("#"))) { out.push(rest[j].replace(/\s+$/, "")); j++; } }
+    }
+    const body = lines.length - out.length;
+    const indent = " ".repeat(b.level + (ext === ".py" ? 4 : 2));
+    if (body > 0) {
+      if (ext === ".py") out.push(indent + "...  # [" + body + " body lines trimmed]");
+      else { out.push(indent + "// ... [" + body + " body lines trimmed]"); const last = lines[lines.length - 1].trim(); if (last === "}" || last === "};") out.push(" ".repeat(b.level) + last); }
+    }
+    return out.join("\n");
+  }
+
+  function balancedDoc(blocks){
+    const out = []; let seen = false;
+    for (const b of blocks) {
+      if (b.kind === "heading") { seen = false; out.push(b); continue; }
+      const first = b.text.trimStart();
+      const isList = /^([-*+]|\d+[.)])\s/.test(first) || first.startsWith("|");
+      const key = /\b(must|shall|should|required|requirement|acceptance|todo|fixme|warning|important)\b/i.test(b.text);
+      if (!seen || isList || key) { out.push(b); seen = true; }
+    }
+    return out;
+  }
+
+  function dedupe(blocks){
+    const seen = new Set(); const out = []; let removed = 0;
+    for (const b of blocks) {
+      const key = normKey(b.text);
+      if (key.split(" ").length >= 6 || (b.text.match(/\n/g) || []).length >= 2) { if (seen.has(key)) { removed++; continue; } seen.add(key); }
+      out.push(b);
+    }
+    return {kept: out, removed};
+  }
+
+  function priority(b){
+    if (b.kind === "heading") return 10 - Math.min(b.level, 5);
+    if (b.kind === "signature") { let p = b.level === 0 ? 7 : 5; if (/\b(main|init|handle|process|run|serve|api|route)\b/i.test(b.text.split("\n")[0])) p += 1; return p; }
+    if (b.kind === "import") return 4;
+    if (b.kind === "preamble") return 4.5;
+    if (b.kind === "config") return 3;
+    if (b.kind === "log") return LOG_KEEP.test(b.text) ? 6 : 0.5;
+    if (b.kind === "section") { let p = 3; if (/\b(must|shall|required|acceptance|goal|objective|summary)\b/i.test(b.text)) p += 1.5; return p; }
+    return 1;
+  }
+
+  const ext = p => { const m = p.match(/\.[^.\/]+$/); return m ? m[0].toLowerCase() : ""; };
+  const rng = b => b.end > b.start ? "L" + b.start + "-L" + b.end : "L" + b.start;
+  const escXml = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escAttr = s => escXml(s).replace(/"/g, "&quot;");
+
+  function renderPack(blocks, files, fmt, m, budget){
+    const kinds = {}; files.forEach(f => kinds[f.path] = f.kind);
+    const bud = budget ? ' budget="' + budget + '"' : "";
+    const index = [];
+    blocks.forEach(b => { if (index.length && index[index.length - 1].file === b.file) index[index.length - 1].ranges.push(rng(b)); else index.push({file: b.file, ranges: [rng(b)]}); });
+    const groups = [];
+    blocks.forEach(b => { if (groups.length && groups[groups.length - 1].file === b.file) groups[groups.length - 1].blocks.push(b); else groups.push({file: b.file, blocks: [b]}); });
+    if (fmt === "xml") {
+      const out = ['<context_pack generator="PromptCrimp demo" mode="' + m + '"' + bud + ">", "  <index>"];
+      index.forEach(e => out.push('    <file path="' + escAttr(e.file) + '" lines="' + e.ranges.join(", ") + '" />'));
+      out.push("  </index>");
+      groups.forEach(g => { out.push('  <document path="' + escAttr(g.file) + '" lines="' + g.blocks.map(rng).join(", ") + '">'); out.push(escXml(g.blocks.map(b => b.text).join("\n\n"))); out.push("  </document>"); });
+      out.push("</context_pack>");
+      return out.join("\n") + "\n";
+    }
+    const fence = BT + BT + BT;
+    const out = ["# PromptCrimp Pack", "", "_Generated by PromptCrimp demo · mode: " + m + (budget ? " · budget=" + budget : "") + "_", "", "## Index", ""];
+    index.forEach(e => out.push("- " + BT + e.file + BT + " — " + e.ranges.join(", ")));
+    out.push("");
+    groups.forEach(g => {
+      out.push("## File: " + BT + g.file + BT, "");
+      if (kinds[g.file] === "code") { const lang = {".py": "python", ".js": "javascript", ".ts": "typescript"}[ext(g.file)] ?? ext(g.file).slice(1); out.push(fence + lang, g.blocks.map(b => b.text).join("\n\n"), fence); }
+      else out.push(g.blocks.map(b => "<!-- " + rng(b) + " -->\n" + b.text).join("\n\n"));
+      out.push("");
+    });
+    return out.join("\n").replace(/\s+$/, "") + "\n";
+  }
+
+  function slice(files, m, budget, fmt){
+    const included = files.filter(f => !LOCK.test(f.path));
+    const skippedLocks = files.length - included.length;
+    let all = []; included.forEach(f => fileBlocks(f).forEach(b => all.push(b)));
+    const kinds = {}; included.forEach(f => kinds[f.path] = f.kind);
+    let cand = all.filter(b => !isNoise(b));
+    let kept;
+    if (m === "light") kept = dedupe(cand.map(b => Object.assign({}, b, {text: normalizeWs(b.text)}))).kept;
+    else {
+      const byFile = {}; cand.forEach(b => (byFile[b.file] = byFile[b.file] || []).push(b));
+      let filtered = [];
+      Object.keys(byFile).forEach(p => { filtered.push(...((kinds[p] === "doc" || kinds[p] === "text") ? balancedDoc(byFile[p]) : byFile[p])); });
+      kept = dedupe(filtered.map(b => {
+        let t;
+        if (b.kind === "signature") t = signatureSummary(b, ext(b.file));
+        else if (b.kind === "config") { t = normalizeWs(b.text); const tl = t.split("\n"); if (tl.length > 60) t = tl.slice(0, 60).concat(["... [" + (tl.length - 60) + " config lines trimmed]"]).join("\n"); }
+        else t = normalizeWs(b.text);
+        return Object.assign({}, b, {text: t});
+      })).kept;
+    }
+    const bud = m === "strict" ? budget : null;
+    if (m === "strict") {
+      const order = kept.map((_, i) => i).sort((a, b) => (priority(kept[b]) - priority(kept[a])) || (a - b));
+      let chosen = new Set();
+      for (const i of order) { const trial = new Set(chosen); trial.add(i); if (estimateTokens(renderPack([...trial].sort((a, b) => a - b).map(j => kept[j]), included, fmt, m, bud)) <= bud) chosen = trial; }
+      kept = [...chosen].sort((a, b) => a - b).map(j => kept[j]);
+    }
+    let output = renderPack(kept, included, fmt, m, bud);
+    while (bud && estimateTokens(output) > bud && kept.length) {
+      let idx = 0; kept.forEach((b, i) => { const pa = priority(b), pb = priority(kept[idx]); if (pa < pb || (pa === pb && i > idx)) idx = i; });
+      kept = kept.filter((_, i) => i !== idx);
+      output = renderPack(kept, included, fmt, m, bud);
+    }
+    return {output, skippedLocks, files: included.length};
+  }
+
+  function run(){
+    const input = $("demoInput").value;
+    const files = input.trim() ? parseFiles(input) : [];
+    const before = files.reduce((s, f) => s + f.tokens, 0);
+    const fmt = $("fmtSel").value;
+    const res = files.length ? slice(files, mode, parseInt($("budgetSel").value, 10), fmt) : {output: "", skippedLocks: 0};
+    const after = estimateTokens(res.output);
+    const pct = before ? Math.round(1000 * (before - after) / before) / 10 : 0;
+    $("beforeTok").textContent = before.toLocaleString();
+    $("beforeMeta").textContent = "tokens · " + files.length + " file(s)" + (res.skippedLocks ? " · " + res.skippedLocks + " lockfile skipped" : "");
+    $("afterTok").textContent = after.toLocaleString();
+    $("afterMeta").textContent = "tokens · mode: " + mode + (mode === "strict" ? " · budget " + $("budgetSel").value : "");
+    $("afterBar").style.width = before ? Math.max(0, Math.min(100, 100 * after / before)) + "%" : "0%";
+    $("trimPill").textContent = pct + "% trimmed";
+    const rate = parseFloat($("modelSel").value);
+    const saved = Math.max(0, before - after) * rate / 1e6 * 1000;
+    $("savePill").textContent = "Estimated savings: $" + saved.toFixed(2) + " per 1,000 calls";
+    $("demoOut").textContent = res.output || "Output appears here.";
+  }
+
+  $("btnSample").addEventListener("click", () => { $("demoInput").value = SAMPLE; run(); });
+  $("btnClear").addEventListener("click", () => { $("demoInput").value = ""; run(); });
+  $("demoInput").addEventListener("input", run);
+  ["budgetSel", "fmtSel", "modelSel"].forEach(id => $(id).addEventListener("change", run));
+  document.querySelectorAll("#modeSeg button").forEach(btn => btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b === btn));
+    run();
+  }));
+  $("btnCopy").addEventListener("click", async () => {
+    const text = $("demoOut").textContent;
+    try { await navigator.clipboard.writeText(text); $("copyStatus").textContent = "Copied."; }
+    catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); $("copyStatus").textContent = "Copied."; } catch (e2) { $("copyStatus").textContent = "Select the output and copy manually."; } ta.remove(); }
+  });
+  ["buyCore", "buyPro"].forEach(id => { const el = $(id); if (el) el.addEventListener("click", e => { if (el.getAttribute("href") === "#") e.preventDefault(); }); });
+  run();
+})();
+</script>
+<!-- GuardAnvil App pill --><a href="/app/" aria-label="Open in GuardAnvil App" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#F59E0B;color:#1C1F24;font:700 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:11px 15px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid #1C1F24">Open in GuardAnvil App &rarr;</a>
+</body>
+</html>

@@ -46,8 +46,8 @@
       ]
     },
     {
-      "name": "SafePaste",
-      "url": "/app/#safepaste",
+      "name": "ScrubCloak",
+      "url": "/app/#scrubcloak",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -56,8 +56,8 @@
       ]
     },
     {
-      "name": "Quorum",
-      "url": "/app/#quorum",
+      "name": "BenchGavel",
+      "url": "/app/#benchgavel",
       "icons": [
         {
           "src": "icons/icon-192.png",

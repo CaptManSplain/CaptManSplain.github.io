@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FuseBrake — Local AI API Spend Circuit Breaker &amp; Runaway Loop Stopper</title>
+<meta name="description" content="Stop runaway AI coding agents from burning hundreds overnight. 100% local Python reverse proxy with hard USD spend caps, runaway loop detection, SQLite ledger &amp; dashboard. Try the free browser-local simulator.">
+<link rel="canonical" href="https://ctwebrescue.com/fusebrake/">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--navy:#1F3A5F;--orange:#E07A1F;--bg:#F6F7F9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#d9dde3;--green:#1f7a3a;--red:#b42318;--amber:#b54708}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--orange)}
+header .wrap{padding-top:32px;padding-bottom:32px}
+.eyebrow{color:#ffd2a6;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:2rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.08rem;max-width:740px;margin:0 0 18px;color:#e8edf4}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:8px;border:0;font-size:.98rem;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#eef2f7;color:var(--navy)}
+.btn.soon{background:#8b95a1;color:#fff;cursor:default}
+section{padding:26px 0}
+h2{color:var(--navy);margin:0 0 12px}
+h3{color:var(--navy);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.6rem}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:12px 0;align-items:end}
+label{display:block;font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+select,input[type=range],input[type=number],textarea{width:100%}
+select,input[type=number],textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.92rem;font-family:inherit}
+textarea{min-height:110px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.83rem}
+.sim-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfd}
+.sim-box.bad{border-color:#f3b5b5;background:#fff7f7}
+.sim-box.good{border-color:#b7e1c4;background:#f4fbf6}
+.big-num{font-size:1.9rem;font-weight:800;margin:4px 0}
+.big-num.red{color:var(--red)}
+.big-num.green{color:var(--green)}
+.bar{height:11px;background:#e4e8ef;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>div{height:100%;transition:width .18s}
+.bar.red>div{background:var(--red)}
+.bar.green>div{background:var(--green)}
+.bar.green>div.tripped{background:var(--orange)}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;font-size:.8rem;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3fb;color:var(--navy)}
+td.c,th.c{text-align:center}
+.price{font-size:2rem;font-weight:800;color:var(--navy)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.pill{display:inline-block;background:#e8f5ec;color:var(--green);font-weight:700;border-radius:999px;padding:3px 10px;font-size:.82rem}
+.pill.orange{background:#fff4e5;color:var(--amber)}
+footer{padding:24px 0;color:var(--muted);font-size:.88rem}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+</style>
+</head>
+<body>
+<!-- All-Access Exclusive banner -->
+<div class="ht-allaccess-banner" role="note" style="background:#F59E0B;color:#1C1F24;border-bottom:4px solid #1C1F24;padding:12px 16px;text-align:center;font:700 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <span style="display:inline-block;background:#1C1F24;color:#F59E0B;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px;vertical-align:middle">ALL-ACCESS EXCLUSIVE</span>
+  <span style="vertical-align:middle">Included Exclusively in the <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" style="color:#1C1F24;text-decoration:underline;font-weight:800">GuardAnvil All-Access Pass</a> ($119/yr or <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" style="color:#1C1F24;text-decoration:underline;font-weight:800">$199 Lifetime</a>) — unlock all 12 offline GuardAnvil tools in one vault.</span>
+  <a href="https://ctwebrescue.com/app/" style="display:inline-block;margin-left:8px;background:#1C1F24;color:#FFFFFF;border-radius:8px;padding:5px 11px;text-decoration:none;font-weight:800;vertical-align:middle">See all 12 in the GuardAnvil App &rarr;</a>
+</div>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">100% local · zero pip installs · All-Access exclusive · Mac &amp; Windows</div>
+    <h1>FuseBrake: stop runaway coding agents before they burn your API balance</h1>
+    <p class="lead">A zero-dependency local reverse proxy (<code>127.0.0.1:8787</code>) for OpenAI, Anthropic, xAI/Grok, and OpenRouter. Enforces hard USD spend caps, trips a circuit breaker on runaway retry loops, and logs every token in a local SQLite dashboard — with zero cloud telemetry.</p>
+    <div class="row">
+      <a class="btn" href="#simulator">Try Browser-Local Simulator</a>
+      <a class="btn alt" href="#pricing">See All-Access pricing</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="simulator">
+    <h2>Interactive Runaway Loop &amp; Cost Simulator <span class="pill">100% Browser-Local · Zero Network Calls</span></h2>
+    <div class="card">
+      <p class="muted small" style="margin-top:0">Watch what happens when an autonomous coding agent gets stuck retrying a failing test at 2:00 AM — unprotected vs. sitting behind FuseBrake.</p>
+      <div class="controls">
+        <div>
+          <label for="simModel">Agent Model</label>
+          <select id="simModel">
+            <option value="claude-opus-4-5" data-in="15" data-out="75" data-fb="claude-sonnet-4-5">Claude Opus 4.5 ($15 / $75 per 1M)</option>
+            <option value="claude-sonnet-4-5" data-in="3" data-out="15" data-fb="claude-haiku-4-5">Claude Sonnet 4.5 ($3 / $15 per 1M)</option>
+            <option value="gpt-5" data-in="1.25" data-out="10" data-fb="gpt-5-mini">OpenAI GPT-5 ($1.25 / $10 per 1M)</option>
+            <option value="gpt-4o" data-in="2.5" data-out="10" data-fb="gpt-4o-mini">OpenAI GPT-4o ($2.50 / $10 per 1M)</option>
+            <option value="grok-4" data-in="3" data-out="15" data-fb="grok-3-mini">xAI Grok 4 ($3 / $15 per 1M)</option>
+          </select>
+        </div>
+        <div>
+          <label for="simCap">Hard Session Cap: <span id="simCapLbl">$5.00</span></label>
+          <input type="range" id="simCap" min="1" max="50" step="1" value="5">
+        </div>
+        <div>
+          <label for="simLoop">Loop Repeat Limit: <span id="simLoopLbl">5</span> repeats</label>
+          <input type="range" id="simLoop" min="3" max="12" step="1" value="5">
+        </div>
+        <div>
+          <label><input type="checkbox" id="simDowngrade" checked> Pro Auto-Downgrade at 80%</label>
+          <div class="muted small">Routes to cheaper fallback model first.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="btnStartSim" type="button">Simulate Runaway Agent Loop</button>
+        <button class="btn ghost" id="btnResetSim" type="button">Reset</button>
+        <span id="simSaved" class="pill orange" style="display:none"></span>
+      </div>
+
+      <div class="cols" style="margin-top:12px">
+        <div class="sim-box bad">
+          <div class="small muted"><b>UNPROTECTED AGENT</b> (Direct to API)</div>
+          <div class="big-num red" id="unpCost">$0.00</div>
+          <div class="small" id="unpMeta">0 calls · 0 tokens burned</div>
+          <div class="bar red"><div id="unpBar" style="width:0%"></div></div>
+          <pre id="unpLog">Ready. Click "Simulate Runaway Agent Loop" to start.</pre>
+        </div>
+        <div class="sim-box good">
+          <div class="small muted"><b>WITH FUSEBRAKE</b> (127.0.0.1:8787)</div>
+          <div class="big-num green" id="bgCost">$0.00</div>
+          <div class="small" id="bgMeta">Armed · 0 calls · Circuit breaker ready</div>
+          <div class="bar green"><div id="bgBar" style="width:0%"></div></div>
+          <pre id="bgLog">Circuit breaker armed. Waiting for requests…</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Instant Local Usage Log Cost Calculator (JSON or CSV)</h3>
+      <p class="muted small" style="margin-top:0">Paste or upload a usage JSON/CSV log (e.g., <code>model,input_tokens,output_tokens</code>) to calculate your exact local spend breakdown using FuseBrake's built-in pricing table. Nothing leaves your browser.</p>
+      <div class="row">
+        <button class="btn navy" id="btnLoadSample" type="button">Load Sample Usage Log</button>
+        <input type="file" id="usageFile" accept=".json,.csv,.txt">
+        <button class="btn" id="btnCalcUsage" type="button">Calculate Cost Breakdown</button>
+      </div>
+      <textarea id="usageInput" placeholder='Paste CSV (model,input_tokens,output_tokens) or JSON array [{"model":"gpt-4o","input_tokens":120000,"output_tokens":35000}]'></textarea>
+      <div id="usageOutput" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How FuseBrake Protects Your API Balance</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Drop-In Local Proxy</h3>
+        <p class="small muted">Point <code>OPENAI_BASE_URL</code> or <code>ANTHROPIC_BASE_URL</code> at <code>127.0.0.1:8787</code>. Supports OpenAI Chat &amp; Responses, Anthropic Messages, xAI/Grok, and OpenRouter — both JSON and SSE streaming.</p>
+      </div>
+      <div class="card">
+        <h3>4 Hard USD Caps + Shadow Mode</h3>
+        <p class="small muted">Set per-session, hourly, daily, and 30-day caps in your local dashboard. Test safely in Shadow/Dry-Run mode before turning on hard blocks.</p>
+      </div>
+      <div class="card">
+        <h3>3-Signal Runaway Loop Breaker</h3>
+        <p class="small muted">Detects repeated/near-identical prompts, rapid-fire 429/5xx retry storms, and abnormal token-velocity spikes. Returns a clean HTTP 429 JSON error so coding agents halt cleanly.</p>
+      </div>
+      <div class="card">
+        <h3>Local SQLite Ledger &amp; Dashboard</h3>
+        <p class="small muted">Every request, model, token count, and USD cost is stored locally in <code>fusebrake.db</code> with live spend gauges, one-click Reset/Kill-Switch, and CSV export.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Get FuseBrake with GuardAnvil All-Access</h2>
+    <div class="cols">
+      <div class="card">
+        <span class="pill">Solo Edition</span>
+        <div class="price">All-Access <span class="small muted" style="font-weight:400">$119/yr or $199 lifetime</span></div>
+        <p class="small muted">Everything an individual developer needs to cap spend and stop runaway coding-agent loops locally.</p>
+        <ul class="small">
+          <li>Local Python 3.9+ reverse proxy (OpenAI, Anthropic, xAI, OpenRouter — JSON + SSE)</li>
+          <li>Editable <code>pricing.json</code> for 25+ current models</li>
+          <li>Session, hourly, daily &amp; monthly hard USD caps + Shadow mode</li>
+          <li>Runaway loop detector (repeat prompts, retry storms, token velocity)</li>
+          <li>Local SQLite ledger, browser dashboard, one-click Kill-Switch &amp; CSV export</li>
+          <li>1-click Mac (<code>.command</code>) &amp; Windows (<code>.bat</code>) launchers + offline self-test</li>
+        </ul>
+        <div class="row"><a class="btn primary" id="buySolo" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" target="_blank" rel="noopener">Get FuseBrake Solo in All-Access — $119/yr</a> <a class="btn ghost" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" target="_blank" rel="noopener">All-Access Lifetime — $199</a></div>
+      </div>
+
+      <div class="card" style="border:2px solid var(--orange)">
+        <span class="pill orange">Pro Edition</span>
+        <div class="price">All-Access <span class="small muted" style="font-weight:400">$119/yr or $199 lifetime</span></div>
+        <p class="small muted">For power users, multi-agent setups, and teams running multiple projects or overnight agent runs.</p>
+        <ul class="small">
+          <li><b>Everything in Solo</b>, plus:</li>
+          <li>Multi-project &amp; multi-agent budget policies (<code>pro/policies.json</code>)</li>
+          <li><b>Auto-downgrade / fallback model routing</b> past your warning threshold (e.g., 80% cap &rarr; cheaper fallback model)</li>
+          <li>Standalone HTML executive spend report generator with inline SVG charts</li>
+          <li>Opt-in alert webhook hook (disabled by default for strict zero-cloud)</li>
+          <li><b>Read-only local MCP server</b> so Claude Desktop &amp; Cursor can query live spend and remaining budget</li>
+        </ul>
+        <div class="row"><a class="btn primary" id="buyPro" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" target="_blank" rel="noopener">Get FuseBrake Pro in All-Access — $119/yr</a> <a class="btn ghost" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" target="_blank" rel="noopener">All-Access Lifetime — $199</a></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Solo vs. Pro Comparison</h3>
+      <table>
+        <thead><tr><th>Capability</th><th class="c">Solo</th><th class="c">Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Local reverse proxy (OpenAI, Anthropic, xAI, OpenRouter — JSON &amp; SSE)</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Hard USD spend caps (session / hour / day / month) + Shadow mode</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Runaway loop detector (repeat prompts, retry storms, token velocity)</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Local SQLite ledger, browser dashboard, Kill-Switch &amp; CSV export</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>1-click Mac &amp; Windows launchers + offline self-test suite</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
+          <tr><td>Multi-project &amp; multi-agent budget policies</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+          <tr><td>Auto-downgrade / fallback model routing at warning threshold</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+          <tr><td>Standalone HTML executive spend reports + opt-in alert webhook</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+          <tr><td>Read-only local MCP server for Claude Desktop &amp; Cursor</td><td class="c">—</td><td class="c">&#10003;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Zero-Cloud Privacy Guarantee</h2>
+    <div class="card">
+      <ul class="small" style="margin:0;padding-left:18px">
+        <li><b>Pure Python 3.9+ standard library:</b> zero <code>pip install</code>, zero third-party packages, readable source code you can audit in minutes.</li>
+        <li><b>Loopback-only by default:</b> listens strictly on <code>127.0.0.1</code> on your own machine.</li>
+        <li><b>API keys stay local:</b> forwarded straight to your chosen upstream provider over HTTPS; never saved to SQLite, CSV, or HTML reports.</li>
+        <li><b>Zero telemetry or license server:</b> works completely offline for testing and never phones home.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <div class="card">
+      <details><summary>Does FuseBrake work with Cursor, Claude Code, Codex, and custom Python/Node scripts?</summary><p class="small muted">Yes. Any tool that lets you set <code>OPENAI_BASE_URL</code> or <code>ANTHROPIC_BASE_URL</code> works out of the box with zero code changes.</p></details>
+      <details><summary>What happens to my coding agent when the circuit breaker trips?</summary><p class="small muted">FuseBrake immediately returns a clean HTTP <code>429</code> JSON error matching standard OpenAI/Anthropic rate-limit error shapes so the agent stops safely instead of burning money in an infinite loop.</p></details>
+      <details><summary>Can I update model prices when providers change rates?</summary><p class="small muted">Yes. All rates live in a plain-text <code>pricing.json</code> file right next to <code>fusebrake.py</code>.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    FuseBrake · Built by <a href="/">CT Web Rescue</a> · 100% Local · GuardAnvil All-Access Exclusive
+  </div>
+</footer>
+
+<script>
+(function(){
+  const PRICING = {
+    "gpt-5": { in: 1.25, out: 10.0 },
+    "gpt-5-mini": { in: 0.25, out: 2.0 },
+    "gpt-4.1": { in: 2.0, out: 8.0 },
+    "gpt-4.1-mini": { in: 0.4, out: 1.6 },
+    "gpt-4o": { in: 2.5, out: 10.0 },
+    "gpt-4o-mini": { in: 0.15, out: 0.6 },
+    "claude-opus-4-5": { in: 15.0, out: 75.0 },
+    "claude-sonnet-4-5": { in: 3.0, out: 15.0 },
+    "claude-haiku-4-5": { in: 1.0, out: 5.0 },
+    "grok-4": { in: 3.0, out: 15.0 },
+    "grok-3": { in: 3.0, out: 15.0 },
+    "grok-3-mini": { in: 0.3, out: 0.5 },
+    "gemini-2.5-pro": { in: 1.25, out: 10.0 },
+    "gemini-2.5-flash": { in: 0.3, out: 2.5 }
+  };
+
+  function calcCost(model, inTok, outTok) {
+    const key = String(model || "").toLowerCase().split("/").pop();
+    const rate = PRICING[key] || { in: 3.0, out: 15.0 };
+    return (inTok / 1e6) * rate.in + (outTok / 1e6) * rate.out;
+  }
+
+  const simModel = document.getElementById("simModel");
+  const simCap = document.getElementById("simCap");
+  const simCapLbl = document.getElementById("simCapLbl");
+  const simLoop = document.getElementById("simLoop");
+  const simLoopLbl = document.getElementById("simLoopLbl");
+  const simDowngrade = document.getElementById("simDowngrade");
+  const btnStart = document.getElementById("btnStartSim");
+  const btnReset = document.getElementById("btnResetSim");
+  const simSaved = document.getElementById("simSaved");
+
+  simCap.addEventListener("input", () => { simCapLbl.textContent = "$" + Number(simCap.value).toFixed(2); });
+  simLoop.addEventListener("input", () => { simLoopLbl.textContent = simLoop.value; });
+
+  let timer = null;
+  function resetSim() {
+    if (timer) { clearInterval(timer); timer = null; }
+    document.getElementById("unpCost").textContent = "$0.00";
+    document.getElementById("unpMeta").textContent = "0 calls · 0 tokens burned";
+    document.getElementById("unpBar").style.width = "0%";
+    document.getElementById("unpLog").textContent = 'Ready. Click "Simulate Runaway Agent Loop" to start.';
+    document.getElementById("bgCost").textContent = "$0.00";
+    document.getElementById("bgMeta").textContent = "Armed · 0 calls · Circuit breaker ready";
+    const bgBar = document.getElementById("bgBar");
+    bgBar.style.width = "0%";
+    bgBar.className = "";
+    document.getElementById("bgLog").textContent = "Circuit breaker armed. Waiting for requests…";
+    simSaved.style.display = "none";
+    btnStart.disabled = false;
+  }
+
+  btnReset.addEventListener("click", resetSim);
+
+  btnStart.addEventListener("click", () => {
+    resetSim();
+    btnStart.disabled = true;
+    const opt = simModel.options[simModel.selectedIndex];
+    const model = opt.value;
+    const fbModel = opt.getAttribute("data-fb") || "gpt-4o-mini";
+    const cap = parseFloat(simCap.value);
+    const loopLim = parseInt(simLoop.value, 10);
+    const useDg = simDowngrade.checked;
+
+    let step = 0;
+    const maxSteps = 28;
+    let unpCost = 0, unpTok = 0;
+    let bgCost = 0, bgTok = 0, bgTripped = false, bgReason = "", bgHaltedCalls = 0;
+    const unpLines = [];
+    const bgLines = [];
+
+    timer = setInterval(() => {
+      step += 1;
+      const inTok = 28000 + (step * 1200);
+      const outTok = 5500;
+      const stepUnp = calcCost(model, inTok, outTok);
+      unpCost += stepUnp;
+      unpTok += (inTok + outTok);
+      unpLines.push("#" + step + " POST " + model + " (" + (inTok + outTok).toLocaleString() + " tok) -> 200 OK (+$" + stepUnp.toFixed(2) + ") [retrying same failing test]");
+      document.getElementById("unpCost").textContent = "$" + unpCost.toFixed(2);
+      document.getElementById("unpMeta").textContent = step + " calls · " + unpTok.toLocaleString() + " tokens burned";
+      document.getElementById("unpBar").style.width = Math.min(100, (step / maxSteps) * 100).toFixed(1) + "%";
+      document.getElementById("unpLog").textContent = unpLines.slice(-7).join("\n");
+
+      if (!bgTripped) {
+        if (bgCost >= cap) {
+          bgTripped = true;
+          bgReason = "Hard session cap reached ($" + bgCost.toFixed(2) + " / $" + cap.toFixed(2) + ")";
+          bgHaltedCalls += 1;
+          bgLines.push("#" + step + " -> 429 CIRCUIT BREAKER TRIPPED: " + bgReason);
+        } else if (step >= loopLim) {
+          bgTripped = true;
+          bgReason = "Runaway loop: " + step + " repeated prompts in 60s";
+          bgHaltedCalls += 1;
+          bgLines.push("#" + step + " -> 429 CIRCUIT BREAKER TRIPPED: " + bgReason);
+        } else {
+          let effModel = model;
+          let tag = "200 OK";
+          if (useDg && (bgCost / cap) >= 0.8) {
+            effModel = fbModel;
+            tag = "200 OK [AUTO-DOWNGRADED -> " + fbModel + "]";
+          }
+          const stepBg = calcCost(effModel, inTok, outTok);
+          bgCost += stepBg;
+          bgTok += (inTok + outTok);
+          bgLines.push("#" + step + " POST " + effModel + " -> " + tag + " (+$" + stepBg.toFixed(2) + ")");
+        }
+      } else {
+        bgHaltedCalls += 1;
+        bgLines.push("#" + step + " -> 429 BLOCKED LOCALLY ($0.00 spent)");
+      }
+
+      document.getElementById("bgCost").textContent = "$" + bgCost.toFixed(2);
+      document.getElementById("bgMeta").textContent = bgTripped
+        ? ("TRIPPED: " + bgReason + " · " + bgHaltedCalls + " calls blocked")
+        : (step + " calls · " + bgTok.toLocaleString() + " tokens · Cap $" + cap.toFixed(2));
+      const bgBar = document.getElementById("bgBar");
+      bgBar.style.width = Math.min(100, (bgCost / cap) * 100).toFixed(1) + "%";
+      if (bgTripped) bgBar.className = "tripped";
+      document.getElementById("bgLog").textContent = bgLines.slice(-7).join("\n");
+
+      const saved = Math.max(0, unpCost - bgCost);
+      simSaved.style.display = "inline-block";
+      simSaved.textContent = "FuseBrake saved $" + saved.toFixed(2) + " in this runaway loop";
+
+      if (step >= maxSteps) {
+        clearInterval(timer);
+        timer = null;
+        btnStart.disabled = false;
+      }
+    }, 180);
+  });
+
+  // ---- Usage JSON/CSV Cost Calculator (100% browser-local) ----
+  const sampleCsv = [
+    "model,input_tokens,output_tokens",
+    "claude-opus-4-5,180000,42000",
+    "claude-sonnet-4-5,420000,95000",
+    "gpt-5,310000,68000",
+    "gpt-4o-mini,850000,210000",
+    "grok-4,150000,34000"
+  ].join("\n");
+
+  const usageInput = document.getElementById("usageInput");
+  const usageOutput = document.getElementById("usageOutput");
+
+  function parseUsageRows(text) {
+    const trimmed = String(text || "").trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      const parsed = JSON.parse(trimmed);
+      const arr = Array.isArray(parsed) ? parsed : (parsed.requests || parsed.data || [parsed]);
+      return arr.map(r => ({
+        model: r.model || r.effective_model || "unknown",
+        inTok: Number(r.input_tokens || r.prompt_tokens || 0),
+        outTok: Number(r.output_tokens || r.completion_tokens || 0)
+      }));
+    }
+    const lines = trimmed.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) return [];
+    const hdr = lines[0].toLowerCase().split(",").map(s => s.trim());
+    const iM = hdr.findIndex(h => h.includes("model"));
+    const iIn = hdr.findIndex(h => h.includes("input") || h.includes("prompt"));
+    const iOut = hdr.findIndex(h => h.includes("output") || h.includes("completion"));
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",").map(s => s.trim());
+      if (cols.length < 2) continue;
+      rows.push({
+        model: cols[iM >= 0 ? iM : 0] || "unknown",
+        inTok: Number(cols[iIn >= 0 ? iIn : 1] || 0),
+        outTok: Number(cols[iOut >= 0 ? iOut : 2] || 0)
+      });
+    }
+    return rows;
+  }
+
+  function renderUsageBreakdown() {
+    try {
+      const rows = parseUsageRows(usageInput.value);
+      if (!rows.length) {
+        usageOutput.innerHTML = '<div class="muted small">No valid usage rows found. Click "Load Sample Usage Log" or paste CSV/JSON.</div>';
+        return;
+      }
+      const byModel = {};
+      let grandCost = 0, grandTok = 0;
+      rows.forEach(r => {
+        const c = calcCost(r.model, r.inTok, r.outTok);
+        grandCost += c;
+        grandTok += (r.inTok + r.outTok);
+        if (!byModel[r.model]) byModel[r.model] = { calls: 0, inTok: 0, outTok: 0, cost: 0 };
+        byModel[r.model].calls += 1;
+        byModel[r.model].inTok += r.inTok;
+        byModel[r.model].outTok += r.outTok;
+        byModel[r.model].cost += c;
+      });
+      const sorted = Object.entries(byModel).sort((a, b) => b[1].cost - a[1].cost);
+      const trs = sorted.map(([m, v]) =>
+        "<tr><td><b>" + m + "</b></td><td>" + v.calls + "</td><td>" + v.inTok.toLocaleString() + "</td><td>" + v.outTok.toLocaleString() + "</td><td><b>$" + v.cost.toFixed(4) + "</b></td></tr>"
+      ).join("");
+      usageOutput.innerHTML =
+        '<div class="row"><span class="pill">Total Estimated Spend: $' + grandCost.toFixed(4) + '</span><span class="muted small">' + rows.length + ' rows · ' + grandTok.toLocaleString() + ' total tokens</span></div>' +
+        '<table><thead><tr><th>Model</th><th>Rows</th><th>Input Tokens</th><th>Output Tokens</th><th>Estimated USD</th></tr></thead><tbody>' + trs + '</tbody></table>';
+    } catch (err) {
+      usageOutput.innerHTML = '<div style="color:#b42318;font-size:.9rem">Could not parse input: ' + err.message + '</div>';
+    }
+  }
+
+  document.getElementById("btnLoadSample").addEventListener("click", () => {
+    usageInput.value = sampleCsv;
+    renderUsageBreakdown();
+  });
+  document.getElementById("btnCalcUsage").addEventListener("click", renderUsageBreakdown);
+  document.getElementById("usageFile").addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { usageInput.value = String(reader.result || ""); renderUsageBreakdown(); };
+    reader.readAsText(f);
+  });
+
+  // Prevent placeholder buttons from jumping to top
+  ["buySolo", "buyPro"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", (e) => { if (el.getAttribute("href") === "#") e.preventDefault(); });
+  });
+})();
+<\/script>
+<!-- GuardAnvil App pill --><a href="/app/" aria-label="Open in GuardAnvil App" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#F59E0B;color:#1C1F24;font:700 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:11px 15px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid #1C1F24">Open in GuardAnvil App &rarr;</a>
+</body>
+</html>

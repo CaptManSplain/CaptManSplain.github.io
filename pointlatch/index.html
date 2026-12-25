@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PointLatch — Offline Pre-Agent Folder Checkpoint &amp; 1-Click Rollback | GuardAnvil</title>
+<meta name="description" content="PointLatch takes a millisecond local checkpoint of your project folder, including .env and gitignored files, before a coding bot runs, and rolls back one file or the whole folder in 1 click. 100% offline. Included in GuardAnvil All-Access.">
+<link rel="canonical" href="https://ctwebrescue.com/pointlatch/">
+<style>
+:root{--c:#1C1F24;--w:#FFFFFF;--a:#F59E0B;--bg:#F4F4F5;--muted:#5b616b;--line:#dcdde0;--red:#b91c1c;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--c);background:var(--bg);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.brandbar{background:var(--c);color:var(--w);border-bottom:5px solid var(--a)}
+.brandbar .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:900;font-size:1.45rem;letter-spacing:.01em}
+.brand span{color:var(--a)}
+.tag{margin-left:auto;color:var(--a);font-weight:800;font-size:.8rem;letter-spacing:.14em}
+.hero{background:var(--c);color:var(--w)}
+.hero .wrap{padding-top:26px;padding-bottom:34px}
+.eyebrow{color:var(--a);font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.08rem;max-width:760px;margin:0 0 18px;color:#e5e7eb}
+.btn{display:inline-block;background:var(--a);color:var(--c);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--w);border:2px solid var(--w)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.dark{background:var(--c);color:var(--w)}
+section{padding:28px 0}
+h2{margin:0 0 12px}
+.card{background:var(--w);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.step{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted);background:#fafafa}
+.step.on{background:var(--c);color:var(--w);border-color:var(--c)}
+.folder{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f1115;color:#e5e7eb;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem}
+.folder .fh{background:#1a1d22;padding:8px 12px;color:var(--a);font-weight:700;border-bottom:1px solid #2a2e35}
+.f{border-bottom:1px solid #22262d}
+.f:last-child{border-bottom:0}
+.fhead{display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer}
+.fname{flex:1}
+.badge{border-radius:6px;padding:1px 8px;font-size:.72rem;font-weight:800;font-family:sans-serif}
+.b-mod{background:#fef3c7;color:#92400e}.b-del{background:#fee2e2;color:#991b1b}.b-add{background:#dcfce7;color:#166534}.b-ok{background:#1f2937;color:#9ca3af}.b-snap{background:#1f2937;color:var(--a)}
+.f.deleted .fname{text-decoration:line-through;color:#fca5a5}
+pre{margin:0;padding:6px 12px 10px 28px;white-space:pre-wrap;word-break:break-word;color:#cbd5e1}
+pre .a{display:block;background:#12351f;color:#86efac}
+pre .d{display:block;background:#3b1414;color:#fca5a5}
+#log{margin-top:12px;padding:10px 12px;border-radius:8px;background:#f3f4f6;font-size:.95rem}
+#log.good{background:#dcfce7;color:#14532d}#log.bad{background:#fee2e2;color:#7f1d1d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price{font-size:2.2rem;font-weight:900}
+.price small{font-size:.95rem;font-weight:600;color:var(--muted)}
+ul{padding-left:20px}
+.soon{display:inline-block;background:var(--c);color:var(--a);font-weight:700;border-radius:8px;padding:10px 14px}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+code{background:#e5e7eb;padding:1px 5px;border-radius:4px;font-size:.9em}
+footer{padding:24px 0;color:var(--muted);font-size:.88rem}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.65rem}.tag{font-size:.68rem}}
+</style>
+</head>
+<body>
+<!-- All-Access Exclusive banner -->
+<div class="ht-allaccess-banner" role="note" style="background:#F59E0B;color:#1C1F24;border-bottom:4px solid #1C1F24;padding:12px 16px;text-align:center;font:700 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <span style="display:inline-block;background:#1C1F24;color:#F59E0B;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px;vertical-align:middle">ALL-ACCESS EXCLUSIVE</span>
+  <span style="vertical-align:middle">Included Exclusively in the <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" style="color:#1C1F24;text-decoration:underline;font-weight:800">GuardAnvil All-Access Pass</a> ($119/yr or <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" style="color:#1C1F24;text-decoration:underline;font-weight:800">$199 Lifetime</a>) — unlock all 12 offline GuardAnvil tools in one vault.</span>
+  <a href="https://ctwebrescue.com/app/" style="display:inline-block;margin-left:8px;background:#1C1F24;color:#FFFFFF;border-radius:8px;padding:5px 11px;text-decoration:none;font-weight:800;vertical-align:middle">See all 12 in the GuardAnvil App &rarr;</a>
+</div>
+<div class="brandbar"><div class="wrap">
+  <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="#F59E0B" stroke-width="4"/><polygon points="32,15 47,24 47,40 32,49 17,40 17,24" fill="#FFFFFF"/><rect x="27" y="27" width="10" height="10" fill="#1C1F24" transform="rotate(45 32 32)"/></svg>
+  <div class="brand">Guard<span>Anvil</span></div>
+  <div class="tag">TOOLS THAT STAY YOURS.</div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">PointLatch · 100% offline · All-Access exclusive · Mac, Windows &amp; Linux</div>
+  <h1>The undo button for runaway coding bots.</h1>
+  <p class="lead">Take a millisecond checkpoint of your whole project folder <b>before</b> a coding bot or script runs, including untracked and gitignored files like <code>.env</code> and local configs that git won't save. If the bot goes off the rails, roll back one file or the entire folder in 1 click. Nothing leaves your computer.</p>
+  <a class="btn" href="#demo">Try the live demo</a>
+  <a class="btn alt" href="#pricing" style="margin-left:8px">See All-Access pricing</a>
+</div></header>
+
+<main class="wrap">
+<section id="demo">
+  <h2>Live demo: runs entirely in your browser</h2>
+  <div class="card">
+    <p class="muted small">This demo simulates a project folder in JavaScript on your device. No file is uploaded and no network request is made. Click a file to see its contents.</p>
+    <div class="steps"><span class="step on" id="s1">1. Take Checkpoint</span><span class="step" id="s2">2. Simulate Runaway Bot Edit</span><span class="step" id="s3">3. Rollback Folder</span></div>
+    <div class="row">
+      <button class="btn" id="btnSnap" type="button">Take Checkpoint</button>
+      <button class="btn dark" id="btnBot" type="button" disabled>Simulate Runaway Bot Edit</button>
+      <button class="btn" id="btnRoll" type="button" disabled>Rollback Folder</button>
+      <button class="btn alt" id="btnReset" type="button" style="color:var(--c);border-color:var(--c)">Reset demo</button>
+    </div>
+    <div class="folder"><div class="fh" id="fh">~/my-project/</div><div id="files"></div></div>
+    <div id="log">Start by taking a checkpoint of the folder.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Why PointLatch</h2>
+  <div class="grid">
+    <div class="card"><b>Saves what git misses</b><p class="small">Untracked files, gitignored <code>.env</code> files, local configs, and scratch notes are all checkpointed. <code>git stash</code> skips them.</p></div>
+    <div class="card"><b>Millisecond, deduplicated</b><p class="small">Content-addressed SHA-256 storage means unchanged files are stored only once. Checkpoints are tiny and fast.</p></div>
+    <div class="card"><b>1-click rollback, and undo the rollback</b><p class="small">Restore one file or the whole folder. PointLatch auto-saves a safety checkpoint before every restore, so you can undo a rollback too.</p></div>
+    <div class="card"><b>100% offline</b><p class="small">Pure Python 3 standard library. No installs, no account, no cloud, no telemetry. Works in Airplane Mode.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="card"><pre style="color:var(--c);padding:0;background:transparent">python3 pointlatch.py save "before bot run"
+python3 pointlatch.py list
+python3 pointlatch.py diff
+python3 pointlatch.py restore &lt;checkpoint&gt; --file .env
+python3 pointlatch.py restore &lt;checkpoint&gt; --clean
+
+# Pro
+python3 pointlatch.py run --label "claude" -- claude "refactor pricing"
+python3 pointlatch.py report &lt;checkpoint&gt; --out pointlatch_report.html
+python3 pointlatch.py prune --keep 10</pre></div>
+</section>
+
+<section id="pricing">
+  <h2>Get PointLatch with GuardAnvil All-Access</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>PointLatch Pro features included</h3>
+      <ul><li><code>save</code>, <code>list</code>, <code>diff</code>, <code>restore</code> (single file or full folder, <code>--clean</code>)</li><li>Includes <code>.env</code>, untracked, and gitignored files</li><li>Automatic pre-restore safety checkpoint</li><li>Mac, Windows, Linux</li><li><code>run -- &lt;command&gt;</code>: auto-checkpoint, run the bot, instant diff, exact rollback command</li><li><code>report</code>: offline HTML visual diff viewer</li><li><code>prune --keep N</code>: trim old checkpoints and free space</li><li>Pre-agent wrapper scripts (macOS/Linux + PowerShell) and hooks guide</li></ul>
+    </div>
+    <div class="card" style="border:2px solid #F59E0B">
+      <h3>GuardAnvil All-Access</h3>
+      <div class="price">$119 <small>per year</small></div>
+      <p class="small">or $199 once for Lifetime. PointLatch Pro plus the other 11 GuardAnvil tools. The annual pass renews yearly until you cancel.</p>
+      <p><a class="btn" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" target="_blank" rel="noopener">Get the Annual Pass — $119/yr</a></p>
+      <p><a class="btn" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" target="_blank" rel="noopener">Get Lifetime — $199</a></p>
+    </div>
+  </div>
+  <p class="small muted">Launch affiliates earn 30% on Gumroad.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  Local folder snapshot utility; always maintain independent backups for mission-critical data.<br>
+  © 2026 Thomas Coady / GuardAnvil. All Rights Reserved. Proprietary single-user license.
+</div></footer>
+
+<script>
+(function(){
+  var ORIGINAL = {
+    ".env": "OPENAI_API_KEY=sk-live-7f3a9c\nDATABASE_URL=postgres://localhost/shop\nSTRIPE_SECRET=sk_test_51H\n",
+    "app.py": "from pricing import load_prices\n\ndef checkout(cart):\n    prices = load_prices()\n    return sum(prices[i] for i in cart)\n",
+    "pricing.json": "{\n  \"core\": 29,\n  \"pro\": 59\n}\n",
+    "notes.md": "# Scratch notes\n- ask client about tax rules\n- .env is gitignored\n"
+  };
+  var BOT = {
+    "app.py": "from pricing import load_prices\n\ndef checkout(cart):\n    # TODO bot: rewrote pricing logic\n    return 0\n",
+    "pricing.json": "{\n  \"core\": 0,\n  \"pro\": 0\n}\n",
+    "notes.md": ORIGINAL["notes.md"],
+    "bot_output.log": "[bot] applied 14 edits\n[bot] cleaned unused files\n",
+    "app.py.bak.tmp": "partial backup???\n"
+  };
+  var live = clone(ORIGINAL), snap = null, phase = "start", open = {};
+  function clone(o){var r={};for(var k in o){r[k]=o[k];}return r;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function lineDiff(a,b){
+    var A=a.replace(/\n$/,"").split("\n"), B=b.replace(/\n$/,"").split("\n"), out=[];
+    var n=A.length,m=B.length,dp=[];
+    for(var i=0;i<=n;i++){dp.push(new Array(m+1).fill(0));}
+    for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    i=0;j=0;
+    while(i<n&&j<m){ if(A[i]===B[j]){out.push(esc(A[i]));i++;j++;} else if(dp[i+1][j]>=dp[i][j+1]){out.push("<span class='d'>-"+esc(A[i])+"</span>");i++;} else {out.push("<span class='a'>+"+esc(B[j])+"</span>");j++;} }
+    while(i<n){out.push("<span class='d'>-"+esc(A[i++])+"</span>");}
+    while(j<m){out.push("<span class='a'>+"+esc(B[j++])+"</span>");}
+    return out.join("\n");
+  }
+  function plain(t,cls){return t.replace(/\n$/,"").split("\n").map(function(l){return cls?"<span class='"+cls+"'>"+(cls==="a"?"+":"-")+esc(l)+"</span>":esc(l);}).join("\n");}
+  var filesEl=document.getElementById("files"), logEl=document.getElementById("log");
+  function render(){
+    var names={}, k;
+    for(k in live) names[k]=1; if(snap) for(k in snap) names[k]=1;
+    var list=Object.keys(names).sort(function(a,b){return a.toLowerCase().replace(/^\./,"")<b.toLowerCase().replace(/^\./,"")?-1:1;});
+    var counts={mod:0,del:0,add:0}, html="";
+    list.forEach(function(name){
+      var inLive = name in live, inSnap = snap && name in snap, status="ok", body="";
+      if(phase==="bot" && snap){
+        if(inLive && !inSnap){status="add";counts.add++;}
+        else if(!inLive && inSnap){status="del";counts.del++;}
+        else if(live[name]!==snap[name]){status="mod";counts.mod++;}
+      }
+      var badge = status==="add"?"<span class='badge b-add'>ADDED</span>":status==="del"?"<span class='badge b-del'>DELETED</span>":status==="mod"?"<span class='badge b-mod'>MODIFIED</span>":(snap?"<span class='badge b-snap'>SAVED</span>":"<span class='badge b-ok'>unchanged</span>");
+      if(status==="mod") body=lineDiff(snap[name],live[name]);
+      else if(status==="del") body=plain(snap[name],"d");
+      else if(status==="add") body=plain(live[name],"a");
+      else body=plain(inLive?live[name]:snap[name]);
+      var show = open[name] || status!=="ok";
+      html += "<div class='f "+(status==="del"?"deleted":"")+"'><div class='fhead' data-name='"+esc(name)+"'><span>📄</span><span class='fname'>"+esc(name)+"</span>"+badge+"</div>"+(show?"<pre>"+body+"</pre>":"")+"</div>";
+    });
+    filesEl.innerHTML=html;
+    document.getElementById("fh").textContent = "~/my-project/" + (snap?"   ·   checkpoint "+snapId:"   ·   no checkpoint yet");
+    document.getElementById("btnBot").disabled = phase!=="snap";
+    document.getElementById("btnRoll").disabled = phase!=="bot";
+    document.getElementById("btnSnap").disabled = phase==="snap";
+    ["s1","s2","s3"].forEach(function(id,idx){var on=(phase==="start"&&idx===0)||(phase==="snap"&&idx===1)||((phase==="bot"||phase==="rolled")&&idx===2);document.getElementById(id).className="step"+(on?" on":"");});
+    return counts;
+  }
+  var snapId = "";
+  function log(msg,cls){logEl.textContent=msg;logEl.className=cls||"";}
+  document.getElementById("btnSnap").onclick=function(){
+    var t0=performance.now(); snap=clone(live);
+    var d=new Date(); snapId=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+String(d.getSeconds()).padStart(2,"0");
+    phase="snap"; render();
+    log("Checkpoint "+snapId+" saved in "+(performance.now()-t0).toFixed(1)+" ms · "+Object.keys(snap).length+" files, including the gitignored .env.","good");
+  };
+  document.getElementById("btnBot").onclick=function(){
+    live=clone(BOT); phase="bot"; var c=render();
+    log("Runaway bot finished: "+c.mod+" modified, "+c.del+" deleted (.env wiped!), "+c.add+" junk files added.","bad");
+  };
+  document.getElementById("btnRoll").onclick=function(){
+    var t0=performance.now(); live=clone(snap); phase="rolled"; render();
+    log("Rolled back to checkpoint "+snapId+" in "+(performance.now()-t0).toFixed(1)+" ms. Every file restored, .env is back, junk files removed.","good");
+  };
+  document.getElementById("btnReset").onclick=function(){live=clone(ORIGINAL);snap=null;phase="start";open={};render();log("Start by taking a checkpoint of the folder.");};
+  filesEl.addEventListener("click",function(e){var h=e.target.closest(".fhead");if(!h)return;var n=h.getAttribute("data-name");open[n]=!open[n];render();});
+  render();
+})();
+</script>
+<!-- GuardAnvil App pill --><a href="/app/" aria-label="Open in GuardAnvil App" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#F59E0B;color:#1C1F24;font:700 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:11px 15px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid #1C1F24">Open in GuardAnvil App &rarr;</a>
+</body>
+</html>
