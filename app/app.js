@@ -28,7 +28,7 @@ async function sha256Hex(data) {
   return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 const GUM = "https://ttbnco.gumroad.com/";
-const ALL_ACCESS = "https://ttbnco.gumroad.com/l/handtrue-all-access-annual";
+const ALL_ACCESS = "https://ttbnco.gumroad.com/l/guardanvil-all-access-annual";
 
 /* ---------- tool registry ---------- */
 const TOOLS = [
