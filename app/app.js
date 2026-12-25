@@ -39,8 +39,8 @@ const TOOLS = [
   { id: "burnguard", name: "BurnGuard", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: ALL_ACCESS, page: "/burnguard/" },
   { id: "threadvault", name: "ThreadVault", ic: "🗄️", desc: "Local snippet vault with search, tags & export", pack: "https://ttbnco.gumroad.com/l/threadvault-core", page: "/threadvault/" },
   { id: "snaplock", name: "SnapLock", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: ALL_ACCESS, page: "/snaplock/" },
-  { id: "cleanfile", name: "CleanFile", ic: "🧹", desc: "Dedupe, trim & clean messy CSV/text/logs", pack: ALL_ACCESS, page: "/cleanfile/" },
-  { id: "rulesync", name: "RuleSync", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: ALL_ACCESS, page: "/rulesync/" },
+  { id: "fileguard", name: "FileGuard", ic: "🧹", desc: "Dedupe, trim & clean messy CSV/text/logs", pack: ALL_ACCESS, page: "/fileguard/" },
+  { id: "syncguard", name: "SyncGuard", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: ALL_ACCESS, page: "/syncguard/" },
   { id: "mcpdoctor", name: "MCP Doctor", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: ALL_ACCESS, page: "/mcp-doctor/" },
   { id: "voiceprint", name: "VoicePrint Macro", ic: "🗣️", desc: "Voice-profile calibration checklist & phrase templates", pack: "https://ttbnco.gumroad.com/l/tulsij", page: null },
   { id: "quorum", name: "Quorum", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: "https://ttbnco.gumroad.com/l/quorum-core", page: "/quorum/" }
@@ -646,7 +646,7 @@ function SnapLock(root) {
 }
 
 /* =========================================================
-   CleanFile
+   FileGuard
    ========================================================= */
 function cleanText(s, o) {
   const stats = { linesIn: 0, linesOut: 0, dupes: 0, hidden: 0, quotes: 0, blanks: 0, trimmed: 0 };
@@ -660,9 +660,9 @@ function cleanText(s, o) {
   stats.linesOut = lines.length;
   return { out: lines.join("\n"), stats };
 }
-function CleanFile(root) {
-  const st = load("cleanfile", { text: "" });
-  root.innerHTML = `<div class="card"><h2>🧹 CleanFile</h2><p class="sub">Paste messy CSV, text or logs — or load a file. Deduplicate, trim, strip hidden/zero-width characters, normalize smart quotes, then download the clean result.</p>
+function FileGuard(root) {
+  const st = load("fileguard", { text: "" });
+  root.innerHTML = `<div class="card"><h2>🧹 FileGuard</h2><p class="sub">Paste messy CSV, text or logs — or load a file. Deduplicate, trim, strip hidden/zero-width characters, normalize smart quotes, then download the clean result.</p>
   <label for="cfIn">Input</label><textarea id="cfIn"></textarea>
   <div class="row"><label class="btn ghost sm" style="margin:0;color:var(--fg)">Load file<input type="file" id="cfFile" hidden></label></div>
   <div class="row">
@@ -679,7 +679,7 @@ function CleanFile(root) {
   function run() {
     const csv = g("cfCsv").checked;
     const o = { dedupe: g("cfDedupe").checked, trim: g("cfTrim").checked, hidden: g("cfHidden").checked, quotes: g("cfQuotes").checked, blanks: g("cfBlanks").checked, csv, keepHeader: csv, caseIns: g("cfCase").checked };
-    const r = cleanText(g("cfIn").value, o); clean = r.out; save("cleanfile", { text: g("cfIn").value });
+    const r = cleanText(g("cfIn").value, o); clean = r.out; save("fileguard", { text: g("cfIn").value });
     g("cfOut").textContent = clean; const s = r.stats;
     g("cfStats").innerHTML = '<div class="grid3" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><div class="stat"><b>' + s.linesIn + '</b><span>Lines in</span></div><div class="stat"><b>' + s.linesOut + '</b><span>Lines out</span></div><div class="stat"><b>' + s.dupes + '</b><span>Duplicates removed</span></div><div class="stat"><b>' + s.hidden + '</b><span>Hidden chars stripped</span></div></div>';
   }
@@ -687,27 +687,27 @@ function CleanFile(root) {
   g("cfSample").onclick = () => { g("cfIn").value = "name, email ,city\n  Tom , tom@example.com, Norwich\nJane,  jane@example.com ,Danielson \nJane,  jane@example.com ,Danielson \n“Smart quotes” and\u200B zero-width\n\nMike,mike@example.com, Putnam  "; g("cfCsv").checked = true; run(); };
   g("cfFile").onchange = async (e) => { const f = e.target.files[0]; if (f) { g("cfIn").value = await f.text(); if (/\.csv$/i.test(f.name)) g("cfCsv").checked = true; run(); } };
   g("cfCopy").onclick = () => copyText(clean);
-  g("cfDl").onclick = () => download("cleanfile-" + stamp() + (g("cfCsv").checked ? ".csv" : ".txt"), clean, g("cfCsv").checked ? "text/csv" : "text/plain");
+  g("cfDl").onclick = () => download("fileguard-" + stamp() + (g("cfCsv").checked ? ".csv" : ".txt"), clean, g("cfCsv").checked ? "text/csv" : "text/plain");
   if (st.text) run();
 }
 
 /* =========================================================
-   RuleSync
+   SyncGuard
    ========================================================= */
 const RS_FILES = [["cursorrules", ".cursorrules"], ["claude", "CLAUDE.md"], ["agents", "AGENTS.md"], ["copilot", "copilot-instructions.md"]];
 function rsRender(rules, meta, kind) {
   const list = rules.map((r) => r.trim()).filter(Boolean);
   const title = meta.title || "Project Rules";
   const bullets = list.map((r) => "- " + r.replace(/^[-*]\s+/, "")).join("\n");
-  if (kind === "cursorrules") return "# " + title + "\n# Synced by GuardAnvil RuleSync — edit the master list, not this file.\n\n" + bullets + "\n";
-  if (kind === "claude") return "# " + title + "\n\nThis file provides guidance to Claude Code when working with code in this repository.\n\n## Rules\n\n" + bullets + "\n\n<!-- Synced by GuardAnvil RuleSync -->\n";
+  if (kind === "cursorrules") return "# " + title + "\n# Synced by GuardAnvil SyncGuard — edit the master list, not this file.\n\n" + bullets + "\n";
+  if (kind === "claude") return "# " + title + "\n\nThis file provides guidance to Claude Code when working with code in this repository.\n\n## Rules\n\n" + bullets + "\n\n<!-- Synced by GuardAnvil SyncGuard -->\n";
   if (kind === "agents") return "# AGENTS.md — " + title + "\n\nInstructions for coding agents working in this repository.\n\n## Rules\n\n" + list.map((r, i) => (i + 1) + ". " + r.replace(/^[-*]\s+/, "")).join("\n") + "\n";
   return "# Copilot Instructions — " + title + "\n\nFollow these repository rules:\n\n" + bullets + "\n";
 }
-function RuleSync(root) {
-  const st = load("rulesync", { title: "My Project", rules: "Keep secrets and API keys out of code and commits.\nRun tests before every commit.\nPrefer small, focused changes with clear commit messages.\nNever delete files you did not create without asking." });
+function SyncGuard(root) {
+  const st = load("syncguard", { title: "My Project", rules: "Keep secrets and API keys out of code and commits.\nRun tests before every commit.\nPrefer small, focused changes with clear commit messages.\nNever delete files you did not create without asking." });
   let tab = "cursorrules";
-  root.innerHTML = `<div class="card"><h2>📏 RuleSync</h2><p class="sub">Write your master coding/bot rules once (one per line). Get live exports for .cursorrules, CLAUDE.md, AGENTS.md and copilot-instructions.md.</p>
+  root.innerHTML = `<div class="card"><h2>📏 SyncGuard</h2><p class="sub">Write your master coding/bot rules once (one per line). Get live exports for .cursorrules, CLAUDE.md, AGENTS.md and copilot-instructions.md.</p>
   <label for="rsTitle">Project / rules title</label><input type="text" id="rsTitle">
   <label for="rsRules">Master rules (one per line)</label><textarea id="rsRules" style="min-height:170px"></textarea>
   <div class="tabs" id="rsTabs">${RS_FILES.map(([k, n]) => '<button data-rs="' + k + '">' + n + "</button>").join("")}</div>
@@ -715,7 +715,7 @@ function RuleSync(root) {
   <div class="row"><button class="btn sm" id="rsDl">Download this file</button><button class="btn ghost sm" id="rsCopy">Copy</button><button class="btn ghost sm" id="rsAll">Download all 4</button></div></div>` + packBox(TOOLS[8]);
   const g = (id) => $("#" + id, root); g("rsTitle").value = st.title; g("rsRules").value = st.rules;
   const rules = () => g("rsRules").value.split("\n");
-  function draw() { save("rulesync", { title: g("rsTitle").value, rules: g("rsRules").value }); $$("[data-rs]", root).forEach((b) => b.classList.toggle("active", b.dataset.rs === tab)); g("rsOut").textContent = rsRender(rules(), { title: g("rsTitle").value }, tab); }
+  function draw() { save("syncguard", { title: g("rsTitle").value, rules: g("rsRules").value }); $$("[data-rs]", root).forEach((b) => b.classList.toggle("active", b.dataset.rs === tab)); g("rsOut").textContent = rsRender(rules(), { title: g("rsTitle").value }, tab); }
   $$("[data-rs]", root).forEach((b) => b.onclick = () => { tab = b.dataset.rs; draw(); });
   g("rsTitle").oninput = draw; g("rsRules").oninput = draw;
   const fname = () => RS_FILES.find(([k]) => k === tab)[1];
@@ -940,7 +940,7 @@ function packBox(tool) {
   links.push('<a class="btn sm" href="' + tool.pack + '" target="_blank" rel="noopener">Get the full ' + esc(tool.name) + ' desktop/CLI pack →</a>');
   return '<div class="pack"><span>This in-app version runs locally in your browser. ' + (tool.pack === ALL_ACCESS ? "The full pack is included in GuardAnvil All-Access ($119/yr or $199 Lifetime)." : "") + '</span><span class="row" style="margin:0">' + links.join("") + "</span></div>";
 }
-const RENDER = { pocketdesk: PocketDesk, safepaste: SafePaste, draftguard: DraftGuard, tokentrim: TokenTrim, burnguard: BurnGuard, threadvault: ThreadVault, snaplock: SnapLock, cleanfile: CleanFile, rulesync: RuleSync, mcpdoctor: MCPDoctor, voiceprint: VoicePrint, quorum: Quorum };
+const RENDER = { pocketdesk: PocketDesk, safepaste: SafePaste, draftguard: DraftGuard, tokentrim: TokenTrim, burnguard: BurnGuard, threadvault: ThreadVault, snaplock: SnapLock, fileguard: FileGuard, syncguard: SyncGuard, mcpdoctor: MCPDoctor, voiceprint: VoicePrint, quorum: Quorum };
 function home() {
   $("#view").innerHTML = '<div class="card"><h2>GuardAnvil App Suite</h2><p class="sub">12 offline tools in one installable app for Android, iPhone, Mac and Windows. Everything runs in your browser — no account, no uploads, works offline once installed.</p><div class="home-grid">' + TOOLS.map((t) => '<button class="tile" data-go="' + t.id + '"><span class="ic">' + t.ic + "</span><b>" + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></button>").join("") + "</div></div>";
   $$("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));

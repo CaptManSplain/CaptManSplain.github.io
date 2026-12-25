@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileGuard — Strip Hidden GPS, Author & Device Metadata, 100% Offline | GuardAnvil</title>
+<meta name="description" content="FileGuard shows the hidden GPS location, camera, author, and company metadata inside your photos, documents, and PDFs, then saves a clean copy with it stripped. 100% offline. Included in GuardAnvil All-Access.">
+<link rel="canonical" href="https://ctwebrescue.com/fileguard/">
+<link rel="icon" href="/favicon.svg">
+<style>
+
+:root{--char:#1C1F24;--white:#FFFFFF;--amber:#F59E0B;--bg:#F3F4F6;--ink:#1C1F24;--muted:#5b616b;--line:#d6d9de;--green:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--char)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+header{background:var(--char);color:var(--white);border-bottom:6px solid var(--amber)}
+header .wrap{padding-top:22px;padding-bottom:34px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand svg{width:52px;height:52px;flex:none}
+.brand .name{font-weight:800;font-size:1.45rem;letter-spacing:.02em}
+.brand .tag{color:var(--amber);font-weight:700;font-size:.8rem;letter-spacing:.14em}
+.eyebrow{color:var(--amber);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.1rem;max-width:740px;margin:0 0 18px;color:#e4e6ea}
+.btn{display:inline-block;background:var(--amber);color:var(--char);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:1px solid #fff}
+.btn.dark{background:var(--char);color:#fff}
+.btn.ghost{background:#fff;color:var(--char);border:1px solid var(--char)}
+.btn.soon{background:#e5e7eb;color:#4b5563;cursor:default}
+section{padding:28px 0}
+h2{color:var(--char);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.65rem}}
+textarea{width:100%;min-height:230px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+pre{background:var(--char);color:#f1f2f4;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;min-height:230px;max-height:400px;overflow:auto;font-size:.88rem;margin:0}
+pre mark{background:var(--amber);color:var(--char);border-radius:4px;padding:0 3px;font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badge{background:var(--char);color:#fff;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.badge b{color:var(--amber)}
+.badge.total{background:var(--amber);color:var(--char)}
+label{font-weight:700;display:block;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--char);color:#fff}
+td.c,th.c{text-align:center}
+.price{font-size:2rem;font-weight:800;color:var(--char)}
+.price small{font-size:.9rem;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.ok{color:var(--green);font-weight:700}
+.step{display:inline-block;background:var(--amber);color:var(--char);border-radius:6px;padding:1px 8px;font-weight:800;margin-right:6px}
+footer{padding:24px 0;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+
+.badge.gps{background:#b42318}
+.badge.clean{background:var(--green)}
+.badge.file{background:#fff;color:var(--char);border:1px solid var(--char)}
+#drop{border:3px dashed var(--char);border-radius:12px;padding:26px 16px;text-align:center;background:#fff;cursor:pointer}
+#drop.over{border-color:var(--amber);background:#fff8ea}
+.btn:disabled{background:#e5e7eb;color:#6b7280;cursor:default}
+.panel{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafafa;min-height:150px}
+.panel h3{margin:0 0 6px;font-size:1rem}
+.bad{color:#b42318;font-weight:700}
+td,th{font-size:.92rem;word-break:break-word}
+img.thumb{max-width:100%;max-height:150px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:8px}
+</style>
+</head>
+<body>
+<!-- All-Access Exclusive banner -->
+<div class="ht-allaccess-banner" role="note" style="background:#F59E0B;color:#1C1F24;border-bottom:4px solid #1C1F24;padding:12px 16px;text-align:center;font:700 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <span style="display:inline-block;background:#1C1F24;color:#F59E0B;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px;vertical-align:middle">ALL-ACCESS EXCLUSIVE</span>
+  <span style="vertical-align:middle">Included Exclusively in the <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" style="color:#1C1F24;text-decoration:underline;font-weight:800">GuardAnvil All-Access Pass</a> ($119/yr or <a href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" style="color:#1C1F24;text-decoration:underline;font-weight:800">$199 Lifetime</a>) — unlock all 12 offline GuardAnvil tools in one vault.</span>
+  <a href="https://ctwebrescue.com/app/" style="display:inline-block;margin-left:8px;background:#1C1F24;color:#FFFFFF;border-radius:8px;padding:5px 11px;text-decoration:none;font-weight:800;vertical-align:middle">See all 12 in the GuardAnvil App &rarr;</a>
+</div>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" aria-label="GuardAnvil logo" role="img"><polygon fill="#FFFFFF" points="256,46 66.9,161.77 66.9,385.13 164.22,444.01 191.49,372.55 141.7,341.38 141.7,203.58 256,134.12 370.3,203.58 370.3,341.38 320.51,372.55 347.78,444.01 445.1,385.13 445.1,161.77 256,46"/><polygon fill="#F59E0B" points="173,222.42 339,222.42 297.56,367.73 333.61,466 178.39,466 214.44,367.73"/></svg>
+      <div><div class="name">GuardAnvil</div><div class="tag">TOOLS THAT STAY YOURS.</div></div>
+    </div>
+    <div class="eyebrow">FileGuard · 100% offline · All-Access exclusive</div>
+    <h1>Your files know more about you than you think</h1>
+    <p class="lead">Phone photos can carry the exact GPS spot where they were taken. Word files and PDFs can carry the author's name, company, last editor, and comments. FileGuard shows you every hidden item, then saves a clean copy with it stripped — right on your own device. Nothing is uploaded.</p>
+    <a class="btn" href="#demo">Try the live demo</a>
+    <a class="btn alt" href="#pricing" style="margin-left:8px">See All-Access pricing</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="demo">
+  <h2>Live demo: before &amp; after, entirely in your browser</h2>
+  <div class="card">
+    <p class="muted">This demo runs with JavaScript on your own device and makes <b>zero network requests</b>. Check it in your browser's network tab, or switch to Airplane Mode and try it again.</p>
+    <div id="drop" tabindex="0" role="button" aria-label="Drop your own JPEG, PNG, DOCX, or PDF, or click to choose">
+      <b>Drop your own JPEG, PNG, DOCX, XLSX, PPTX, or PDF here</b><br><span class="muted small">or click to choose a file — it is read locally and never uploaded</span>
+      <input type="file" id="file" multiple accept=".jpg,.jpeg,.png,.docx,.xlsx,.pptx,.pdf,image/jpeg,image/png" hidden>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="loadSample" type="button">Load Sample Phone Photo + Client DOCX</button>
+      <button class="btn" id="scrubAll" type="button" disabled>Scrub All Metadata</button>
+      <button class="btn ghost" id="downloadClean" type="button" disabled>Download Clean Copies</button>
+    </div>
+    <div class="cols">
+      <div class="panel"><h3>Before: hidden metadata</h3><div class="badges" id="beforeBadges"></div><div id="beforeTables" class="small"></div><img class="thumb" id="thumbBefore" alt="Preview of the photo" style="display:none"></div>
+      <div class="panel"><h3>After: clean copy</h3><div class="badges" id="afterBadges"></div><div id="afterTables" class="small"></div></div>
+    </div>
+    <p id="demoMsg" aria-live="polite" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><b><span class="step">1</span>Inspect</b><p class="small">Drop a file or scan a folder. FileGuard lists every hidden item: GPS coordinates, phone model, author, company, last editor, comments, and PDF author fields.</p></div>
+    <div class="card"><b><span class="step">2</span>Scrub</b><p class="small">One click writes a clean copy with metadata stripped. Your original is never changed, and photos and documents stay valid and open normally.</p></div>
+    <div class="card"><b><span class="step">3</span>Share</b><p class="small">Send the clean copy. Pro's <code>gatecheck</code> scans a whole folder for stray <code>.env</code> files, API keys, <code>.DS_Store</code>, and files that still carry metadata.</p></div>
+    <div class="card"><b>Pro: clean Markdown</b><p class="small"><code>to-md</code> turns Word and PDF files into clean, readable Markdown for notes or bots, fixing broken line wraps.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What FileGuard finds and removes</h2>
+  <div class="card small">
+    <b>JPEG:</b> EXIF, GPS location, XMP, IPTC/Photoshop data, comments · <b>PNG:</b> text chunks (<code>tEXt</code>, <code>zTXt</code>, <code>iTXt</code>), EXIF, timestamps · <b>DOCX / XLSX / PPTX:</b> author, last modified by, company, manager, custom properties, comments · <b>PDF:</b> Author, Creator, Producer, Title, Subject, Keywords · <b>Folders:</b> stray <code>.env</code>, key files, and <code>.DS_Store</code>.
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Get FileGuard with GuardAnvil All-Access</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>FileGuard Pro features included</h3>
+      <ul><li>Offline browser app: drop a file, see hidden metadata, 1-click Scrub &amp; Download Clean Copy</li><li>Command-line <code>inspect</code> and <code>scrub</code> for single files (Python 3, no installs)</li><li>JPEG, PNG, DOCX, XLSX, PPTX, PDF</li><li>Folder scan that flags stray <code>.env</code> / secret files</li><li>Batch folder scrubbing</li><li><code>to-md</code>: Word &amp; PDF to clean Markdown</li><li><code>gatecheck</code>: one-command pre-share / pre-sell folder check</li></ul>
+    </div>
+    <div class="card" style="border:2px solid #F59E0B">
+      <h3>GuardAnvil All-Access</h3>
+      <div class="price">$119 <small>per year</small></div>
+      <p class="small">or $199 once for Lifetime. FileGuard Pro plus the other 11 GuardAnvil tools. The annual pass renews yearly until you cancel.</p>
+      <p><a class="btn" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual" target="_blank" rel="noopener">Get the Annual Pass — $119/yr</a></p>
+      <p><a class="btn" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" target="_blank" rel="noopener">Get Lifetime — $199</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Does anything leave my computer?</summary><p class="small">No. FileGuard runs locally in your browser or with Python on your machine, with no accounts, telemetry, or network calls.</p></details>
+  <details><summary>Will my photos or documents still open?</summary><p class="small">Yes. FileGuard removes metadata blocks only and leaves the image data and document content intact. Your original file is never modified.</p></details>
+  <details><summary>Does it guarantee a file is safe to share?</summary><p class="small">Assistive local file sanitization utility; verify sensitive files before sharing. Visible content, such as an address written in the document itself, is not metadata and is not removed.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    GuardAnvil · TOOLS THAT STAY YOURS.<br>
+    Assistive local file sanitization utility; verify sensitive files before sharing.<br>
+    Copyright © 2026 Thomas Coady / GuardAnvil. All Rights Reserved.
+  </div>
+</footer>
+<script>
+/* FileGuard browser engine — 100% offline, no network calls.
+   Copyright (c) 2026 Thomas Coady / GuardAnvil. All Rights Reserved. */
+var CF = (function(){
+"use strict";
+var td = new TextDecoder("utf-8"), tl = new TextDecoder("latin1"), te = new TextEncoder();
+function u16(b,i,le){return le ? b[i]|(b[i+1]<<8) : (b[i]<<8)|b[i+1];}
+function u32(b,i,le){return le ? ((b[i])|(b[i+1]<<8)|(b[i+2]<<16)|(b[i+3]<<24))>>>0 : ((b[i]<<24)|(b[i+1]<<16)|(b[i+2]<<8)|b[i+3])>>>0;}
+function starts(b, s, off){ off=off||0; for(var i=0;i<s.length;i++){ if(b[off+i]!==s.charCodeAt(i)) return false; } return true; }
+function kindOf(b){
+  if(b.length>3 && b[0]===0xFF && b[1]===0xD8 && b[2]===0xFF) return "jpeg";
+  if(b.length>8 && b[0]===0x89 && starts(b,"PNG",1)) return "png";
+  if(starts(b,"%PDF")) return "pdf";
+  if(b[0]===0x50 && b[1]===0x4B) return "zip";
+  return null;
+}
+function concat(parts){ var len=parts.reduce(function(a,p){return a+p.length;},0), out=new Uint8Array(len), o=0; parts.forEach(function(p){ out.set(p,o); o+=p.length; }); return out; }
+var EXIF_TAGS={0x010E:"ImageDescription",0x010F:"Make",0x0110:"Model",0x0131:"Software",0x0132:"DateTime",0x013B:"Artist",0x8298:"Copyright",0x9003:"DateTimeOriginal",0x9004:"DateTimeDigitized",0x9286:"UserComment",0xA430:"CameraOwnerName",0xA431:"BodySerialNumber",0xA433:"LensMake",0xA434:"LensModel",0xA435:"LensSerialNumber"};
+var TS={1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8};
+function parseExif(t){
+  var out=[]; if(t.length<8) return out;
+  var le; if(t[0]===0x49&&t[1]===0x49) le=true; else if(t[0]===0x4D&&t[1]===0x4D) le=false; else return out;
+  function readIfd(off){
+    var es=[], nxt=0; if(off+2>t.length) return [es,0];
+    var n=u16(t,off,le);
+    for(var i=0;i<n;i++){ var p=off+2+i*12; if(p+12>t.length) break;
+      var tag=u16(t,p,le), typ=u16(t,p+2,le), cnt=u32(t,p+4,le), size=(TS[typ]||1)*cnt, raw;
+      if(size<=4) raw=t.subarray(p+8,p+8+size); else { var vo=u32(t,p+8,le); raw=t.subarray(vo,vo+size); }
+      es.push([tag,typ,cnt,raw]); }
+    var q=off+2+n*12; if(q+4<=t.length) nxt=u32(t,q,le);
+    return [es,nxt];
+  }
+  function val(typ,cnt,raw){
+    try{
+      if(typ===2) return tl.decode(raw).split("\0")[0].trim();
+      var v=[],k;
+      if(typ===3||typ===8){ for(k=0;k<cnt;k++) v.push(u16(raw,2*k,le)); }
+      else if(typ===4||typ===9){ for(k=0;k<cnt;k++) v.push(u32(raw,4*k,le)); }
+      else if(typ===5||typ===10){ for(k=0;k<cnt;k++){ v.push(u32(raw,8*k,le)+"/"+u32(raw,8*k+4,le)); } }
+      else if(typ===7){ if(cnt>8){ var s=raw.subarray(starts(raw,"ASCII")?8:0); return tl.decode(s).split("\0")[0].trim()||("( " + cnt + " bytes)"); } for(k=0;k<cnt;k++) v.push(raw[k]); }
+      else { for(k=0;k<cnt;k++) v.push(raw[k]); }
+      return v.join(", ");
+    }catch(e){ return "(unreadable)"; }
+  }
+  function rat(s){ var p=s.split(",").map(function(x){x=x.trim(); if(x.indexOf("/")>=0){var a=x.split("/"); return +a[1]? (+a[0])/(+a[1]) : 0;} return +x;}); while(p.length<3) p.push(0); return p[0]+p[1]/60+p[2]/3600; }
+  var r=readIfd(u32(t,4,le)), es=r[0], nxt=r[1], exifPtr=null, gpsPtr=null;
+  es.forEach(function(x){
+    if(x[0]===0x8769) exifPtr=u32(x[3],0,le);
+    else if(x[0]===0x8825) gpsPtr=u32(x[3],0,le);
+    else if(EXIF_TAGS[x[0]]) out.push({kind:"EXIF "+EXIF_TAGS[x[0]], value:val(x[1],x[2],x[3]), where:"EXIF"});
+  });
+  if(exifPtr){ readIfd(exifPtr)[0].forEach(function(x){ if(EXIF_TAGS[x[0]]) out.push({kind:"EXIF "+EXIF_TAGS[x[0]], value:val(x[1],x[2],x[3]), where:"EXIF"}); }); }
+  if(gpsPtr){
+    var g={}; readIfd(gpsPtr)[0].forEach(function(x){ g[x[0]]=val(x[1],x[2],x[3]); });
+    var coord=null;
+    if(g[2]!==undefined && g[4]!==undefined){ var lat=rat(g[2]), lon=rat(g[4]);
+      if((g[1]||"N").toUpperCase().charAt(0)==="S") lat=-lat;
+      if((g[3]||"E").toUpperCase().charAt(0)==="W") lon=-lon;
+      coord=lat.toFixed(6)+", "+lon.toFixed(6); }
+    if(coord) out.push({kind:"GPS location", value:coord, where:"GPS", gps:true});
+    [6,0x1D,0x12].forEach(function(tg){ if(g[tg]!==undefined) out.push({kind:"GPS "+({6:"Altitude",0x1D:"DateStamp",0x12:"MapDatum"}[tg]), value:g[tg], where:"GPS", gps:true}); });
+    if(!coord && Object.keys(g).length) out.push({kind:"GPS data", value:Object.keys(g).length+" GPS tag(s)", where:"GPS", gps:true});
+  }
+  if(nxt) out.push({kind:"EXIF thumbnail", value:"embedded thumbnail present", where:"EXIF"});
+  return out;
+}
+function xmpSummary(x){
+  var t=td.decode(x), bits=[];
+  ["dc:creator","xmp:CreatorTool","xmp:ModifyDate","xmp:CreateDate","tiff:Make","tiff:Model","dc:title","dc:description"].forEach(function(tag){
+    var re=new RegExp("<"+tag+"[^>]*>([\\s\\S]*?)</"+tag+">"), m=t.match(re);
+    if(m){ var v=m[1].replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim(); if(v) bits.push(tag+"="+v); }
+    else { var m2=t.match(new RegExp(tag+'="([^"]*)"')); if(m2&&m2[1]) bits.push(tag+"="+m2[1]); }
+  });
+  return bits.length ? bits.join("; ").slice(0,300) : x.length+" bytes";
+}
+var JPEG_STRIP={0xE1:"APP1 (EXIF/XMP/GPS)",0xED:"APP13 (IPTC/Photoshop)",0xFE:"COM (comment)"};
+function jpegSegments(b){
+  if(!(b[0]===0xFF&&b[1]===0xD8)) throw new Error("Not a JPEG file");
+  var i=2, segs=[], n=b.length;
+  while(i<n){
+    if(b[i]!==0xFF) throw new Error("Corrupt JPEG");
+    while(i<n && b[i]===0xFF) i++;
+    if(i>=n) break;
+    var m=b[i], s=i-1; i++;
+    if(m===0xD9){ segs.push({m:m,s:s,e:i}); return {segs:segs, scan:n}; }
+    if(m===0x01 || (m>=0xD0&&m<=0xD7)){ segs.push({m:m,s:s,e:i}); continue; }
+    var ln=(b[i]<<8)|b[i+1], end=i+ln;
+    if(ln<2||end>n) throw new Error("Corrupt JPEG");
+    segs.push({m:m,s:s,e:end,p:b.subarray(i+2,end)});
+    i=end;
+    if(m===0xDA) return {segs:segs, scan:i};
+  }
+  return {segs:segs, scan:n};
+}
+function jpegInspect(b){
+  var f=[], r=jpegSegments(b);
+  r.segs.forEach(function(sg){
+    var p=sg.p; if(!p) return;
+    if(sg.m===0xE1){
+      if(starts(p,"Exif\0\0")){ var it=parseExif(p.subarray(6)); if(it.length) it.forEach(function(x){ x.where = x.gps ? "APP1 GPS" : "APP1 EXIF"; f.push(x); }); else f.push({kind:"EXIF block", value:p.length+" bytes", where:"APP1"}); }
+      else if(starts(p,"http://ns.adobe.com/xap/1.0/\0")) f.push({kind:"XMP metadata", value:xmpSummary(p.subarray(29)), where:"APP1 XMP"});
+      else f.push({kind:"APP1 segment", value:p.length+" bytes", where:"APP1"});
+    } else if(sg.m===0xED) f.push({kind:"IPTC / Photoshop data", value:p.length+" bytes", where:"APP13"});
+    else if(sg.m===0xFE) f.push({kind:"Comment", value:tl.decode(p).trim().slice(0,200), where:"COM"});
+    else if(sg.m===0xE2 && starts(p,"MPF\0")) f.push({kind:"MPF multi-picture block", value:p.length+" bytes", where:"APP2"});
+  });
+  return f;
+}
+function jpegScrub(b){
+  var r=jpegSegments(b), parts=[new Uint8Array([0xFF,0xD8])], removed=[];
+  r.segs.forEach(function(sg){ if(JPEG_STRIP[sg.m]){ removed.push(JPEG_STRIP[sg.m]); return; } parts.push(b.subarray(sg.s, sg.e)); });
+  parts.push(b.subarray(r.scan));
+  return {data:concat(parts), removed:removed};
+}
+var PNG_STRIP={tEXt:1,zTXt:1,iTXt:1,eXIf:1,tIME:1};
+function pngChunks(b){
+  var out=[], i=8, n=b.length;
+  while(i+8<=n){ var ln=u32(b,i,false), typ=tl.decode(b.subarray(i+4,i+8)), end=i+12+ln;
+    if(end>n) throw new Error("Corrupt PNG");
+    out.push({typ:typ,s:i,e:end,p:b.subarray(i+8,i+8+ln)}); i=end; if(typ==="IEND") break; }
+  return out;
+}
+async function inflate(bytes){
+  if(typeof DecompressionStream==="undefined") return null;
+  var ds=new DecompressionStream("deflate");
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());
+}
+async function inflateRaw(bytes){
+  var ds=new DecompressionStream("deflate-raw");
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());
+}
+async function pngInspect(b){
+  var f=[];
+  for (const c of pngChunks(b)){
+    var p=c.p, k, rest, z;
+    if(c.typ==="tEXt"){ var s=tl.decode(p), j=s.indexOf("\0"); f.push({kind:"PNG text: "+s.slice(0,j), value:s.slice(j+1).slice(0,200), where:"tEXt"}); }
+    else if(c.typ==="zTXt"){ k=tl.decode(p.subarray(0,p.indexOf(0))); try{ z=await inflate(p.subarray(p.indexOf(0)+2)); rest=z?tl.decode(z):"(compressed)"; }catch(e){ rest="(compressed)"; } f.push({kind:"PNG compressed text: "+k, value:rest.slice(0,200), where:"zTXt"}); }
+    else if(c.typ==="iTXt"){ var j0=p.indexOf(0); k=tl.decode(p.subarray(0,j0)); var flag=p[j0+1]; rest=p.subarray(j0+3); var j1=rest.indexOf(0); rest=rest.subarray(j1+1); var j2=rest.indexOf(0); var txt=rest.subarray(j2+1); if(flag){ try{ var zz=await inflate(txt); if(zz) txt=zz; }catch(e){} } f.push({kind:"PNG international text: "+k, value:td.decode(txt).slice(0,200), where:"iTXt"}); }
+    else if(c.typ==="eXIf"){ var it=parseExif(p); if(it.length) it.forEach(function(x){ x.where = x.gps ? "eXIf GPS" : "eXIf"; f.push(x); }); else f.push({kind:"EXIF block", value:p.length+" bytes", where:"eXIf"}); }
+    else if(c.typ==="tIME" && p.length>=7){ var y=(p[0]<<8)|p[1]; var z2=function(v){return (v<10?"0":"")+v;}; f.push({kind:"Last modified time", value:y+"-"+z2(p[2])+"-"+z2(p[3])+" "+z2(p[4])+":"+z2(p[5])+":"+z2(p[6]), where:"tIME"}); }
+  }
+  return f;
+}
+function pngScrub(b){
+  var parts=[b.subarray(0,8)], removed=[];
+  pngChunks(b).forEach(function(c){ if(PNG_STRIP[c.typ]){ removed.push(c.typ); return; } parts.push(b.subarray(c.s,c.e)); });
+  return {data:concat(parts), removed:removed};
+}
+/* ---- ZIP (read stored/deflate, write stored) ---- */
+async function zipRead(b){
+  var eocd=-1;
+  for(var i=b.length-22;i>=Math.max(0,b.length-65557);i--){ if(u32(b,i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error("Not a valid DOCX/Office file");
+  var n=u16(b,eocd+10,true), off=u32(b,eocd+16,true), files=[];
+  for(var k=0;k<n;k++){
+    if(u32(b,off,true)!==0x02014b50) break;
+    var method=u16(b,off+10,true), csize=u32(b,off+20,true), nlen=u16(b,off+28,true), elen=u16(b,off+30,true), clen=u16(b,off+32,true), lho=u32(b,off+42,true);
+    var name=td.decode(b.subarray(off+46,off+46+nlen));
+    var lnlen=u16(b,lho+26,true), lelen=u16(b,lho+28,true), ds=lho+30+lnlen+lelen;
+    var comp=b.subarray(ds, ds+csize), data;
+    if(method===0) data=comp; else if(method===8) data=await inflateRaw(comp); else throw new Error("Unsupported ZIP compression");
+    files.push({name:name, data:data});
+    off += 46+nlen+elen+clen;
+  }
+  return files;
+}
+var CRC_T=(function(){ var t=new Uint32Array(256); for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(b){ var c=0xFFFFFFFF; for(var i=0;i<b.length;i++) c=CRC_T[(c^b[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipWrite(files){
+  var parts=[], cd=[], off=0;
+  files.forEach(function(f){
+    var nm=te.encode(f.name), crc=crc32(f.data), lh=new Uint8Array(30), dv=new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true); dv.setUint16(4,20,true); dv.setUint16(6,0x0800,true); dv.setUint16(8,0,true);
+    dv.setUint16(10,0,true); dv.setUint16(12,0x0021,true); dv.setUint32(14,crc,true); dv.setUint32(18,f.data.length,true); dv.setUint32(22,f.data.length,true);
+    dv.setUint16(26,nm.length,true); dv.setUint16(28,0,true);
+    parts.push(lh,nm,f.data);
+    var ch=new Uint8Array(46), cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint16(8,0x0800,true); cv.setUint16(10,0,true);
+    cv.setUint16(12,0,true); cv.setUint16(14,0x0021,true); cv.setUint32(16,crc,true); cv.setUint32(20,f.data.length,true); cv.setUint32(24,f.data.length,true);
+    cv.setUint16(28,nm.length,true); cv.setUint32(42,off,true);
+    cd.push(ch,nm);
+    off += 30+nm.length+f.data.length;
+  });
+  var cdSize=cd.reduce(function(a,x){return a+x.length;},0);
+  var e=new Uint8Array(22), ev=new DataView(e.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true); ev.setUint32(12,cdSize,true); ev.setUint32(16,off,true);
+  return concat(parts.concat(cd,[e]));
+}
+/* ---- Office ---- */
+function unesc(s){ return s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&"); }
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function xmlText(x, tag){ var m=x.match(new RegExp("<"+escRe(tag)+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+escRe(tag)+">")); return m ? unesc(m[1]).replace(/\s+/g," ").trim() : null; }
+function clearField(x, tag){ return x.replace(new RegExp("(<"+escRe(tag)+"(?:\\s[^>]*)?>)[\\s\\S]*?(</"+escRe(tag)+">)","g"), "$1$2"); }
+var CORE_FIELDS=["dc:creator","cp:lastModifiedBy","dc:title","dc:subject","dc:description","cp:keywords","cp:lastPrinted","cp:revision","cp:category","cp:contentStatus"];
+var APP_FIELDS=["Company","Manager","Template"];
+var COMMENT_RE=/(^|\/)(comments[^/]*\.xml|threadedComments\/.*|people\.xml|commentsAuthors\.xml)$/i;
+function officeKind(files){
+  var names=files.map(function(f){return f.name;});
+  if(names.indexOf("word/document.xml")>=0) return "docx";
+  if(names.some(function(n){return n.indexOf("xl/")===0;})) return "xlsx";
+  if(names.some(function(n){return n.indexOf("ppt/")===0;})) return "pptx";
+  return null;
+}
+function officeInspect(files){
+  var f=[], get=function(n){ var x=files.filter(function(z){return z.name===n;})[0]; return x? td.decode(x.data):null; };
+  var core=get("docProps/core.xml");
+  if(core) ["dc:creator","cp:lastModifiedBy","dc:title","dc:subject","dc:description","cp:keywords","cp:lastPrinted","cp:revision","cp:category"].forEach(function(tag){
+    var v=xmlText(core,tag); if(v) f.push({kind:"Document property "+tag.split(":").pop(), value:v.slice(0,200), where:"docProps/core.xml"}); });
+  var app=get("docProps/app.xml");
+  if(app) ["Company","Manager","Template","Application","AppVersion"].forEach(function(tag){
+    var v=xmlText(app,tag); if(v) f.push({kind:"App property "+tag, value:v.slice(0,200), where:"docProps/app.xml"}); });
+  var custom=get("docProps/custom.xml");
+  if(custom){ var re=/<property\b[^>]*\bname="([^"]*)"/g, m; while((m=re.exec(custom))) f.push({kind:"Custom property", value:unesc(m[1]), where:"docProps/custom.xml"}); }
+  files.forEach(function(z){
+    if(COMMENT_RE.test(z.name) && !/\.rels$/.test(z.name)){
+      var body=td.decode(z.data), c=(body.match(/<w:comment\b|<comment\b|<threadedComment\b/g)||[]).length;
+      if(/people\.xml$|Author/.test(z.name)) f.push({kind:"Comment authors", value:c? c+" entries":z.name, where:z.name});
+      else f.push({kind:"Comments / review notes", value:c? c+" comment(s)":z.name, where:z.name});
+    }
+    if(/(^|\/)(printerSettings|embeddings)\//.test(z.name)) f.push({kind:"Embedded object / printer settings", value:z.name, where:z.name});
+  });
+  var doc=get("word/document.xml");
+  if(doc){
+    var ins=(doc.match(/<w:ins\b/g)||[]).length, del=(doc.match(/<w:del\b/g)||[]).length;
+    if(ins||del) f.push({kind:"Tracked changes", value:ins+" insertion(s), "+del+" deletion(s)", where:"word/document.xml"});
+    if(/<w:vanish\b/.test(doc)) f.push({kind:"Hidden text", value:"hidden (vanish) runs present", where:"word/document.xml"});
+  }
+  return f;
+}
+function officeScrub(files, stripComments){
+  var removed=[], drop={};
+  if(stripComments) files.forEach(function(z){ if(COMMENT_RE.test(z.name) && !/\.rels$/.test(z.name)) drop[z.name]=1; });
+  var out=[];
+  files.forEach(function(z){
+    var nm=z.name;
+    if(drop[nm]){ removed.push(nm); return; }
+    var data=z.data;
+    if(nm==="docProps/core.xml" || nm==="docProps/app.xml"){
+      var x=td.decode(data), fields = nm==="docProps/core.xml" ? CORE_FIELDS : APP_FIELDS;
+      fields.forEach(function(tag){ var v=xmlText(x,tag); if(v) removed.push(tag.split(":").pop()); x=clearField(x,tag); });
+      data=te.encode(x);
+    } else if(nm==="docProps/custom.xml"){
+      removed.push("custom properties");
+      data=te.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"/>');
+    } else if(stripComments && /\.rels$/.test(nm)){
+      data=te.encode(td.decode(data).replace(/<Relationship\b[^>]*Target="[^"]*(?:comments[^"]*|people\.xml)"[^>]*\/>/gi,""));
+    } else if(stripComments && nm==="[Content_Types].xml"){
+      data=te.encode(td.decode(data).replace(/<Override\b[^>]*PartName="[^"]*(?:comments[^"]*|people\.xml)"[^>]*\/>/gi,""));
+    }
+    out.push({name:nm, data:data});
+  });
+  return {data:zipWrite(out), removed:removed};
+}
+/* ---- PDF (inspect + in-place sanitize) ---- */
+var PDF_INFO=["Title","Author","Subject","Keywords","Creator","Producer","CreationDate","ModDate"];
+var PDF_SCRUB=["Author","Creator","Producer","Subject","Keywords","Title","CreationDate","ModDate"];
+function pdfStr(b,s,e){ return tl.decode(b.subarray(s,e)); }
+function litEnd(b,i){ var depth=0,j=i; while(j<b.length){ var c=b[j]; if(c===0x5C){ j+=2; continue; } if(c===0x28) depth++; else if(c===0x29){ depth--; if(depth===0) return j+1; } j++; } return b.length; }
+function decLit(b){ var out=[], i=1, end=b.length-1, es={0x6E:10,0x72:13,0x74:9,0x62:8,0x66:12};
+  while(i<end){ var c=b[i];
+    if(c===0x5C && i+1<end){ var d=b[i+1];
+      if(es[d]!==undefined){ out.push(es[d]); i+=2; continue; }
+      if(d>=0x30&&d<=0x37){ var k=1; while(k<3 && i+1+k<end && b[i+1+k]>=0x30 && b[i+1+k]<=0x37) k++; out.push(parseInt(tl.decode(b.subarray(i+1,i+1+k)),8)&255); i+=1+k; continue; }
+      if(d===10||d===13){ i+=2; if(d===13 && i<end && b[i]===10) i++; continue; }
+      out.push(d); i+=2; continue; }
+    out.push(c); i++; }
+  return new Uint8Array(out); }
+function pdfText(raw){ if(raw[0]===0xFE&&raw[1]===0xFF){ var s=""; for(var i=2;i+1<raw.length;i+=2) s+=String.fromCharCode((raw[i]<<8)|raw[i+1]); return s; } try{ return new TextDecoder("utf-8",{fatal:true}).decode(raw); }catch(e){ return tl.decode(raw); } }
+function valSpan(b,i){ while(i<b.length && (b[i]===32||b[i]===9||b[i]===13||b[i]===10)) i++;
+  if(i>=b.length) return null;
+  if(b[i]===0x28) return [i, litEnd(b,i)];
+  if(b[i]===0x3C && b[i+1]!==0x3C){ for(var j=i+1;j<b.length;j++) if(b[j]===0x3E) return [i,j+1]; }
+  return null; }
+function valText(b,s,e){ var v=b.subarray(s,e);
+  if(v[0]===0x28) return pdfText(decLit(v));
+  var h=tl.decode(v.subarray(1,v.length-1)).replace(/\s/g,""); if(h.length%2) h+="0";
+  var arr=[]; for(var i=0;i<h.length;i+=2) arr.push(parseInt(h.substr(i,2),16)); return pdfText(new Uint8Array(arr)); }
+function infoRegions(b){
+  var t=tl.decode(b), objs={}, regs=[], m;
+  var re=/\/Info\s+(\d+)\s+\d+\s+R/g; while((m=re.exec(t))) objs[m[1]]=1;
+  Object.keys(objs).forEach(function(num){
+    var r2=new RegExp("(^|[^0-9])"+num+"\\s+\\d+\\s+obj\\b","g"), mm;
+    while((mm=r2.exec(t))){ var s=mm.index+mm[0].length, e=t.indexOf("endobj",s); regs.push([s, e<0?t.length:e]); }
+  });
+  if(!regs.length){ var r3=/\/Info\s*<</g; while((m=r3.exec(t))){ var e2=t.indexOf(">>",m.index+m[0].length); regs.push([m.index+m[0].length, e2<0?t.length:e2]); } }
+  return regs;
+}
+function xmpSpans(b){ var t=tl.decode(b), out=[], i=0, s;
+  while((s=t.indexOf("<x:xmpmeta",i))>=0){ var e=t.indexOf("</x:xmpmeta>",s); if(e<0) break; out.push([s,e+12]); i=e+12; }
+  return out; }
+function keyMatches(t, key, s, e){
+  var res=[], re=new RegExp("/"+key+"(?![A-Za-z0-9])","g"), m;
+  re.lastIndex=s;
+  while((m=re.exec(t)) && m.index<e){ res.push(m.index+m[0].length); }
+  return res;
+}
+function pdfInspect(b){
+  var f=[], t=tl.decode(b);
+  infoRegions(b).forEach(function(rg){
+    PDF_INFO.forEach(function(key){
+      keyMatches(t,key,rg[0],rg[1]).forEach(function(p){
+        var sp=valSpan(b,p); if(sp && sp[0]<rg[1]){ var v=valText(b,sp[0],sp[1]).trim(); if(v) f.push({kind:"PDF Info /"+key, value:v.slice(0,200), where:"Info dictionary"}); }
+      });
+    });
+  });
+  var xs=xmpSpans(b);
+  xs.forEach(function(rg){ f.push({kind:"XMP metadata packet", value:xmpSummary(b.subarray(rg[0],rg[1])), where:"Metadata stream"}); });
+  if(!xs.length && /\/Type\s*\/Metadata/.test(t)) f.push({kind:"XMP metadata packet (compressed)", value:"present", where:"Metadata stream"});
+  return f;
+}
+function pdfScrub(b){
+  var out=new Uint8Array(b), t=tl.decode(b), removed=[];
+  infoRegions(b).forEach(function(rg){
+    PDF_SCRUB.forEach(function(key){
+      keyMatches(t,key,rg[0],rg[1]).forEach(function(p){
+        var sp=valSpan(b,p); if(!sp || sp[0]>=rg[1]) return;
+        if(valText(b,sp[0],sp[1]).trim()) removed.push("/"+key);
+        for(var k=sp[0]+1;k<sp[1]-1;k++) out[k]= b[sp[0]]===0x28 ? 0x20 : 0x30;
+      });
+    });
+  });
+  xmpSpans(b).forEach(function(rg){
+    var x=t.slice(rg[0],rg[1]);
+    ["dc:creator","dc:title","dc:description","xmp:CreatorTool","pdf:Producer","pdf:Keywords","xmp:CreateDate","xmp:ModifyDate","xmp:MetadataDate"].forEach(function(tag){
+      var re=new RegExp("(<"+tag+"(?:\\s[^>]*)?>)([\\s\\S]*?)(</"+tag+">)","g"), m;
+      while((m=re.exec(x))){ var a=rg[0]+m.index+m[1].length, e=a+m[2].length; if(m[2].trim()) removed.push("XMP "+tag); for(var k=a;k<e;k++) out[k]=0x20; }
+      var re2=new RegExp(tag+'="([^"]*)"',"g");
+      while((m=re2.exec(x))){ var a2=rg[0]+m.index+m[0].length-1-m[1].length, e2=a2+m[1].length; if(m[1].trim()) removed.push("XMP "+tag); for(var k2=a2;k2<e2;k2++) out[k2]=0x20; }
+    });
+  });
+  return {data:out, removed:removed};
+}
+/* ---- public API ---- */
+async function load(b){
+  var k=kindOf(b);
+  if(k==="zip"){ var files=await zipRead(b); k=officeKind(files); if(!k) throw new Error("This ZIP is not a Word, Excel, or PowerPoint file"); return {kind:k, files:files}; }
+  if(!k) throw new Error("Unsupported file. Use a JPEG, PNG, DOCX, XLSX, PPTX, or PDF.");
+  return {kind:k};
+}
+async function inspect(b){
+  var L=await load(b), f;
+  if(L.kind==="jpeg") f=jpegInspect(b); else if(L.kind==="png") f=await pngInspect(b); else if(L.kind==="pdf") f=pdfInspect(b); else f=officeInspect(L.files);
+  return {kind:L.kind, items:f};
+}
+async function scrub(b, opts){
+  opts=opts||{};
+  var L=await load(b), r;
+  if(L.kind==="jpeg") r=jpegScrub(b); else if(L.kind==="png") r=pngScrub(b); else if(L.kind==="pdf") r=pdfScrub(b); else r=officeScrub(L.files, !!opts.stripComments);
+  return {kind:L.kind, data:r.data, removed:r.removed};
+}
+return {kindOf:kindOf, inspect:inspect, scrub:scrub, zipRead:zipRead, zipWrite:zipWrite};
+})();
+
+</script>
+<script>
+var FILEGUARD_SAMPLE_JPG = "/9j//gApSm9iIHNpdGUgdmlzaXQgLSBjbGllbnQgYWRkcmVzcyBvbiBmaWxl/+AAEEpGSUYAAQEAAAEAAQAA/+EBOkV4aWYAAE1NACoAAAAIAAcBDwACAAAACAAAAGIBEAACAAAADgAAAGoBMQACAAAABgAAAHgBMgACAAAAFAAAAH4BOwACAAAAEwAAAJKHaQAEAAAAAQAAAKaIJQAEAAAAAQAAAMwAAAAAU2Ftc3VuZwBHYWxheHkgQTE3IDVHAEExNzZVADIwMjY6MTI6MjAgMTQ6MDU6MTEAVG9tIENvYWR5IChzYW1wbGUpAAAAAZADAAIAAAAUAAAAuAAAAAAyMDI2OjEyOjIwIDE0OjA1OjExAAAEAAEAAgAAAAJOAAAAAAIABQAAAAMAAAECAAMAAgAAAAJXAAAAAAQABQAAAAMAAAEaAAAAAAAAACkAAAABAAAANAAAAAEAAACoAAAABQAAAEcAAAABAAAANgAAAAEAAAAMAAAAAf/bAEMABQMEBAQDBQQEBAUFBQYHDAgHBwcHDwsLCQwRDxISEQ8RERMWHBcTFBoVEREYIRgaHR0fHx8TFyIkIh4kHB4fHv/bAEMBBQUFBwYHDggIDh4UERQeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHv/AABEIAaQCgAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AO1opfxo/GvtLnyIlFL+NH40XASil/Gj8aLgJRS/jR+NFwEopfxo/Gi4CUUv40fjRcBKKX8aPxouAlFL+NH40XASil/Gj8aLgJRS/jR+NFwEopfxo/Gi4CUUv40fjRcBKKX8aPxouAlFL+NH40XASil/Gj8aLgJRS/jR+NFwEopfxo/Gi4CUUv40fjRcBKKX8aPxouAlFL+NH40XASil/Gj8aLgJRS/jR+NFwEopfxo/Gi4CUUv40fjRcBKKX8aPxouAlFL+NH40XASil/Gj8aLgJRS/jR+NFwEopfxo/Gi4CUUv40fjRcBKKX8aPxouAlFL+NH40XASil/Gj8aLgJRS/jR+NFwEopfxo/Gi4CUUv40fjRcBKKX8aPxouAlFL+NH40XASil/Gj8aLgJRS/jR+NFwCinUVncdhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFh1FLRWdxiUUtFFwEopaKLgJRS0UXASiloouAlFLRRcBKKWii4CUUtFFwEopaKLgJRS0UXASiloouAlFLRRcBKKWii4CUUtFFwEopaKLgJRS0UXASiloouAlFLRRcBKKWii4CUUtFFwEopaKLgJRS0UXASiloouAlFLRRcBKKWii4CUUtFFwEopaKLgJRS0UXASiloouAlFLRRcBKKWii4CUUtFFwEopaKLgJRS0UXASiloouAlFLRRcBKKWii4CUUtFFwEopaKLgJRS0UXAdRRRWVxhRRRRcAoooouAUUUUXAKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUXAKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUXAKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUXAKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUXAKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUXAKKKKLgFFFFFwCiiii4BRRRRcAoooouAUUUUXAWinUVncobRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DqKXFGKyuMSilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4CUUuKMUXASilxRii4C4oxS0VncdhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYqHULy2sLOW8vJlhgiXc7t0A/qe2O9eX+MPiJc3TSWehFraAMVNz/HKuMfKCPkHU569Pu8isK+Kp0FeT+R3YLLq2MlamtOr6I7LxT4x0nQJRbSs1xd7k3wRdUU9ST0BxzjOTkdAc1saRqdjq9mLzTrlbiEsV3AEEEdQQeQfr6g96+dauaRqd/pF4LzTrlreYKV3AAgg9QQeCPr6A9q8uGay57yWh9HV4ap+ySpy9/u9n/l/W59FYoxXHeD/HlhrDR2d+q2V8zBEXJKSkj+E/wnOflPqACTXZV69KtCrHmg7nyuIwtXDT5KsbMTFGKWitLmFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WExRiloouFhMUYpaKLhYTFGKWii4WFop1FZ3HYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqKLhYbRTqiuri3tIGuLqeKCFMbpJHCqMnAyTx1NLmsNRbdkPrnvFfi/SvD6GOV/tN2cgW0TDcpxkb/AO6Dke/PAPNcd4x+I8lwsll4fDRRMrI904w556x8/KMdzzz0UjNeeTSSTSvLLI0kjsWd2OSxPJJPc15mJzFR92nq+59Ll/D8p2nidF26/Pt+ZoeIdd1PXroXGoz79mRHGo2pGCc4A/Lk5JwMk4rMoorxpScndvU+vp0404qMFZIKKKKRYV2vgrx5d6Pss9TMt3p6JtjCgGSLGcYJxkdsE8DGMYweKorSlVnSlzRZz4nC0sTDkqq6/rY+j9M1Cy1O1W6sLqK4hP8AEjZwcA4I6g4I4PIqzXzxoOtajol6t1p9w0Z3AvGSdkoGeGXuOT7jPGDXrfg7xzp2trHa3bLZahtUFHICSsTjEZJ5PT5TzzxnBNe5h8fGrpLRnxWYZJVwt50/ej+K9f8AM6yinUV3XPEsNop1FFwsNop1FFwsNop1FFwsNop1FFwsNop1FFwsNop1FFwsNop1FFwsL+NH40v4UfhWVyrCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NL+FH4UXCwn40fjS/hR+FFwsJ+NH40v4UfhRcLCfjR+NJNJHDE80zrHGilndmwFA5JJ7CvM/GHxK+9aeHP9km9dfxIVGH0GT78dDWVXEQpK8mdeEwNbFy5aS+fRHYeLPFOmeHYD9qk8y7ZC8Nsn3n5xyeijPc+hxkjFeOeK/EupeIb15bmVo7bdmK2VzsQDODju3Jy3XnsMAY80kk0rzTSNJI7FndjksTyST3NMrxsRi51tNkfa5flFHB+9vLv/AJf1cKKKK5D1gooooAKKKKACiiigAooooA7/AME/EK4sNljrjS3Vuz8XTMWkiBznPUuM49wM9eBXqun3ltqFlFeWc6zW8q7kdehH9D2I6g1811qeHde1PQLs3Gm3GzfgSRsNySAHOCPz5GCMnBGa9DD4+VP3Z6o+fzHIqde9Sj7svwf+X9ep9D/jR+Ncz4P8aaX4h22+Psl+dx+zO2dwHdWwAeO3Xg8YGa6f8K9eFSM1eLufHVsPUoT5KisxPxo/Gl/Cj8Kq5lYT8aPxpfwo/Ci4WE/Gj8aX8KPwouFhPxo/Gl/Cj8KLhYT8aPxpfwo/Ci4WE/Gj8aX8KPwouFhaKdRWdxjaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1MmkjhieaaRY40Us7scBQOSSewouG4tY/ibxLpPh+38y/nzKcbbeMgysCTyFJHHB5OBxjrxXI+M/iTHbtJY+Hws0qsyPdOuYxx1j5+Y57njjowOa8tu7m4u7hri6nlnmfG6SVyzHAwMk89BXDXxyjpDVn0OX5DOtadfSPbq/8jb8YeLNS8SyoLgLBaxMTFbxk4B5wWP8AE2OM8DrgDJrn6KK8qU5Td5PU+vpUYUYKFNWSCiiipNQooooAKKKKACiiigAooooAKKKKACiiigAr0fwb8SJLdY7LxAGliVVRLpFzIOesnPzDHcc8dGJzXnFFaUqsqTvFnLisHSxUOSqr/mj6Ytbm3u7dbi1ninhfO2SNwynBwcEcdRUtfPfhnxLq3h648ywnzEc7reUkxMSByVBHPA5GDxjpxXsfhLxhpPiJBHE/2a8GAbaVgGY7ckp/eAwffjJA4r16GLjV0ejPi8wyethPeXvR79vU6GinUV1XPIG0U6ii4DaKdRRcBtFOoouA2inUUXAWinUVncY2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6vO/GnxJtbRZLLQCl1cFWU3X/LOJs4+UEfOepz93ofm5FZ1KsaavI6cLhKuKnyUlf8l6nXeI9f0vQLQXGpXHl78iKNRueQgZwB+XJwBkZIzXjfjHxrqniLdb/wDHpp52n7MjZ3Ed2bALc9uBwOMjNc/qN5dahey3t7O89xM253bqT/QdgBwBxVevMrYqVTRaI+yy/JqWFtOXvS79F6f5/kFFFFcp7IUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAU+GSSGVJoZHjkRgyOpwVI5BB7GmUUC3PUPB3xM+7aeJP8AaIvUX8QGRR9Rke3HU16dDJHNEk0MiSRuoZHU5DA8gg9xXzDW/wCEfFeqeG7gfZZPMtGkDzWz/dfjHB6qcdx6DOQMV3UcY46T1PncwyGFS88Po+3R+nb8vQ+gaKw/CPivS/EluPssnl3axh5rZ/vJzjg9GGe49RnBOK3q9GM1JXR8lVpTpTcJqzQ2inUVVzMbRTqKLgNop1FFwFxRilorO4xMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMUYpaKLgJijFLRRcBMVasP4/wAP61WqzYfx/hWOIf7tnXgf48fn+RaooorzT6EKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAM2YfvX/3jTcU+b/Wv/vGm160Xoj5ap8bExRiloqrkCYoxS0UXATFGKWii4CYoxS0UXAWinUVlcobRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtFOoouA2inUUXAbRTqKLgNop1FFwG0U6ii4DaKdRRcBtWbL+P8KgqxZ/x/hWVZ+4zqwP8AHj8/yLFFFFcJ9AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAGfL/rX/3jTakl/wBY31NNr0ovRHy9T4mNop1FO5I2inUUXAbRTqKLgNop1FFwFopcUYrO47CUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlFLijFFwsJRS4oxRcLCUUuKMUXCwlWLT+L8KgxU9p/F+FZ1X7rOrBfx4/P8AInooorkPfCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigClJ/rG+pptPkH7xvqabiu5PQ+YqL3mJRS4oxTuTYSilxRii4WEopcUYouFhKKXFGKLhYWinUVlcdhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtFOoouFhtTWv8X4VHUtv/ABfhUzfunVgv48fn+RNRRRXOe8FFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAFST/WN9TTae/32+tJXUnofMz+JjaKdRRcmw2inUUXCw2inUUXCw2inUUXCwtFOorO47DaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDaKdRRcLDalg/iplSQ96UnodWC/jR/roSUUUVke6FFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAFZ/vn60lPb7x+tJWyZ81Ne8xtFOoouTYbRTqKLhYbRTqKLhYbRTqKLhYPwo/ClorO4xPwo/CloouAn4UfhS0UXAT8KPwpaKLgJ+FH4UtFFwE/Cj8KWii4CfhR+FLRRcBPwo/CloouAn4UfhS0UXAT8KPwpaKLgJ+FH4UtFFwE/Cj8KWii4CfhR+FLRRcBPwo/CloouAn4UfhS0UXAT8KPwpaKLgJ+FH4UtFFwE/Cj8KWii4CfhR+FLRRcBPwo/CloouAn4UfhS0UXAT8KPwpaKLgJ+FH4UtFFwE/CpIe9MqSLvSbOrB/xo/10H0UUUj3AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAgb7x+tJ+FOb7x+tJVXPm5/ExPwo/CloouSJ+FH4UtFFwE/Cj8KWii4CfhR+FLRRcB1FOorLmGNop1FHMA2inUUcwDaKdRRzANop1FHMA2inUUcwDaKdRRzANop1FHMA2inUUcwDaKdRRzANop1FHMA2inUUcwDaKdRRzANop1FHMA2inUUcwDaKdRRzANop1FHMA2inUUcwDaKdRRzANop1FHMA2inUUcwDaKdRRzANop1FHMA2nR96KVe9NM6sH/GX9dB1FFFUe2FFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAEZ6mkpx60VNz52fxMbRTqKXMQNop1FHMA2inUUcwDaKdRRzALRXm3/C0/+oF/5N//AGFH/C0/+oF/5N//AGFY+0Qc0T0mivNv+Fp/9QL/AMm//sKP+Fp/9QL/AMm//sKPaIOaJ6TRXm3/AAtP/qBf+Tf/ANhR/wALT/6gX/k3/wDYUe0Qc0T0mivNv+Fp/wDUC/8AJv8A+wo/4Wn/ANQL/wAm/wD7Cj2iDmiek0V5t/wtP/qBf+Tf/wBhR/wtP/qBf+Tf/wBhR7RBzRPSaK82/wCFp/8AUC/8m/8A7Cj/AIWn/wBQL/yb/wDsKPaIOaJ6TRXm3/C0/wDqBf8Ak3/9hR/wtP8A6gX/AJN//YUe0Qc0T0mivNv+Fp/9QL/yb/8AsKP+Fp/9QL/yb/8AsKPaIOaJ6TRXm3/C0/8AqBf+Tf8A9hR/wtP/AKgX/k3/APYUe0Qc0T0mivNv+Fp/9QL/AMm//sKP+Fp/9QL/AMm//sKPaIOaJ6TRXm3/AAtP/qBf+Tf/ANhR/wALT/6gX/k3/wDYUe0Qc0T0mivNv+Fp/wDUC/8AJv8A+wo/4Wn/ANQL/wAm/wD7Cj2iDmiek0V5t/wtP/qBf+Tf/wBhR/wtP/qBf+Tf/wBhR7RBzRPSaK82/wCFp/8AUC/8m/8A7Cj/AIWn/wBQL/yb/wDsKPaIOaJ6TRXm3/C0/wDqBf8Ak3/9hR/wtP8A6gX/AJN//YUe0Qc0T0mivNv+Fp/9QL/yb/8AsKP+Fp/9QL/yb/8AsKPaIOaJ6TRXm3/C0/8AqBf+Tf8A9hR/wtP/AKgX/k3/APYUe0Qc0T0mivNv+Fp/9QL/AMm//sKP+Fp/9QL/AMm//sKPaIOaJ6TRXm3/AAtP/qBf+Tf/ANhR/wALT/6gX/k3/wDYUe0Qc0T0mivNv+Fp/wDUC/8AJv8A+wo/4Wn/ANQL/wAm/wD7Cj2iDmiek0V5t/wtP/qBf+Tf/wBhR/wtP/qBf+Tf/wBhR7RBzRPSaK82/wCFp/8AUC/8m/8A7Cj/AIWn/wBQL/yb/wDsKPaIOaJ6TRXm3/C0/wDqBf8Ak3/9hR/wtP8A6gX/AJN//YUe0Qc0T0mlFea/8LT/AOoF/wCTf/2FdL4G8Vf8JN9s/wBA+yfZtn/Lbfu3bv8AZGPu/rVQmnKx04OSdaP9dDpqKKK3PcCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBporz/VviT9h1S7sf7F8z7PO8W/7VjdtYjONnHSq3/C0/+oF/5N//AGFczmj5yclzM9Jorzb/AIWn/wBQL/yb/wDsKP8Ahaf/AFAv/Jv/AOwo9oieaJ6TRXm3/C0/+oF/5N//AGFH/C0/+oF/5N//AGFHtEHNE9Jorzb/AIWn/wBQL/yb/wDsKP8Ahaf/AFAv/Jv/AOwo9og5onpNFebf8LT/AOoF/wCTf/2FH/C0/wDqBf8Ak3/9hR7RBzRPNaKKKwMQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK9B+DuoWFh/av26+trXf5OzzpVTdjfnGTz1H5159RVRlyu5rRqulNTXQ+gv+Eg0H/oN6Z/4FJ/jR/wkGg/9BvTP/ApP8a+faK19u+x3f2nP+U+gv+Eg0H/oN6Z/4FJ/jR/wkGg/9BvTP/ApP8a+faKPbvsH9pz/AJT6C/4SDQf+g3pn/gUn+NH/AAkGg/8AQb0z/wACk/xr59oo9u+wf2nP+U+gv+Eg0H/oN6Z/4FJ/jR/wkGg/9BvTP/ApP8a+faKPbvsH9pz/AJT6C/4SDQf+g3pn/gUn+NH/AAkGg/8AQb0z/wACk/xr59oo9u+wf2nP+U+gv+Eg0H/oN6Z/4FJ/jR/wkGg/9BvTP/ApP8a+faKPbvsH9pz/AJT6C/4SDQf+g3pn/gUn+NH/AAkGg/8AQb0z/wACk/xr59oo9u+wf2nP+U+gv+Eg0H/oN6Z/4FJ/jR/wkGg/9BvTP/ApP8a+faKPbvsH9pz/AJT6C/4SDQf+g3pn/gUn+NH/AAkGg/8AQb0z/wACk/xr59oo9u+wf2nP+U+gv+Eg0H/oN6Z/4FJ/jR/wkGg/9BvTP/ApP8a+faKPbvsH9pz/AJT6C/4SDQf+g3pn/gUn+NH/AAkGg/8AQb0z/wACk/xr59oo9u+wf2nP+U0PE0kc3iPU5YnWSN7yVkdTkMC5wQe4rPoorB6nmyd3cKKKKBBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9k=";
+var FILEGUARD_SAMPLE_DOCX = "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";
+
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var files = [];
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function fromB64(b64){ var s = atob(b64), u = new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+  function badge(name, m){
+    var gps = /GPS/.test(m.kind) || /GPS/.test(m.where);
+    return "<span class='badge"+(gps?" gps":"")+"'>"+esc(name)+": "+esc(m.kind)+" = "+esc(String(m.value).slice(0,50))+"</span>";
+  }
+  function table(items){
+    if(!items.length) return "<p class='ok'>No hidden metadata</p>";
+    var h="<table><thead><tr><th>Hidden item</th><th>Value</th></tr></thead><tbody>";
+    items.forEach(function(m){ h+="<tr><td>"+esc(m.kind)+"</td><td>"+esc(m.value)+"</td></tr>"; });
+    return h+"</tbody></table>";
+  }
+  function shortName(n){ return n.replace(/^sample_/, "").replace(/\.(jpg|jpeg|png|docx|xlsx|pptx|pdf)$/i, ""); }
+  async function setFiles(list){
+    files = [];
+    $("afterBadges").innerHTML = ""; $("afterTables").innerHTML = ""; $("demoMsg").textContent = "";
+    $("downloadClean").disabled = true;
+    var bb = "", bt = "", total = 0, errs = [];
+    $("thumbBefore").style.display = "none";
+    for (const f of list) {
+      try {
+        var r = await CF.inspect(f.bytes);
+        files.push({name:f.name, bytes:f.bytes, kind:r.kind, items:r.items});
+        total += r.items.length;
+        bb += "<span class='badge file'>"+esc(f.name)+" ("+r.kind.toUpperCase()+")</span>" + r.items.map(function(m){ return badge(shortName(f.name), m); }).join("");
+        bt += "<p style='margin:8px 0 4px'><b>"+esc(f.name)+"</b> — "+r.items.length+" hidden item(s)</p>" + table(r.items);
+        if ((r.kind==="jpeg"||r.kind==="png") && $("thumbBefore").style.display === "none") {
+          $("thumbBefore").src = URL.createObjectURL(new Blob([f.bytes])); $("thumbBefore").style.display = "block";
+        }
+      } catch(err) { errs.push(f.name + ": " + (err.message||err)); }
+    }
+    $("beforeBadges").innerHTML = bb || "<span class='muted small'>Load the sample or drop a file.</span>";
+    $("beforeTables").innerHTML = bt;
+    $("scrubAll").disabled = !files.length;
+    if (files.length) $("demoMsg").innerHTML = "<b>"+total+"</b> hidden metadata item(s) found across "+files.length+" file(s). Click <b>Scrub All Metadata</b>.";
+    if (errs.length) $("demoMsg").innerHTML += " <span class='bad'>"+esc(errs.join("; "))+"</span>";
+  }
+  async function scrubAll(){
+    if(!files.length) return;
+    var ab = "", at = "", leaks = 0;
+    for (const f of files) {
+      var s = await CF.scrub(f.bytes, {stripComments:true});
+      f.clean = s.data;
+      var chk = await CF.inspect(s.data);
+      chk.items = chk.items.filter(function(m){ return m.kind !== "App property Application" && m.kind !== "App property AppVersion"; });
+      f.after = chk.items;
+      leaks += chk.items.length;
+      ab += "<span class='badge file'>"+esc(f.name)+"</span>" + (chk.items.length ? chk.items.map(function(m){ return badge(shortName(f.name), m); }).join("") : "<span class='badge clean'>0 leaks</span>");
+      at += "<p style='margin:8px 0 4px'><b>"+esc(f.name)+"</b> — removed "+s.removed.length+" metadata block(s)</p>" + table(chk.items);
+    }
+    $("afterBadges").innerHTML = ab;
+    $("afterTables").innerHTML = at;
+    $("demoMsg").innerHTML = leaks === 0 ? "<span class='ok'>Scrubbed ✔ 0 leaks remaining across "+files.length+" file(s). Zero network requests.</span>" : "<b>"+leaks+"</b> metadata item(s) remain (see After).";
+    $("downloadClean").disabled = false;
+  }
+  function downloadClean(){
+    files.forEach(function(f){
+      if(!f.clean) return;
+      var dot = f.name.lastIndexOf(".");
+      var nm = (dot>0 ? f.name.slice(0,dot) : f.name) + ".clean" + (dot>0 ? f.name.slice(dot) : "");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([f.clean])); a.download = nm;
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+  async function readList(fl){
+    var out = [];
+    for (const f of fl) out.push({name:f.name, bytes:new Uint8Array(await f.arrayBuffer())});
+    return out;
+  }
+  var drop = $("drop"), input = $("file");
+  drop.onclick = function(){ input.click(); };
+  drop.onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } };
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", async function(e){ if(e.dataTransfer.files.length) setFiles(await readList(e.dataTransfer.files)); });
+  input.onchange = async function(){ if(input.files.length) setFiles(await readList(input.files)); };
+  $("loadSample").onclick = function(){
+    setFiles([{name:"sample_phone_photo.jpg", bytes:fromB64(FILEGUARD_SAMPLE_JPG)}, {name:"sample_client_proposal.docx", bytes:fromB64(FILEGUARD_SAMPLE_DOCX)}]);
+  };
+  $("scrubAll").onclick = scrubAll;
+  $("downloadClean").onclick = downloadClean;
+  window.__fileguardDemo = {setFiles:setFiles, scrubAll:scrubAll};
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FileGuard","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux, Android (browser)","description":"100% offline metadata scrubber: shows hidden GPS, device, author, and company metadata in photos, Office files, and PDFs, then saves a clean copy with it stripped.","brand":{"@type":"Brand","name":"GuardAnvil"},"offers":[{"@type":"Offer","name":"GuardAnvil All-Access Pass (Annual)","price":"119","priceCurrency":"USD","url":"https://ttbnco.gumroad.com/l/guardanvil-all-access-annual"},{"@type":"Offer","name":"GuardAnvil All-Access Bundle (Lifetime)","price":"199","priceCurrency":"USD","url":"https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime"}]}
+</script>
+<!-- GuardAnvil App pill --><a href="/app/" aria-label="Open in GuardAnvil App" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#F59E0B;color:#1C1F24;font:700 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:11px 15px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid #1C1F24">Open in GuardAnvil App &rarr;</a>
+</body>
+</html>
