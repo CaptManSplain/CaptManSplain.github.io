@@ -1,5 +1,5 @@
 /* Handtrue App — offline-first service worker. (c) Tom Coady — All Rights Reserved. */
-const VERSION = "handtrue-app-v3";
+const VERSION = "handtrue-app-v4";
 const PRECACHE = [
   "/app/", "/app/index.html", "/app/app.js", "/app/styles.css", "/app/manifest.webmanifest",
   "/app/icons/icon-192.png", "/app/icons/icon-512.png", "/app/icons/icon-maskable-512.png", "/app/icons/apple-touch-icon.png"

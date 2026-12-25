@@ -28,18 +28,19 @@ async function sha256Hex(data) {
   return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 const GUM = "https://ttbnco.gumroad.com/";
+const ALL_ACCESS = "https://ttbnco.gumroad.com/l/handtrue-all-access-annual";
 
 /* ---------- tool registry ---------- */
 const TOOLS = [
-  { id: "pocketdesk", name: "PocketDesk", ic: "🎙️", desc: "1-tap voice-to-action: ramble → notes, calendar, reminders, bot queue", pack: null, page: null },
-  { id: "safepaste", name: "SafePaste", ic: "🛡️", desc: "Reversible PII & secret scrubber", pack: GUM, page: "/safepaste/" },
-  { id: "draftguard", name: "DraftGuard", ic: "✉️", desc: "Pre-send lint score for outgoing messages", pack: GUM, page: "/draftguard/" },
+  { id: "pocketdesk", name: "PocketDesk", ic: "🎙️", desc: "1-tap voice-to-action: ramble → notes, calendar, reminders, bot queue", pack: "https://ttbnco.gumroad.com/l/pocketdesk", page: null },
+  { id: "safepaste", name: "SafePaste", ic: "🛡️", desc: "Reversible PII & secret scrubber", pack: "https://ttbnco.gumroad.com/l/safepaste-core", page: "/safepaste/" },
+  { id: "draftguard", name: "DraftGuard", ic: "✉️", desc: "Pre-send lint score for outgoing messages", pack: ALL_ACCESS, page: "/draftguard/" },
   { id: "tokentrim", name: "TokenTrim", ic: "✂️", desc: "Token estimate, compressor & savings calculator", pack: "https://ttbnco.gumroad.com/l/tokentrim-core", page: "/tokentrim/" },
   { id: "burnguard", name: "BurnGuard", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: "https://ttbnco.gumroad.com/l/ai-burnguard-solo", page: "/burnguard/" },
   { id: "threadvault", name: "ThreadVault", ic: "🗄️", desc: "Local snippet vault with search, tags & export", pack: "https://ttbnco.gumroad.com/l/threadvault-core", page: "/threadvault/" },
-  { id: "snaplock", name: "SnapLock", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: GUM, page: "/snaplock/" },
-  { id: "cleanfile", name: "CleanFile", ic: "🧹", desc: "Dedupe, trim & clean messy CSV/text/logs", pack: GUM, page: "/cleanfile/" },
-  { id: "rulesync", name: "RuleSync", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: GUM, page: "/rulesync/" },
+  { id: "snaplock", name: "SnapLock", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: ALL_ACCESS, page: "/snaplock/" },
+  { id: "cleanfile", name: "CleanFile", ic: "🧹", desc: "Dedupe, trim & clean messy CSV/text/logs", pack: ALL_ACCESS, page: "/cleanfile/" },
+  { id: "rulesync", name: "RuleSync", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: ALL_ACCESS, page: "/rulesync/" },
   { id: "mcpdoctor", name: "MCP Doctor", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: "https://ttbnco.gumroad.com/l/mcp-doctor-core", page: "/mcp-doctor/" },
   { id: "voiceprint", name: "VoicePrint Macro", ic: "🗣️", desc: "Voice-profile calibration checklist & phrase templates", pack: "https://ttbnco.gumroad.com/l/tulsij", page: null },
   { id: "quorum", name: "Quorum", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: "https://ttbnco.gumroad.com/l/quorum-core", page: "/quorum/" }
@@ -154,7 +155,7 @@ function PocketDesk(root) {
     <div class="row"><button class="btn" id="emParse">Split into actions</button><button class="btn ghost" id="emSample">Try sample</button><button class="btn ghost" id="emClear">Clear</button></div>
   </div>
   <div id="emOut"></div>
-  <div class="pack"><span>Want the full desktop/CLI pack? PocketDesk is new — see the Handtrue storefront.</span><a class="btn sm" href="${GUM}" target="_blank" rel="noopener">Handtrue on Gumroad →</a></div></div>`;
+  <div class="pack"><span>Want the full desktop/CLI pack? $39 one-time.</span><a class="btn sm" href="https://ttbnco.gumroad.com/l/pocketdesk" target="_blank" rel="noopener">Get PocketDesk →</a></div></div>`;
   const ta = $("#emText", root); ta.value = st.transcript || "";
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let rec = null, listening = false;
@@ -937,7 +938,7 @@ function packBox(tool) {
   const links = [];
   if (tool.page) links.push('<a class="btn ghost sm" href="' + tool.page + '">Product page</a>');
   links.push('<a class="btn sm" href="' + tool.pack + '" target="_blank" rel="noopener">Get the full ' + esc(tool.name) + ' desktop/CLI pack →</a>');
-  return '<div class="pack"><span>This in-app version runs locally in your browser. ' + (tool.pack === GUM ? "Full packs are sold on the Handtrue Gumroad storefront." : "") + '</span><span class="row" style="margin:0">' + links.join("") + "</span></div>";
+  return '<div class="pack"><span>This in-app version runs locally in your browser. ' + (tool.pack === ALL_ACCESS ? "The full pack is included in Handtrue All-Access ($119/yr or $199 Lifetime)." : "") + '</span><span class="row" style="margin:0">' + links.join("") + "</span></div>";
 }
 const RENDER = { pocketdesk: PocketDesk, safepaste: SafePaste, draftguard: DraftGuard, tokentrim: TokenTrim, burnguard: BurnGuard, threadvault: ThreadVault, snaplock: SnapLock, cleanfile: CleanFile, rulesync: RuleSync, mcpdoctor: MCPDoctor, voiceprint: VoicePrint, quorum: Quorum };
 function home() {
