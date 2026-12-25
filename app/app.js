@@ -35,7 +35,7 @@ const TOOLS = [
   { id: "pocketdesk", name: "PocketDesk", ic: "🎙️", desc: "1-tap voice-to-action: ramble → notes, calendar, reminders, bot queue", pack: "https://ttbnco.gumroad.com/l/pocketdesk", page: null },
   { id: "safepaste", name: "SafePaste", ic: "🛡️", desc: "Reversible PII & secret scrubber", pack: "https://ttbnco.gumroad.com/l/safepaste-core", page: "/safepaste/" },
   { id: "draftguard", name: "DraftGuard", ic: "✉️", desc: "Pre-send lint score for outgoing messages", pack: ALL_ACCESS, page: "/draftguard/" },
-  { id: "tokentrim", name: "TokenTrim", ic: "✂️", desc: "Token estimate, compressor & savings calculator", pack: ALL_ACCESS, page: "/tokentrim/" },
+  { id: "tokentrim", name: "TokenTrim", ic: "✂️", desc: "Stage 1 of the Two-Stage Token Pipeline: token estimate, compressor & savings calculator", pack: ALL_ACCESS, page: "/tokentrim/" },
   { id: "burnguard", name: "BurnGuard", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: ALL_ACCESS, page: "/burnguard/" },
   { id: "threadvault", name: "ThreadVault", ic: "🗄️", desc: "Local snippet vault with search, tags & export", pack: "https://ttbnco.gumroad.com/l/threadvault-core", page: "/threadvault/" },
   { id: "snaplock", name: "SnapLock", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: ALL_ACCESS, page: "/snaplock/" },

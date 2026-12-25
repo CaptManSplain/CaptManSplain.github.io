@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TokenTrim — Offline Token-Bloat Auditor &amp; Context Slicer for AI Workflows</title>
-<meta name="description" content="Trim bloated AI context before you pay for it. 100% offline Python token auditor and TokenTrim compressor with light, balanced, and strict token-budget modes, Markdown or XML context packs, and a local dashboard. Try the free browser-local demo.">
+<meta name="description" content="Trim bloated AI context before you pay for it. 100% offline Python token auditor and TokenTrim compressor with light, balanced, and strict token-budget modes, Markdown or XML context packs, and a local dashboard. Try the free browser-local demo. Stage 1 of the Two-Stage Token Pipeline.">
 <link rel="canonical" href="https://ctwebrescue.com/tokentrim/">
 <link rel="icon" href="/favicon.svg">
 <style>
@@ -172,6 +172,29 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
       <div class="card"><h3>Three TokenTrim Modes</h3><p class="small muted"><b>Light</b> strips whitespace, duplicates, and log noise. <b>Balanced</b> keeps headings, key paragraphs, and function/class signatures with docstrings. <b>Strict</b> hard-fits an exact 4k–128k token budget by priority.</p></div>
       <div class="card"><h3>Clean Context Packs</h3><p class="small muted">Outputs a Markdown prompt pack or a Claude/Cursor XML <code>&lt;context_pack&gt;</code> with an auto-generated file and line index.</p></div>
       <div class="card"><h3>Local Dashboard</h3><p class="small muted">Runs at <code>http://127.0.0.1:8790</code> with diet mode and budget controls, a live savings meter, and one-click copy/export. 1-click Mac and Windows launchers included.</p></div>
+    </div>
+  </section>
+
+  <section id="two-stage-pipeline">
+    <h2>Two-Stage Token Pipeline (Before + During)</h2>
+    <div class="card">
+      <p class="small" style="margin-top:0">TokenTrim is <b>Stage 1</b> of a seamless Two-Stage Token Pipeline: it cuts token waste before your prompt ever starts, and it is built to pair seamlessly with live runtime compression that keeps cutting waste while your session runs.</p>
+      <div class="cols">
+        <div class="sim-box good">
+          <span class="pill">Stage 1 &middot; Before the Prompt</span>
+          <h3 style="margin-top:8px">TokenTrim</h3>
+          <p class="small muted" style="margin-bottom:0">Audits and slices static folders, codebases, lockfiles, and docs to your exact token budget before anything enters the chat.</p>
+        </div>
+        <div class="sim-box">
+          <span class="pill orange">Stage 2 &middot; During the Session</span>
+          <h3 style="margin-top:8px">Live Tool-Stream Compression</h3>
+          <p class="small muted" style="margin-bottom:0">Built to pair seamlessly with live runtime tool-output compressors that shrink giant JSON payloads and multi-hundred-line command logs on the fly while preserving every error.</p>
+        </div>
+      </div>
+      <div class="sim-box" style="margin-top:14px;border-left:6px solid var(--orange)">
+        <h3>Additive Savings, Zero Conflict</h3>
+        <p class="small muted" style="margin-bottom:0">TokenTrim stops bloated files from entering your prompt at the start; live runtime compression stops massive tool outputs from blowing up your context mid-session. Each makes the other stronger&mdash;zero overlap, double the runway.</p>
+      </div>
     </div>
   </section>
 
