@@ -35,13 +35,13 @@ const TOOLS = [
   { id: "pocketdesk", name: "PocketDesk", ic: "🎙️", desc: "1-tap voice-to-action: ramble → notes, calendar, reminders, bot queue", pack: "https://ttbnco.gumroad.com/l/pocketdesk", page: null },
   { id: "safepaste", name: "SafePaste", ic: "🛡️", desc: "Reversible PII & secret scrubber", pack: "https://ttbnco.gumroad.com/l/safepaste-core", page: "/safepaste/" },
   { id: "draftguard", name: "DraftGuard", ic: "✉️", desc: "Pre-send lint score for outgoing messages", pack: ALL_ACCESS, page: "/draftguard/" },
-  { id: "tokentrim", name: "TokenTrim", ic: "✂️", desc: "Token estimate, compressor & savings calculator", pack: "https://ttbnco.gumroad.com/l/tokentrim-core", page: "/tokentrim/" },
-  { id: "burnguard", name: "BurnGuard", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: "https://ttbnco.gumroad.com/l/ai-burnguard-solo", page: "/burnguard/" },
+  { id: "tokentrim", name: "TokenTrim", ic: "✂️", desc: "Token estimate, compressor & savings calculator", pack: ALL_ACCESS, page: "/tokentrim/" },
+  { id: "burnguard", name: "BurnGuard", ic: "🔥", desc: "API spend & runaway-loop budget guard", pack: ALL_ACCESS, page: "/burnguard/" },
   { id: "threadvault", name: "ThreadVault", ic: "🗄️", desc: "Local snippet vault with search, tags & export", pack: "https://ttbnco.gumroad.com/l/threadvault-core", page: "/threadvault/" },
   { id: "snaplock", name: "SnapLock", ic: "🔒", desc: "SHA-256 proof-of-existence receipts", pack: ALL_ACCESS, page: "/snaplock/" },
   { id: "cleanfile", name: "CleanFile", ic: "🧹", desc: "Dedupe, trim & clean messy CSV/text/logs", pack: ALL_ACCESS, page: "/cleanfile/" },
   { id: "rulesync", name: "RuleSync", ic: "📏", desc: "One rule list → .cursorrules, CLAUDE.md, AGENTS.md, copilot", pack: ALL_ACCESS, page: "/rulesync/" },
-  { id: "mcpdoctor", name: "MCP Doctor", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: "https://ttbnco.gumroad.com/l/mcp-doctor-core", page: "/mcp-doctor/" },
+  { id: "mcpdoctor", name: "MCP Doctor", ic: "🩺", desc: "mcp.json validator, leak scanner & linter", pack: ALL_ACCESS, page: "/mcp-doctor/" },
   { id: "voiceprint", name: "VoicePrint Macro", ic: "🗣️", desc: "Voice-profile calibration checklist & phrase templates", pack: "https://ttbnco.gumroad.com/l/tulsij", page: null },
   { id: "quorum", name: "Quorum", ic: "⚖️", desc: "3-bot boardroom debate → Chair verdict & memo", pack: "https://ttbnco.gumroad.com/l/quorum-core", page: "/quorum/" }
 ];

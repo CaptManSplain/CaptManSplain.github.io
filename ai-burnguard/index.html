@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BurnGuard — Local AI API Spend Circuit Breaker &amp; Runaway Loop Stopper</title>
 <meta name="description" content="Stop runaway AI coding agents from burning hundreds overnight. 100% local Python reverse proxy with hard USD spend caps, runaway loop detection, SQLite ledger &amp; dashboard. Try the free browser-local simulator.">
-<link rel="canonical" href="https://ctwebrescue.com/ai-burnguard/">
+<link rel="canonical" href="https://ctwebrescue.com/burnguard/">
 <link rel="icon" href="/favicon.svg">
 <style>
 :root{--navy:#1F3A5F;--orange:#E07A1F;--bg:#F6F7F9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#d9dde3;--green:#1f7a3a;--red:#b42318;--amber:#b54708}
@@ -64,14 +64,20 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 </style>
 </head>
 <body>
+<!-- All-Access Exclusive banner -->
+<div class="ht-allaccess-banner" role="note" style="background:#F59E0B;color:#1C1F24;border-bottom:4px solid #1C1F24;padding:12px 16px;text-align:center;font:700 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <span style="display:inline-block;background:#1C1F24;color:#F59E0B;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px;vertical-align:middle">ALL-ACCESS EXCLUSIVE</span>
+  <span style="vertical-align:middle">Included Exclusively in the <a href="https://ttbnco.gumroad.com/l/handtrue-all-access-annual" style="color:#1C1F24;text-decoration:underline;font-weight:800">Handtrue All-Access Pass</a> ($119/yr or <a href="https://ttbnco.gumroad.com/l/handtrue-all-access-lifetime" style="color:#1C1F24;text-decoration:underline;font-weight:800">$199 Lifetime</a>) — unlock all 12 offline Handtrue tools in one vault.</span>
+  <a href="https://ctwebrescue.com/app/" style="display:inline-block;margin-left:8px;background:#1C1F24;color:#FFFFFF;border-radius:8px;padding:5px 11px;text-decoration:none;font-weight:800;vertical-align:middle">See all 12 in the Handtrue App &rarr;</a>
+</div>
 <header>
   <div class="wrap">
-    <div class="eyebrow">100% local · zero pip installs · one-time purchase · Mac &amp; Windows</div>
+    <div class="eyebrow">100% local · zero pip installs · All-Access exclusive · Mac &amp; Windows</div>
     <h1>BurnGuard: stop runaway coding agents before they burn your API balance</h1>
     <p class="lead">A zero-dependency local reverse proxy (<code>127.0.0.1:8787</code>) for OpenAI, Anthropic, xAI/Grok, and OpenRouter. Enforces hard USD spend caps, trips a circuit breaker on runaway retry loops, and logs every token in a local SQLite dashboard — with zero cloud telemetry.</p>
     <div class="row">
       <a class="btn" href="#simulator">Try Browser-Local Simulator</a>
-      <a class="btn alt" href="#pricing">Compare Solo ($39) &amp; Pro ($79)</a>
+      <a class="btn alt" href="#pricing">See All-Access pricing</a>
     </div>
   </div>
 </header>
@@ -166,11 +172,11 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
   </section>
 
   <section id="pricing">
-    <h2>One-Time Purchase — Zero Subscriptions</h2>
+    <h2>Get BurnGuard with Handtrue All-Access</h2>
     <div class="cols">
       <div class="card">
         <span class="pill">Solo Edition</span>
-        <div class="price">$39 <span class="small muted" style="font-weight:400">one-time</span></div>
+        <div class="price">All-Access <span class="small muted" style="font-weight:400">$119/yr or $199 lifetime</span></div>
         <p class="small muted">Everything an individual developer needs to cap spend and stop runaway coding-agent loops locally.</p>
         <ul class="small">
           <li>Local Python 3.9+ reverse proxy (OpenAI, Anthropic, xAI, OpenRouter — JSON + SSE)</li>
@@ -180,12 +186,12 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
           <li>Local SQLite ledger, browser dashboard, one-click Kill-Switch &amp; CSV export</li>
           <li>1-click Mac (<code>.command</code>) &amp; Windows (<code>.bat</code>) launchers + offline self-test</li>
         </ul>
-        <a class="btn primary" id="buySolo" href="https://ttbnco.gumroad.com/l/ai-burnguard-solo" target="_blank" rel="noopener">Buy Solo — $39</a>
+        <div class="row"><a class="btn primary" id="buySolo" href="https://ttbnco.gumroad.com/l/handtrue-all-access-annual" target="_blank" rel="noopener">Get BurnGuard Solo in All-Access — $119/yr</a> <a class="btn ghost" href="https://ttbnco.gumroad.com/l/handtrue-all-access-lifetime" target="_blank" rel="noopener">All-Access Lifetime — $199</a></div>
       </div>
 
       <div class="card" style="border:2px solid var(--orange)">
         <span class="pill orange">Pro Edition</span>
-        <div class="price">$79 <span class="small muted" style="font-weight:400">one-time</span></div>
+        <div class="price">All-Access <span class="small muted" style="font-weight:400">$119/yr or $199 lifetime</span></div>
         <p class="small muted">For power users, multi-agent setups, and teams running multiple projects or overnight agent runs.</p>
         <ul class="small">
           <li><b>Everything in Solo</b>, plus:</li>
@@ -195,14 +201,14 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
           <li>Opt-in alert webhook hook (disabled by default for strict zero-cloud)</li>
           <li><b>Read-only local MCP server</b> so Claude Desktop &amp; Cursor can query live spend and remaining budget</li>
         </ul>
-        <a class="btn primary" id="buyPro" href="https://ttbnco.gumroad.com/l/ai-burnguard-pro" target="_blank" rel="noopener">Buy Pro — $79</a>
+        <div class="row"><a class="btn primary" id="buyPro" href="https://ttbnco.gumroad.com/l/handtrue-all-access-annual" target="_blank" rel="noopener">Get BurnGuard Pro in All-Access — $119/yr</a> <a class="btn ghost" href="https://ttbnco.gumroad.com/l/handtrue-all-access-lifetime" target="_blank" rel="noopener">All-Access Lifetime — $199</a></div>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px">
       <h3>Solo vs. Pro Comparison</h3>
       <table>
-        <thead><tr><th>Capability</th><th class="c">Solo ($39)</th><th class="c">Pro ($79)</th></tr></thead>
+        <thead><tr><th>Capability</th><th class="c">Solo</th><th class="c">Pro</th></tr></thead>
         <tbody>
           <tr><td>Local reverse proxy (OpenAI, Anthropic, xAI, OpenRouter — JSON &amp; SSE)</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
           <tr><td>Hard USD spend caps (session / hour / day / month) + Shadow mode</td><td class="c">&#10003;</td><td class="c">&#10003;</td></tr>
@@ -242,7 +248,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 
 <footer>
   <div class="wrap">
-    BurnGuard · Built by <a href="/">CT Web Rescue</a> · 100% Local · One-Time Purchase
+    BurnGuard · Built by <a href="/">CT Web Rescue</a> · 100% Local · Handtrue All-Access Exclusive
   </div>
 </footer>
 
