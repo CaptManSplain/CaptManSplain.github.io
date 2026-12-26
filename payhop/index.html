@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayHop — Mobile Checkout-Hop Audit &amp; Client Leak-Report Kit | GuardAnvil</title>
+<meta name="description" content="GuardAnvil PayHop traces the redirect hops shoppers take before checkout on public pre-checkout pages, using read-only GET requests only. Models mid-tier Android 4G latency and writes an HTML + 2-page PDF client leak report plus a patch pack. Works with Stripe, PayPal, Gumroad, Payhip and Shopify links. PCI SAQ-A friendly.">
+<link rel="canonical" href="https://ctwebrescue.com/payhop/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="GuardAnvil PayHop — Mobile Checkout-Hop Audit &amp; Client Leak-Report Kit">
+<meta property="og:description" content="Read-only (GET-only) checkout redirect and latency audit with an HTML + 2-page PDF client report. TOOLS THAT STAY YOURS.">
+<meta property="og:image" content="https://ctwebrescue.com/payhop/payhop-cover-1280x720.png">
+<meta property="og:url" content="https://ctwebrescue.com/payhop/">
+<style>
+:root{--char:#1C1F24;--white:#FFFFFF;--amber:#F59E0B;--amber2:#FBBF24;--bg:#F3F4F6;--ink:#1C1F24;--muted:#5b616b;--line:#d6d9de;--green:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--char)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+header{background:var(--char);color:var(--white);border-bottom:6px solid var(--amber)}
+header .wrap{padding-top:22px;padding-bottom:34px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand svg{width:52px;height:52px;flex:none}
+.brand .name{font-weight:800;font-size:1.45rem;letter-spacing:.02em}
+.brand .tag{color:var(--amber);font-weight:700;font-size:.8rem;letter-spacing:.14em}
+.eyebrow{color:var(--amber);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:2.1rem;line-height:1.2;margin:.3rem 0 .6rem}
+.lead{font-size:1.1rem;max-width:780px;margin:0 0 18px;color:#e4e6ea}
+.btn{display:inline-block;background:var(--amber);color:var(--char);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:1px solid #fff}
+.btn.dark{background:var(--char);color:#fff}
+section{padding:28px 0}
+h2{color:var(--char);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid .card{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.65rem}}
+.cover{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--amber);margin-top:22px}
+.small{font-size:.88rem}
+.step{display:inline-block;background:var(--amber);color:var(--char);border-radius:6px;padding:1px 8px;font-weight:800;margin-right:6px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;letter-spacing:.06em;background:#3a2c0a;color:var(--amber2)}
+.allaccess{background:var(--char);color:#fff;border:2px solid var(--amber);border-radius:12px;padding:18px}
+.allaccess h3{margin:0 0 6px;color:var(--amber)}
+.disclaimer{background:#fff;border-left:5px solid var(--amber);border-radius:8px;padding:14px 16px;font-size:.9rem;color:#3b4048}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{background:#eceef1;border-radius:4px;padding:0 4px}
+pre{background:var(--char);color:#e5e7eb;border-radius:10px;padding:14px;overflow:auto;font-size:.86rem}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+footer{background:var(--char);color:#cfd3d9;padding:22px 0;font-size:.88rem;margin-top:20px}
+footer a{color:var(--amber2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" aria-label="GuardAnvil logo" role="img"><polygon fill="#FFFFFF" points="256,46 66.9,161.77 66.9,385.13 164.22,444.01 191.49,372.55 141.7,341.38 141.7,203.58 256,134.12 370.3,203.58 370.3,341.38 320.51,372.55 347.78,444.01 445.1,385.13 445.1,161.77 256,46"/><polygon fill="#F59E0B" points="173,222.42 339,222.42 297.56,367.73 333.61,466 178.39,466 214.44,367.73"/></svg>
+      <div><div class="name">GuardAnvil</div><div class="tag">TOOLS THAT STAY YOURS.</div></div>
+    </div>
+    <div class="eyebrow">GuardAnvil PayHop · Read-only checkout redirect &amp; latency audit · Included in GuardAnvil All-Access</div>
+    <h1>See every hop between your landing page and checkout.</h1>
+    <p class="lead">PayHop traces the redirect hops a shopper takes <b>before</b> checkout on public pre-checkout pages, measures DNS, TCP, TLS, TTFB and total time per hop, models mid-tier Android 4G overhead, flags fixable leaks, and produces a client-ready <b>Mobile Checkout Leak Report</b> (HTML + 2-page PDF) plus a patch pack. Read-only <code>GET</code> requests only — it never touches a payment page or card data.</p>
+    <a class="btn" href="https://payhip.com/guardanvil">GuardAnvil on Payhip &rarr;</a>
+    <a class="btn alt" href="https://ttbnco.gumroad.com" style="margin-left:8px">GuardAnvil on Gumroad &rarr;</a>
+    <img class="cover" src="payhop-cover-1280x720.png" width="1280" height="720" alt="GuardAnvil PayHop cover — Hex-Bolt Keystone Dovetail Lock mark, TOOLS THAT STAY YOURS.">
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>What PayHop audits</h2>
+  <div class="grid">
+    <div class="card"><b>↪️ Checkout redirect hops</b><p class="small">Follows <code>301/302/303/307/308</code> redirects one hop at a time and measures DNS, TCP, TLS, TTFB and total ms per hop, plus the redirect-chain tax.</p></div>
+    <div class="card"><b>📶 Modeled mobile 4G latency</b><p class="small">Applies a documented mid-tier Android 4G model (+150 ms radio RTT per round trip; cold HTTPS connection = 4 RTT, reused = 1 RTT). <code>--runs 3</code> reports median and p95.</p></div>
+    <div class="card"><b>🔎 Fixable leaks</b><p class="small">Checks the merchant's own landing/pre-checkout HTML for missing <code>preconnect</code>/<code>dns-prefetch</code> to payment domains, extra redirect hops, render-blocking third-party trackers, and wallet button ordering.</p></div>
+    <div class="card"><b>🛡️ Neutral WAF handling</b><p class="small">Cloudflare/WAF <code>403</code> challenges are labeled <code>WAF_CHALLENGE_BLOCKED (neutral — not a server error)</code> and <code>429</code> as rate-limited. PayHop stops cleanly with zero retries.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Read-only, offline-capable, PCI SAQ-A friendly</h2>
+  <div class="cols">
+    <div class="card">
+      <p><span class="pill">GET-ONLY</span></p>
+      <p class="small">PayHop issues read-only <code>GET</code> requests to public pre-checkout URLs and redirects. It never proxies, iframe-wraps, injects scripts into, or submits forms on any payment page, and never touches card data — a posture designed to stay friendly to PCI SAQ-A merchants.</p>
+      <p class="small">Polite by design: at most 1 request per 2 seconds, a transparent User-Agent (<code>GuardAnvil-PayHop/1.0 (Read-Only Pre-Checkout Performance Audit)</code>), and authenticated dashboard/login paths are refused.</p>
+    </div>
+    <div class="card">
+      <p><span class="pill">100% LOCAL</span></p>
+      <p class="small">Run it live, or fully offline from a HAR file exported by the site owner. Cookies, auth headers, URL userinfo and sensitive query values (token, key, auth, session, sig, password, email, …) are stripped before any output is written. Zero telemetry, zero upload.</p>
+      <p class="small">Works with public pre-checkout links from <b>Stripe, PayPal, Gumroad, Payhip, and Shopify</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Client-ready deliverables</h2>
+  <div class="grid">
+    <div class="card"><b>📄 report.html</b><p class="small">GuardAnvil Mobile Checkout Leak Report, print-to-PDF ready.</p></div>
+    <div class="card"><b>🧾 report.pdf</b><p class="small">2-page PDF report you can hand to a client.</p></div>
+    <div class="card"><b>🧰 patches.md / patches.html</b><p class="small">Patch pack using only unmodified official checkout links/SDKs and standard HTML performance hints on the merchant's own page — no checkout wrappers or overlays.</p></div>
+    <div class="card"><b>🗂️ audit.json</b><p class="small">Machine-readable hop timings, modeled 4G numbers, and findings.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it runs</h2>
+  <div class="card">
+    <p class="small"><span class="step">1</span>Unzip <code>GuardAnvil-PayHop-v1.0.zip</code>. Requires Python 3.8+ (standard library only) and <code>curl</code>; PDF output uses Google Chrome/Chromium when available.</p>
+    <p class="small"><span class="step">2</span>Audit a public pre-checkout URL you own or are authorized to audit:</p>
+<pre>python3 payhop.py --url https://example-store.com/product --runs 3 --out out/store
+python3 payhop.py --har owner-export.har --out out/har</pre>
+    <p class="small"><span class="step">3</span>Open <code>report.html</code> or send the 2-page <code>report.pdf</code>, and apply the patch pack on the merchant's own page.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Get PayHop</h2>
+  <div class="allaccess">
+    <h3>Included in GuardAnvil All-Access</h3>
+    <p class="small">PayHop ships inside the GuardAnvil All-Access Pass (<b>$119/yr Annual</b> or <b>$199 Lifetime</b>) alongside the other offline GuardAnvil tools. A standalone PayHop listing is not published yet — until then, find GuardAnvil on Payhip or Gumroad.</p>
+    <a class="btn" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-annual">All-Access — $119/yr &rarr;</a>
+    <a class="btn" href="https://ttbnco.gumroad.com/l/guardanvil-all-access-lifetime" style="margin-left:8px">Lifetime — $199 &rarr;</a>
+    <a class="btn alt" href="https://payhip.com/guardanvil" style="margin-left:8px">Payhip storefront</a>
+    <a class="btn alt" href="https://ttbnco.gumroad.com" style="margin-left:8px">Gumroad storefront</a>
+  </div>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Does PayHop touch checkout or payment pages?</summary><p class="small">No. It only reads public pre-checkout URLs and their redirects with <code>GET</code> requests. It never proxies, embeds, or submits anything on a payment page and never handles card data.</p></details>
+  <details><summary>Can it run without internet access?</summary><p class="small">Yes. Offline mode reads a HAR file exported by the site owner and produces the same reports.</p></details>
+  <details><summary>What if a site shows a Cloudflare challenge?</summary><p class="small">PayHop labels it neutrally as a WAF challenge (not a server error) and stops cleanly without retrying.</p></details>
+  <details><summary>Is PayHop a PCI certification?</summary><p class="small">No. PayHop is an informational performance audit. It does not certify PCI compliance — see the disclaimer below.</p></details>
+</section>
+
+<section>
+  <h2>Disclaimer</h2>
+  <p class="disclaimer">Copyright © 2026 Tom Coady / GuardAnvil. All Rights Reserved. This diagnostic report is provided "as is" for informational performance auditing of public pre-checkout URLs only, does not constitute legal, security, or PCI-DSS compliance advice or certification, and is not affiliated with or endorsed by Gumroad, Payhip, Stripe, or PayPal.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    GuardAnvil · TOOLS THAT STAY YOURS.<br>
+    <a href="https://payhip.com/guardanvil">GuardAnvil on Payhip</a> · <a href="https://ttbnco.gumroad.com">GuardAnvil on Gumroad</a> · <a href="https://ctwebrescue.com/app/">GuardAnvil App</a> · <a href="https://ctwebrescue.com/">ctwebrescue.com</a><br>
+    Copyright © 2026 Thomas Coady / GuardAnvil. All Rights Reserved.
+  </div>
+</footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GuardAnvil PayHop","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows, Linux (Python 3.8+)","description":"Read-only (GET-only) mobile checkout-hop audit and client leak-report kit for public pre-checkout URLs. Traces redirect hops, models mid-tier Android 4G latency, and writes an HTML + 2-page PDF report plus a patch pack.","brand":{"@type":"Brand","name":"GuardAnvil"}}
+</script>
+<!-- GuardAnvil App pill --><a href="/app/" aria-label="Open in GuardAnvil App" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#F59E0B;color:#1C1F24;font:700 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:11px 15px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:1px solid #1C1F24">Open in GuardAnvil App &rarr;</a>
+</body>
+</html>
