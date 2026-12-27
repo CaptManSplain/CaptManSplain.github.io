@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CT Permit Pulse — Fresh Issued Building Permits for Connecticut Trades</title>
 <meta name="description" content="Browse verified Connecticut issued building permits across Hartford, Groton, and expanding CT cities by trade, free and with no sign-in. Get a weekday 7:00 AM ET digest filtered to your trade for $49/month.">
@@ -187,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
       <div class="contact">
         <a class="btn btn-primary" href="tel:+14754502079">Call (475) 450-2079</a>
         <a class="btn btn-text" href="sms:+14754502079">Text (475) 450-2079</a>
-        <a class="btn btn-outline" href="mailto:ttbnco67@gmail.com?subject=CT%20Permit%20Pulse%20%2449%2Fmo%20Digest">Email ttbnco67@gmail.com</a>
+        <a class="btn btn-outline" href="mailto:Tom@ctwebrescue.com?subject=CT%20Permit%20Pulse%20%2449%2Fmo%20Digest">Email Tom@ctwebrescue.com</a>
       </div>
       <p class="fine" id="updated-line">Data refreshed automatically weekdays at 7:00 AM ET from official municipal portals.</p>
     </div>
@@ -203,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:24px 0}
 <nav class="mbar" aria-label="Quick contact">
   <a class="m-call" href="tel:+14754502079">Call</a>
   <a class="m-text" href="sms:+14754502079">Text</a>
-  <a class="m-mail" href="mailto:ttbnco67@gmail.com?subject=CT%20Permit%20Pulse">Email</a>
+  <a class="m-mail" href="mailto:Tom@ctwebrescue.com?subject=CT%20Permit%20Pulse">Email</a>
 </nav>
 
 <script>
@@ -382,7 +383,7 @@ fetch("permits-data.json",{cache:"no-cache"})
   .then(start)
   .catch(function(err){
     $("count").textContent="";
-    $("results").innerHTML='<p class="empty">The permit list could not load ('+esc(err.message)+'). Email <a href="mailto:ttbnco67@gmail.com">ttbnco67@gmail.com</a> and Tom will send you a trade sample.</p>';
+    $("results").innerHTML='<p class="empty">The permit list could not load ('+esc(err.message)+'). Email <a href="mailto:Tom@ctwebrescue.com">Tom@ctwebrescue.com</a> and Tom will send you a trade sample.</p>';
   });
 })();
 </script>

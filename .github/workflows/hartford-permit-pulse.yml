@@ -39,7 +39,7 @@ jobs:
 
       - name: Refresh CT Permit Pulse multi-city permits (stdlib only)
         if: steps.gate.outputs.run == 'true'
-        run: python3 permit-pulse/refresh_permits.py
+        run: python3 .github/scripts/refresh_permits.py
 
       - name: Commit updated permit data
         if: steps.gate.outputs.run == 'true'

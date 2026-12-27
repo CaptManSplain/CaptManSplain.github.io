@@ -4,7 +4,11 @@ Usage: python3 build_data.py [path/to/sample-week-1.csv]"""
 import csv, json, sys, os
 from decimal import Decimal
 from collections import Counter
-src = sys.argv[1] if len(sys.argv) > 1 else "/workspace/ct-permit-pulse/sample-week-1.csv"
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(os.path.dirname(HERE))  # .github/scripts -> repo root
+DATA_DIR = os.environ.get("PERMIT_PULSE_DATA_DIR") or os.path.join(REPO_ROOT, "permit-pulse")
+DEFAULT_SRC = os.environ.get("PERMIT_PULSE_SAMPLE_CSV") or os.path.join(os.path.dirname(REPO_ROOT), "ct-permit-pulse", "sample-week-1.csv")
+src = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
 status_path = os.path.join(os.path.dirname(os.path.abspath(src)), "source-status.json")
 rows = [r for r in csv.DictReader(open(src, newline="", encoding="utf-8")) if r["town"] == "Hartford"]
 permits = []
@@ -36,5 +40,5 @@ out = {
     },
     "permits": permits,
 }
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "permits-data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(out, open(os.path.join(DATA_DIR, "permits-data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(json.dumps(out["stats"]), gen)

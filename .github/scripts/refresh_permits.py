@@ -13,8 +13,10 @@ its prior verified records from permits-data.json are preserved so other cities
 still refresh cleanly.
 
 Usage:
-  python3 permit-pulse/refresh_permits.py            # fetch last 30 days and update permits-data.json
-  python3 permit-pulse/refresh_permits.py --dry-run  # fetch and report, write nothing
+  python3 .github/scripts/refresh_permits.py            # fetch last 30 days and update permit-pulse/permits-data.json
+  python3 .github/scripts/refresh_permits.py --dry-run  # fetch and report, write nothing
+
+Output location: <repo>/permit-pulse/permits-data.json (override with PERMIT_PULSE_DATA_DIR).
 """
 from __future__ import annotations
 
@@ -34,7 +36,9 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "permits-data.json")
+REPO_ROOT = os.path.dirname(os.path.dirname(HERE))  # .github/scripts -> repo root
+DATA_DIR = os.environ.get("PERMIT_PULSE_DATA_DIR") or os.path.join(REPO_ROOT, "permit-pulse")
+OUT = os.path.join(DATA_DIR, "permits-data.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
 HARTFORD_LAYER = (
