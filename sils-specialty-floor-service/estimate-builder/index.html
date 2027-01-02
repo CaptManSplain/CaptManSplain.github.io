@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Flooring Estimate Builder | Sil's Specialty Floor Service</title>
+<meta name="description" content="Contractor estimate builder for Sil's Specialty Floor Service. Sil Sezenias, Professional Floor Installer, 25 Years Experience.">
+<style>
+:root{--c1:#5A3E2B;--c2:#B5651D;--bg:#F7F5F1;--card:#fff;--ink:#1F2430;--muted:#62697A;--line:#E4E0D8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#E9E6E0;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.shell{max-width:720px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:90px;box-shadow:0 0 30px rgba(0,0,0,.12)}
+.draft{background:var(--ink);color:#FFE3A3;font-size:11px;font-weight:800;letter-spacing:.05em;text-align:center;padding:9px 12px;text-transform:uppercase}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.brand b{display:block;font-size:16px;line-height:1.15;min-width:0}
+.brand small{display:block;font-size:11.5px;color:var(--muted)}
+.brand{min-width:0}
+.call-mini{flex:none;display:flex;align-items:center;justify-content:center;background:var(--c1);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;min-height:44px}
+.hero{padding:24px 18px 22px;background:linear-gradient(165deg,color-mix(in srgb,var(--c1) 14%,#fff),color-mix(in srgb,var(--c2) 16%,#fff))}
+.eyebrow{display:inline-block;background:#fff;color:var(--c1);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
+h1{font-size:30px;line-height:1.1;margin:12px 0 10px;font-weight:900;letter-spacing:-.4px}
+.lead{font-size:15px;color:#3d4351}
+a{color:var(--c1)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:13px 14px;font-size:16px;border:0;font-family:inherit;cursor:pointer;line-height:1.25}
+.btn+.btn,.space+.btn{margin-top:10px}
+.btn-primary{background:var(--c2);color:#fff}
+.btn-dark{background:var(--c1);color:#fff}
+.btn-outline{background:#fff;color:var(--c1);border:2px solid var(--c1)}
+main{padding:16px 14px 0;display:grid;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0;scroll-margin-top:8px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c2)}
+h2{font-size:22px;line-height:1.2;margin:3px 0 6px}
+h3{font-size:16px;line-height:1.3}
+.sub,.note{color:var(--muted);font-size:13.5px}
+.sub{margin-bottom:12px}
+.note{font-size:12.5px;margin-top:6px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,textarea,select{display:block;width:100%;min-width:0;max-width:100%;min-height:48px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit;line-height:1.3}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+textarea{resize:vertical;white-space:pre-wrap}
+fieldset{border:0;min-width:0;margin:0;padding:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:start}
+.room,.extra,.group{border:1px solid var(--line);background:#FFFEFC;border-radius:14px;padding:12px;margin:12px 0;min-width:0}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.remove{flex:none;background:#fff;border:1px solid var(--line);border-radius:10px;color:#8F4A12;font:inherit;font-size:14px;font-weight:700;padding:8px 12px;min-height:44px;cursor:pointer}
+.area{margin-top:10px;font-size:13px;color:var(--c1);font-weight:700}
+.total{margin-top:12px;background:#F1E8DD;border-radius:12px;padding:12px 13px;color:var(--c1);font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.total span{display:block;font-size:12px;font-weight:700}
+.total b{display:block;font-size:20px;line-height:1.3}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:14px;line-height:1.35;margin:8px 0}
+.check input{display:block;width:22px;min-width:22px;height:22px;min-height:22px;accent-color:var(--c1);flex:none;padding:0}
+.msg{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:14px}
+.msg:empty,.msg[hidden]{display:none}
+.msg.ok{background:#E7F7EF;border:1px solid #A9E0C4;color:#16603C}
+.msg.err{background:#FFF0EC;border:1px solid #E5B3A7;color:#8D2C1C}
+.msg.warn{background:#FFF8E6;border:1px solid #EBD49E;color:#6C4A0B}
+.line-amount{margin-top:10px;font-weight:800;color:var(--c1);font-size:14px}
+.space{margin-top:14px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--c1);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.totals{margin-top:14px;background:#F1E8DD;border-radius:14px;padding:12px 14px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
+.sumrow .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sumrow.grand{border-top:2px solid var(--c1);border-bottom:1px solid #D5C3AF;margin:6px 0;padding:11px 0;font-size:18px;font-weight:900;color:var(--c1)}
+.sticky{position:fixed;z-index:10;bottom:0;left:0;right:0;max-width:720px;margin:auto;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.sticky small{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.sticky b{font-size:20px;color:var(--c1);line-height:1.2}
+.sticky>div{min-width:0}
+.sticky a{flex:none;min-height:46px;display:flex;align-items:center;justify-content:center;background:var(--c1);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 15px;font-size:14px}
+.quote{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;font-size:14px}
+.qhead{background:var(--c1);color:#fff;padding:20px 16px}
+.qhead .qlabel{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFE3A3;margin-bottom:6px}
+.qhead h2{font-size:25px;margin:0 0 8px;color:#fff}
+.qhead a{color:#fff}
+.qhead p{font-size:13px;line-height:1.6}
+.qbody{padding:16px}
+.qmeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.qmeta h3,.qsection h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--c1);margin-bottom:5px}
+.qsection{padding-top:16px}
+.qroom{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.qroom small{display:block;color:var(--muted)}
+.qroom .num{white-space:nowrap}
+.qitem{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qitem b{display:block;font-size:14px}
+.qitem small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.qitem .num{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.pre{white-space:pre-wrap}
+.qfoot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px}
+.preview-tools{margin-top:14px}
+footer{padding:20px 16px 4px;text-align:center;color:var(--muted);font-size:12.5px}
+footer b{display:block;color:var(--ink);font-size:14px}
+footer a{display:inline-flex;align-items:center;min-height:36px;font-weight:700}
+.confirm{margin-top:12px;padding:12px;background:#FFF8E6;border:1px solid #EBD49E;border-radius:12px}
+:focus-visible{outline:3px solid #8F4A12;outline-offset:2px}
+[hidden]{display:none!important}
+[aria-invalid=true]{border-color:#B23A26}
+@media(max-width:340px){
+ main{padding-left:8px;padding-right:8px}
+ .panel{padding:11px}
+ header.top,.hero{padding-left:12px;padding-right:12px}
+ h1{font-size:27px}
+ h2{font-size:20px}
+ .grid2,.qmeta{gap:0;grid-template-columns:minmax(0,1fr)}
+ .qmeta{gap:12px}
+ .btn{padding-left:8px;padding-right:8px;font-size:15px}
+ .room,.extra,.group{padding:10px}
+ .qbody,.qhead{padding:12px}
+ .sumrow.grand{font-size:16px}
+ .sticky{padding-left:8px;padding-right:8px;gap:6px}
+ .sticky a{padding:8px 10px;font-size:13px}
+ .sticky b{font-size:17px}
+}
+@media(min-width:1000px){
+ .shell{max-width:1240px;padding-bottom:30px}
+ main{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;padding:20px;gap:16px}
+ .builder{display:grid;gap:16px;min-width:0}
+ #output{grid-column:2;grid-row:1;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+ header.top,.hero{padding-left:24px;padding-right:24px}
+ .sticky{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@page{size:auto;margin:12mm}
+@media print{
+ .qhead{padding:10px 14px}
+ .qhead h2{font-size:21pt;margin-bottom:4px}
+ .qhead p{font-size:9.5pt;line-height:1.4}
+ .qmeta{padding-bottom:8px}
+ .qsection{padding-top:9px}
+ .qroom{padding:3px 0}
+ .qitem{padding:5px 0}
+ .sumrow{padding:3px 0}
+ .totals{margin-top:8px;padding:8px 12px}
+ .qfoot{margin-top:10px;padding-top:8px}
+ .quote{font-size:10pt}
+ html,body{background:#fff!important;color:#111!important;width:auto!important;overflow:visible!important}
+ *{box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body *{visibility:hidden}
+ .no-print{display:none!important}
+ .shell{display:block;max-width:none;width:100%;min-height:0;padding:0;margin:0;background:#fff}
+ main{display:block;padding:0}
+ #output{display:block;position:static;max-height:none;overflow:visible;border:0;padding:0;margin:0}
+ #quote,#quote *{visibility:visible}
+ .quote{border:0;border-radius:0;overflow:visible;font-size:11pt}
+ .qhead{padding:16px 18px}
+ .qbody{padding:14px 0 0}
+ .qmeta{grid-template-columns:1fr 1fr}
+ .qitem,.qroom,.totals,.qhead,.qmeta{break-inside:avoid;page-break-inside:avoid}
+ .qsection h3{break-after:avoid;page-break-after:avoid}
+ a{color:inherit}
+ .qhead a{color:#fff}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="draft no-print">Contractor Estimate Builder — Preview</div>
+<header class="top no-print">
+ <div class="brand"><b>Sil's Specialty Floor Service</b><small>Professional Floor Installer</small></div>
+ <a class="call-mini" href="tel:+18606005016">Call</a>
+</header>
+<div class="hero no-print">
+ <span class="eyebrow">25 Years Experience</span>
+ <h1>Flooring Estimate Builder</h1>
+ <p class="lead"><b>Sil Sezenias — Professional Floor Installer</b><br>
+ <a href="tel:+18606005016">(860) 600-5016</a> · <a href="mailto:silsez@mail.com">silsez@mail.com</a></p>
+ <a class="back" href="../">← Back to customer preview</a>
+</div>
+
+<main id="main">
+<div class="builder no-print">
+<section class="panel" id="importSection">
+ <div class="kicker">Step 1</div>
+ <h2>Paste Customer Request</h2>
+ <p class="sub">Copy the customer's request from the email or text they sent from your customer page, paste it here, and tap Auto-Fill.</p>
+ <label for="request">Customer estimate request</label>
+ <textarea id="request" rows="7" placeholder="FLOORING ESTIMATE REQUEST — Sil's Specialty Floor Service&#10;Customer details, rooms, flooring type, and project notes…"></textarea>
+ <div class="space"><button class="btn btn-primary" type="button" id="autofill">Auto-Fill from Request</button></div>
+ <button class="btn btn-outline" type="button" id="pasteClipboard">Paste from Clipboard &amp; Auto-Fill</button>
+ <div class="msg" id="importMsg" role="status" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="customerSection">
+ <div class="kicker">Step 2</div>
+ <h2>Customer &amp; Job Details</h2>
+ <label for="customerName">Customer Name</label><input id="customerName" maxlength="120" autocomplete="off" placeholder="Customer name">
+ <div class="grid2">
+  <div><label for="customerEmail">Email</label><input id="customerEmail" type="email" inputmode="email" maxlength="160" autocomplete="off" placeholder="customer@example.com"></div>
+  <div><label for="customerPhone">Phone</label><input id="customerPhone" type="tel" inputmode="tel" maxlength="40" autocomplete="off"></div>
+ </div>
+ <label for="jobAddress">Job Address</label><input id="jobAddress" maxlength="250" autocomplete="off" placeholder="Job address or town">
+ <div class="grid2">
+  <div><label for="quoteDate">Quote Date</label><input id="quoteDate" type="date"></div>
+  <div><label for="validDays">Valid For (days)</label><input id="validDays" type="number" inputmode="numeric" min="0" max="3650" step="1" value="30"></div>
+ </div>
+</section>
+
+<section class="panel" id="roomsSection">
+ <div class="kicker">Step 3</div>
+ <h2>Rooms &amp; Flooring</h2>
+ <label for="flooring">Flooring type</label>
+ <input id="flooring" list="flooringTypes" maxlength="160" autocomplete="off" placeholder="Enter flooring type">
+ <datalist id="flooringTypes">
+  <option value="Hardwood installation"></option><option value="Luxury vinyl plank (LVP)"></option><option value="Laminate"></option><option value="Tile"></option><option value="Refinishing existing floors"></option><option value="Not sure — please advise"></option>
+ </datalist>
+ <div id="rooms"></div>
+ <button class="btn btn-outline" type="button" id="addRoom">+ Add Room</button>
+ <label for="waste">Waste % <span class="sub">(editable)</span></label>
+ <input id="waste" type="number" inputmode="decimal" min="0" max="100" step="any" value="10">
+ <div class="total" aria-live="polite">
+  <div><span>Net Sq Ft</span><b id="netArea">0</b></div>
+  <div><span>Billable Sq Ft (with waste)</span><b id="billableArea">0</b></div>
+ </div>
+</section>
+
+<section class="panel" id="pricingSection">
+ <div class="kicker">Step 4</div>
+ <h2>Pricing &amp; Line Items</h2>
+ <p class="sub">All rates and defaults are editable. Enter <b>your own rates</b> below; blank fields mean no rate has been set. Enter 0 for work you provide at no charge. Saved defaults stay only on this phone and in this browser.</p>
+
+ <div class="group">
+  <h3>Installation Labor</h3>
+  <div class="grid2">
+   <div><label for="laborRate">Labor ($/sq ft) — your rate</label><input id="laborRate" class="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Set your rate"></div>
+   <div><label for="laborBasis">Labor calculated on</label><select id="laborBasis"><option value="net">Net sq ft</option><option value="billable">Billable sq ft (with waste)</option></select></div>
+  </div>
+  <div class="line-amount" id="laborAmount"></div>
+ </div>
+
+ <div class="group">
+  <h3>Materials (optional)</h3>
+  <label for="materialRate">Materials ($/sq ft) — your rate</label>
+  <input id="materialRate" class="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Set your rate, or $0">
+  <label class="check"><input type="checkbox" id="customerSupplied"> Customer supplies materials ($0)</label>
+  <p class="note">Materials are calculated on billable square feet, including waste.</p>
+  <div class="line-amount" id="materialAmount"></div>
+ </div>
+
+ <div class="group">
+  <h3>Old Flooring Removal / Disposal</h3>
+  <p class="note" id="removalRequest" hidden></p>
+  <label class="check"><input type="checkbox" id="includeRemoval"> Include removal / disposal</label>
+  <div id="removalFields">
+   <div class="grid2">
+    <div><label for="removalMode">Removal pricing</label><select id="removalMode"><option value="sqft">Per sq ft</option><option value="flat">Flat price</option></select></div>
+    <div id="removalSqftWrap"><label for="removalRate">Removal ($/sq ft) — your rate</label><input id="removalRate" class="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Set your rate"></div>
+    <div id="removalFlatWrap" hidden><label for="removalFlat">Removal (flat $) — your price</label><input id="removalFlat" class="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Set your price"></div>
+   </div>
+  </div>
+  <div class="line-amount" id="removalAmount"></div>
+ </div>
+
+ <div class="group">
+  <h3>Subfloor Prep / Leveling</h3>
+  <p class="note pre" id="subfloorRequest" hidden></p>
+  <label class="check"><input type="checkbox" id="includeSubfloor"> Include subfloor prep / leveling</label>
+  <div id="subfloorFields"><label for="subfloorRate">Subfloor prep / leveling (flat $) — your price</label><input id="subfloorRate" class="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Set your price"></div>
+  <div class="line-amount" id="subfloorAmount"></div>
+ </div>
+
+ <div class="group">
+  <h3>Stairs</h3>
+  <div class="grid2">
+   <div><label for="stairs">Number of steps</label><input id="stairs" type="number" inputmode="numeric" min="0" max="10000" step="1" value="0"></div>
+   <div><label for="stairRate">Stairs ($/step) — your rate</label><input id="stairRate" class="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Set your rate"></div>
+  </div>
+  <div class="line-amount" id="stairAmount"></div>
+ </div>
+
+ <h3 class="space">Custom Extra Line Items</h3>
+ <div id="extras"></div>
+ <div class="quick">
+  <button type="button" data-extra="Trim / shoe molding">+ Trim / shoe molding</button>
+  <button type="button" data-extra="Transitions">+ Transitions</button>
+  <button type="button" data-extra="Furniture moving">+ Furniture moving</button>
+ </div>
+ <div class="space"><button class="btn btn-outline" type="button" id="addExtra">+ Add Custom Line Item</button></div>
+</section>
+
+<section class="panel" id="termsSection">
+ <div class="kicker">Step 5</div>
+ <h2>Tax, Deposit &amp; Terms</h2>
+ <label for="tax">Tax % (optional, editable)</label>
+ <input id="tax" type="number" inputmode="decimal" min="0" max="100" step="any" value="0">
+ <div class="quick">
+  <button type="button" id="taxZero" aria-pressed="true">No tax (0%)</button>
+  <button type="button" id="taxCT" aria-pressed="false">CT tax (6.35%)</button>
+ </div>
+ <p class="note">Tax applies to the entire subtotal. Confirm which charges are taxable before sending.</p>
+ <label for="deposit">Deposit % (editable)</label>
+ <input id="deposit" type="number" inputmode="decimal" min="0" max="100" step="any" value="50">
+ <label for="timeline">Timeline / Start Window</label>
+ <input id="timeline" maxlength="200" placeholder="For example, a start window you have confirmed">
+ <label for="projectNotes">Project Notes (shown on customer estimate)</label>
+ <textarea id="projectNotes" rows="4" maxlength="4000" placeholder="Optional notes about this project"></textarea>
+ <label for="terms">Scope &amp; Terms notes (editable)</label>
+ <textarea id="terms" rows="5" maxlength="4000"></textarea>
+</section>
+
+<section class="panel" id="defaultsSection">
+ <div class="kicker">Your settings</div>
+ <h2>Save Your Rates</h2>
+ <p class="sub">Save the current rates, waste, tax, deposit, and scope &amp; terms as defaults for future estimates on this phone. Customer details are not saved as defaults. Your current estimate is also kept locally in this browser so you can return to it.</p>
+ <button class="btn btn-dark" type="button" id="saveDefaults">Save My Default Rates on This Phone</button>
+ <div class="msg" id="defaultsMsg" role="status" aria-live="polite"></div>
+ <div class="space"><button class="btn btn-outline" type="button" id="newEstimate">Start a New Estimate</button></div>
+ <div class="confirm" id="newConfirm" hidden>
+  <p>Clear this customer's estimate and start a new one? Your saved default rates will remain.</p>
+  <div class="space"><button class="btn btn-primary" type="button" id="confirmNew">Yes, Start New Estimate</button></div>
+  <button class="btn btn-outline" type="button" id="cancelNew">Cancel</button>
+ </div>
+</section>
+</div>
+
+<section class="panel" id="output">
+ <div class="no-print">
+  <div class="kicker">Step 6</div>
+  <h2>Customer Estimate Preview</h2>
+  <p class="sub">Updates automatically as you edit. Review your pricing before sharing.</p>
+  <div class="msg warn" id="warnings" role="status" aria-live="polite" hidden></div>
+  <div class="space"></div>
+ </div>
+ <article class="quote" id="quote">
+  <div class="qhead">
+   <div class="qlabel">Flooring Estimate</div>
+   <h2>Sil's Specialty Floor Service</h2>
+   <p>Sil Sezenias — Professional Floor Installer<br>25 Years Experience<br>
+   <a href="tel:+18606005016">(860) 600-5016</a> · <a href="mailto:silsez@mail.com">silsez@mail.com</a></p>
+  </div>
+  <div class="qbody">
+   <div class="qmeta">
+    <div><h3>Prepared for</h3><div id="qCustomer" class="pre"></div></div>
+    <div><h3>Estimate details</h3><div id="qDates" class="pre"></div></div>
+   </div>
+   <div class="qsection"><h3>Rooms &amp; Measurements</h3><div id="qFlooring" style="margin-bottom:6px"></div><div id="qRooms"></div><p class="note" id="qArea"></p></div>
+   <div class="qsection"><h3>Itemized Estimate</h3><div id="qItems"></div><div class="totals" id="qTotals"></div></div>
+   <div class="qsection" id="qTimelineSection"><h3>Timeline / Start Window</h3><div id="qTimeline" class="pre"></div></div>
+   <div class="qsection" id="qNotesSection"><h3>Project Notes</h3><div id="qNotes" class="pre"></div></div>
+   <div class="qsection" id="qTermsSection"><h3>Scope &amp; Terms</h3><div id="qTerms" class="pre"></div></div>
+   <div class="qfoot">Thank you for considering Sil's Specialty Floor Service.</div>
+  </div>
+ </article>
+ <div class="preview-tools no-print">
+  <button class="btn btn-primary" type="button" id="copyQuote">Copy Quote Text</button>
+  <a class="btn btn-dark space" href="#" id="emailQuote" role="button" style="margin-top:10px">Email Quote to Customer</a>
+  <button class="btn btn-outline space" type="button" id="printQuote" style="margin-top:10px">Print / Save PDF</button>
+  <div class="msg" id="actionMsg" role="status" aria-live="polite"></div>
+  <div id="longEmail" hidden><p class="note">This estimate may be too long for some email apps. If the email opens incomplete, copy the quote text and paste it into your email.</p></div>
+  <div id="manualCopy" hidden>
+   <label for="manualText">Select and copy this quote</label>
+   <textarea id="manualText" rows="8" readonly></textarea>
+  </div>
+  <div id="shortMailWrap" hidden class="space"><a class="btn btn-outline" id="shortMail" href="#">Copy Quote &amp; Open Email for Customer</a></div>
+ </div>
+</section>
+</main>
+<footer class="no-print">
+ <b>Sil's Specialty Floor Service</b>
+ Sil Sezenias — Professional Floor Installer<br>25 Years Experience<br>
+ <a href="tel:+18606005016">(860) 600-5016</a><br>
+ <a href="mailto:silsez@mail.com">silsez@mail.com</a><br>
+ <a href="../">← Back to customer preview</a>
+ <p>Saved information stays in this browser. Nothing is sent automatically.</p>
+</footer>
+</div>
+<div class="sticky no-print"><div><small>Total Estimate</small><b id="stickyTotal">$0.00</b></div><a href="#output">View Customer Estimate</a></div>
+
+<script>
+(function(){
+ 'use strict';
+ var $ = function(id){return document.getElementById(id);};
+ var DEFAULT_KEY='sils-floor-estimate-defaults-v1';
+ var DRAFT_KEY='sils-floor-estimate-draft-v1';
+ var SUBJECT="Flooring Estimate — Sil's Specialty Floor Service";
+ var DEFAULT_TERMS='This estimate is based on the measurements and project details listed above. Any concealed damage or changes to the scope of work will be discussed and approved before additional work begins.';
+ var defaultFields=['waste','laborRate','laborBasis','materialRate','customerSupplied','removalMode','removalRate','removalFlat','subfloorRate','stairRate','tax','deposit','terms'];
+ var customerFields=['customerName','customerEmail','customerPhone','jobAddress','timeline','projectNotes'];
+ var jobFields=['flooring','includeRemoval','includeSubfloor','stairs'];
+ var allFields=defaultFields.concat(customerFields,jobFields,['quoteDate','validDays']);
+ var base={waste:'10',laborRate:'',laborBasis:'net',materialRate:'',customerSupplied:false,removalMode:'sqft',removalRate:'',removalFlat:'',subfloorRate:'',stairRate:'',tax:'0',deposit:'50',terms:DEFAULT_TERMS};
+ var uid=0, ready=false, current=null;
+ var requestInfo={removal:'',subfloor:'',current:''};
+
+ function pad(n){return String(n).padStart(2,'0');}
+ function localDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+ function today(){return localDate(new Date());}
+ function dateParts(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?[+m[1],+m[2],+m[3]]:null;}
+ function dateLabel(s){var p=dateParts(s);if(!p)return 'Not set';return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});}
+ function expiry(s,days){var p=dateParts(s);if(!p)return '';var d=new Date(p[0],p[1]-1,p[2]+days,12);return localDate(d);}
+ function val(id){return $(id).value.trim();}
+ function get(id){var e=$(id);return e.type==='checkbox'?e.checked:e.value;}
+ function set(id,v){var e=$(id);if(e.type==='checkbox')e.checked=!!v;else e.value=v==null?'':String(v);}
+ function round(n){return Math.round((n+Number.EPSILON)*100)/100;}
+ function fmt(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});}
+ function money(c){return (c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});}
+ function rateMoney(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});}
+ function validEmail(s){return /^[^\s@<>?,;]+@[^\s@<>?,;]+\.[^\s@<>?,;]+$/.test(s);}
+ function message(id,text,type){var e=$(id);e.textContent=text||'';e.className='msg '+(type||'ok');e.hidden=!text;}
+ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+ function field(parent,label,key,type,value,placeholder){
+  var wrap=el('div'), id='f'+(++uid), l=el('label',null,label), input=el(type==='select'?'select':'input');
+  l.htmlFor=id;input.id=id;input.dataset.key=key;
+  if(type==='select'){
+   [['area','Enter square feet'],['dims','Enter length × width']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];input.appendChild(op);});
+  }else{
+   input.type=type;
+   if(type==='number'){input.min='0';input.step='any';input.inputMode='decimal';}
+   else{input.maxLength=200;input.autocomplete='off';}
+  }
+  if(placeholder)input.placeholder=placeholder;
+  input.value=value==null?'':String(value);
+  wrap.append(l,input);parent.appendChild(wrap);return wrap;
+ }
+ function getField(card,key){return card.querySelector('[data-key="'+key+'"]');}
+ function fv(card,key){return getField(card,key).value;}
+
+ function addRoom(data){
+  data=data||{};
+  var card=el('div','room'), head=el('div','row-head'), title=el('h3'), rem=el('button','remove','Remove');
+  rem.type='button';head.append(title,rem);card.appendChild(head);
+  field(card,'Room name','name','text',data.name||'','For example: living room');
+  field(card,'Measurement','mode','select',data.mode==='dims'?'dims':'area');
+  var area=field(card,'Square feet','area','number',data.area,'For example: 300');area.className='area-wrap';
+  var dims=el('div','grid2');
+  field(dims,'Length (ft)','length','number',data.length,'');
+  field(dims,'Width (ft)','width','number',data.width,'');
+  card.appendChild(dims);
+  card.appendChild(el('div','area',''));
+  function toggle(){var d=fv(card,'mode')==='dims';area.hidden=d;dims.hidden=!d;}
+  getField(card,'mode').addEventListener('change',toggle);
+  rem.addEventListener('click',function(){card.remove();if(!$('rooms').children.length)addRoom();changed();});
+  toggle();$('rooms').appendChild(card);renumber();return card;
+ }
+ function addExtra(data){
+  data=data||{};
+  var card=el('div','extra'),head=el('div','row-head'),title=el('h3','','Extra item'),rem=el('button','remove','Remove');
+  rem.type='button';head.append(title,rem);card.appendChild(head);
+  field(card,'Description','description','text',data.description||'','For example: transitions');
+  var g=el('div','grid2');
+  field(g,'Quantity','qty','number',data.qty==null?'1':data.qty,'1');
+  field(g,'Unit price ($) — your price','price','number',data.price,'Set your price');
+  card.appendChild(g);card.appendChild(el('div','line-amount',''));
+  rem.addEventListener('click',function(){card.remove();changed();});
+  $('extras').appendChild(card);return card;
+ }
+ function renumber(){
+  Array.from($('rooms').children).forEach(function(c,i){c.querySelector('h3').textContent='Room '+(i+1);c.querySelector('.remove').setAttribute('aria-label','Remove room '+(i+1));});
+ }
+ function roomData(){return Array.from($('rooms').children).map(function(c){var d={};['name','mode','area','length','width'].forEach(function(k){d[k]=fv(c,k);});return d;});}
+ function extraData(){return Array.from($('extras').children).map(function(c){return {description:fv(c,'description'),qty:fv(c,'qty'),price:fv(c,'price')};});}
+
+ function loadStore(key){try{var s=localStorage.getItem(key);return s?JSON.parse(s):null;}catch(e){return null;}}
+ function store(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true;}catch(e){return false;}}
+ function applyDefaults(d){
+  d=d&&typeof d==='object'?d:{};
+  defaultFields.forEach(function(k){set(k,Object.prototype.hasOwnProperty.call(d,k)?d[k]:base[k]);});
+ }
+ function reset(){
+  customerFields.forEach(function(k){set(k,'');});
+  set('flooring','');set('includeRemoval',false);set('includeSubfloor',false);set('stairs','0');
+  set('quoteDate',today());set('validDays','30');
+  applyDefaults(loadStore(DEFAULT_KEY));
+  $('rooms').replaceChildren();$('extras').replaceChildren();addRoom();
+  requestInfo={removal:'',subfloor:'',current:''};
+  $('request').value='';
+ }
+
+ function clean(v){v=String(v==null?'':v).trim();return /^(not provided|none provided|not specified|n\/a)$/i.test(v)?'':v;}
+ var labels=[
+  ['name','customer name|name|your name'],
+  ['phone','phone number|customer phone|phone|telephone'],
+  ['email','email address|customer email|email|e-mail'],
+  ['address','job address|project address|project town|town|address'],
+  ['flooring','flooring type|flooring'],
+  ['rooms','rooms|room measurements'],
+  ['total','total approximate area|total area|total square feet'],
+  ['current','current flooring|existing flooring'],
+  ['removal','existing flooring removal|old flooring removal|old-floor removal|remove existing flooring\??|removal'],
+  ['subfloor','subfloor condition and notes|subfloor notes|subfloor prep|subfloor preparation|subfloor'],
+  ['stairNotes','stairs and other project notes|stairs and other notes|project notes|notes'],
+  ['stairs','number of stairs|number of steps|stairs|steps'],
+  ['timing','preferred timing|timeline|start window']
+ ];
+ var labelRegex=new RegExp('^\\s*(?:[*_]{1,2})?('+labels.map(function(l){return l[1];}).join('|')+')(?:[*_]{1,2})?\\s*:\\s*(?:[*_]{1,2})?\\s*(.*)$','i');
+
+  function classify(label){
+  for(var i=0;i<labels.length;i++){if(new RegExp('^(?:'+labels[i][1]+')$','i').test(label))return labels[i][0];}
+  return null;
+ }
+ function parseNumber(s){return Number(String(s).replace(/,/g,''));}
+ function parseRoom(line,index){
+  var s=line.replace(/^\s*(?:[-–—•*]|\d+[.)])\s+/,'').trim();
+  if(!s)return null;
+  var m=s.match(/^(.*?)\s*:\s*([\d,]+(?:\.\d+)?)\s*(?:sq\.?\s*ft\.?|sqft|square\s+feet|ft²|sf)(?:\s*\(([^)]*)\))?\s*$/i);
+  // Use the last label separator before an area so room names may contain colons.
+  var greedy=s.match(/^(.*):\s*([\d,]+(?:\.\d+)?)\s*(?:sq\.?\s*ft\.?|sqft|square\s+feet|ft²|sf)(?:\s*\(([^)]*)\))?\s*$/i);
+  if(greedy)m=greedy;
+  if(m){
+   var area=parseNumber(m[2]), dim=null;
+   if(m[3])dim=m[3].match(/([\d,]+(?:\.\d+)?)\s*(?:ft\.?|feet|')?\s*[×xX*]\s*([\d,]+(?:\.\d+)?)\s*(?:ft\.?|feet|')?/);
+   if(dim && parseNumber(dim[1])>0 && parseNumber(dim[2])>0)
+    return {name:m[1].trim()||'Room '+(index+1),mode:'dims',length:String(parseNumber(dim[1])),width:String(parseNumber(dim[2])),area:''};
+   if(isFinite(area)&&area>0)return {name:m[1].trim()||'Room '+(index+1),mode:'area',area:String(area)};
+  }
+  var d=s.match(/^(.*?)\s*(?::|\s[-–—]\s)\s*([\d,]+(?:\.\d+)?)\s*(?:ft\.?|feet|')?\s*[×xX*]\s*([\d,]+(?:\.\d+)?)\s*(?:ft\.?|feet|')?\s*$/i);
+  if(d&&parseNumber(d[2])>0&&parseNumber(d[3])>0)return {name:d[1].trim()||'Room '+(index+1),mode:'dims',length:String(parseNumber(d[2])),width:String(parseNumber(d[3])),area:''};
+  var a=s.match(/^([\d,]+(?:\.\d+)?)\s*(?:sq\.?\s*ft|sqft|square feet)\.?$/i);
+  if(a&&parseNumber(a[1])>0)return {name:'Room '+(index+1),mode:'area',area:String(parseNumber(a[1]))};
+  return null;
+ }
+
+ function parseRequest(raw){
+  var text=String(raw||'').replace(/\r\n?/g,'\n').replace(/[\u00a0\u202f]/g,' ').replace(/[\u200b\ufeff]/g,'').trim();
+  if(!text)return null;
+  if(/^mailto:/i.test(text)){
+   var body=text.slice(text.indexOf('?')+1).split('&').find(function(p){return /^body=/i.test(p);});
+   if(body){try{text=decodeURIComponent(body.slice(5)).replace(/\r\n?/g,'\n');}catch(e){return null;}}
+  }
+  if(text.indexOf('\n')<0 && /\\n/.test(text))text=text.replace(/\\r\\n|\\n/g,'\n');
+  text=text.split('\n').map(function(l){return l.replace(/^\s*(?:>\s?)+/,'');}).join('\n');
+
+  var senderName='',senderEmail='';
+  var start=text.search(/FLOORING ESTIMATE REQUEST/i);
+  var prefix='';
+  if(start>=0){prefix=text.slice(0,start);text=text.slice(start);}
+  else{
+   var customer=text.search(/(?:^|\n)\s*CUSTOMER\s*(?:\n|$)/i);
+   if(customer>0){prefix=text.slice(0,customer);text=text.slice(customer);}
+  }
+  var headerSource=prefix||text;
+  var from=headerSource.match(/(?:^|\n)\s*From:\s*([^\n]+)/i);
+  if(from){
+   var fe=from[1].match(/[A-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+/i);
+   if(fe&&fe[0].toLowerCase()!=='silsez@mail.com'){
+    senderEmail=fe[0];
+    senderName=from[1].slice(0,from[1].indexOf(fe[0])).replace(/[<"']/g,'').trim();
+   }
+  }
+
+  var end=text.search(/Please contact me about preparing an estimate\.?/i);
+  if(end>=0)text=text.slice(0,end);
+
+  // Recover structure if an email app flattened the request into a single paragraph.
+  var recognized=text.split('\n').filter(function(l){return labelRegex.test(l);}).length;
+  if(recognized<3 || /\bName\s*:[^\n]*\bPhone\s*:/i.test(text)){
+   var anyLabel=labels.map(function(l){return l[1];}).join('|').split('|').sort(function(a,b){return b.length-a.length;}).join('|');
+   text=text.split('\n').map(function(line){
+    var out='',last=0,labelList=anyLabel.split('|');
+    for(var colon=line.indexOf(':');colon>=0;colon=line.indexOf(':',colon+1)){
+     var lower=line.slice(last,colon).trimEnd().toLowerCase();
+     for(var j=0;j<labelList.length;j++){
+      var lab=labelList[j];
+      if(lab.indexOf('?')>=0)continue;
+      var pos=lower.length-lab.length;
+      if(pos>=0&&lower.slice(pos)===lab&&(pos===0||/\s/.test(lower[pos-1]))){
+       out+=(pos>0?line.slice(last,last+pos).trimEnd()+'\n':'')+line.slice(last+pos,colon+1);
+       last=colon+1;
+       break;
+      }
+     }
+    }
+    return out+line.slice(last);
+   }).join('\n');
+   text=text.replace(/\s+(CUSTOMER|PROJECT)(?=\s)/g,'\n$1\n');
+  }
+  text=text.replace(/(sq\.?\s*ft(?:\s*\([^)]*\))?)[ \t]+(?=[-–—•]\s)/gi,'$1\n');
+
+  var data={},active=null;
+  text.split('\n').forEach(function(line){
+   var t=line.trim();
+   if(/^CUSTOMER:?$/i.test(t)){active=null;return;}
+   if(/^PROJECT:?$/i.test(t)){active=null;return;}
+   if(/^FLOORING ESTIMATE REQUEST/i.test(t)){active=null;return;}
+   var m=t.match(labelRegex);
+   if(m){
+    var key=classify(m[1]);
+    // Customer section metadata from an email header should not replace customer data.
+    if(Object.prototype.hasOwnProperty.call(data,key)){
+      if(!data[key] && m[2])data[key]=m[2];
+      active=key;return;
+    }
+    data[key]=m[2];active=key;return;
+   }
+   if(!prefix && /^(From|To|Subject|Date|Sent|Cc):/i.test(t)){active=null;return;}
+   if(/^(On .+wrote:|[- ]*(Forwarded message|Original Message)[- ]*|Sent from my .+)$/i.test(t)){active=null;return;}
+   if(active && t){
+    if(active==='rooms'){
+      if(/^[-–—•*]\s/.test(t)||!data[active]||parseRoom(t,0))data[active]+=(data[active]?'\n':'')+t;
+      else data[active]+=' '+t;
+    }else if(['subfloor','stairNotes'].indexOf(active)>=0)data[active]+=(data[active]?'\n':'')+t;
+    else data[active]+=(data[active]?' ':'')+t;
+   }
+  });
+
+  var rooms=[],unparsed=[];
+  if(data.rooms){
+   data.rooms.split('\n').forEach(function(l,i){
+    if(!l.trim())return;
+    var r=parseRoom(l,rooms.length);
+    if(r)rooms.push(r);else unparsed.push(l);
+   });
+  }
+  if(!rooms.length){
+   text.split('\n').forEach(function(l){
+    if(/^\s*[-–—•*]\s/.test(l)){var r=parseRoom(l,rooms.length);if(r)rooms.push(r);}
+   });
+  }
+  if(!rooms.length && data.total){
+   var tm=data.total.match(/[\d,]+(?:\.\d+)?/);
+   if(tm&&parseNumber(tm[0])>0)rooms.push({name:'Total project area',mode:'area',area:String(parseNumber(tm[0]))});
+  }
+  var name=clean(data.name),email=clean(data.email).replace(/^<|>$/g,''),phone=clean(data.phone);
+  if(!email){
+   var emails=text.match(/[A-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+/ig)||[];
+   email=emails.find(function(e){return e.toLowerCase()!=='silsez@mail.com';})||'';
+   if(!email)email=senderEmail;
+  }
+  if(!phone&&!Object.prototype.hasOwnProperty.call(data,'phone')){
+   var pm=text.match(/(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}/);
+   if(pm&&pm[0].replace(/\D/g,'').slice(-10)!=='8606005016')phone=pm[0];
+  }
+  if(!name)name=senderName;
+  if(!name&&!email&&!phone&&!rooms.length&&!clean(data.flooring))return null;
+  var stairText=clean(data.stairs),sm=stairText.match(/\d+/),stairs=sm?Number(sm[0]):0;
+  var notes=[];
+  if(clean(data.current))notes.push('Current flooring: '+clean(data.current));
+  if(clean(data.subfloor))notes.push('Subfloor: '+clean(data.subfloor));
+  if(clean(data.stairNotes))notes.push(clean(data.stairNotes));
+  if(clean(data.timing))notes.push('Customer preferred timing: '+clean(data.timing));
+  if(unparsed.length)notes.push('Additional room details: '+unparsed.join('; '));
+  if(!Object.keys(data).length)notes.push(text);
+  return {name:name,email:email,phone:phone,address:clean(data.address),flooring:clean(data.flooring),rooms:rooms,removal:clean(data.removal),subfloor:clean(data.subfloor),current:clean(data.current),stairs:stairs,notes:notes.join('\n'),unparsed:unparsed};
+ }
+
+ function importRequest(){
+  var raw=$('request').value;
+  var d=parseRequest(raw);
+  if(!d){message('importMsg','Could not read a customer request. Paste the full estimate request, including the customer and project details. Your current estimate has not changed.','err');return;}
+  // Start a fresh customer estimate while retaining rates Sil already entered for this session.
+  var rates={};
+  defaultFields.forEach(function(k){rates[k]=get(k);});
+  reset();
+  defaultFields.forEach(function(k){set(k,rates[k]);});
+  $('request').value=raw;
+  set('customerName',d.name);set('customerEmail',d.email);set('customerPhone',d.phone);set('jobAddress',d.address);
+  set('flooring',d.flooring);set('stairs',d.stairs);set('projectNotes',d.notes);
+  var removalYes=/^(yes|y|true|include)/i.test(d.removal);
+  set('includeRemoval',removalYes);
+  var subfloorNone=!d.subfloor||/^(no|none|no prep(?:aration)? needed|not needed|n\/a)[.!]?$/i.test(d.subfloor);
+  set('includeSubfloor',!subfloorNone);
+  requestInfo={removal:d.removal,subfloor:d.subfloor,current:d.current};
+  if(d.rooms.length){$('rooms').replaceChildren();d.rooms.forEach(addRoom);}
+  changed();
+  var notes=['Imported '+(d.name||'customer request')+' with '+d.rooms.length+' room'+(d.rooms.length===1?'':'s')+'. Review the details and enter your pricing.'];
+  if(d.removal&&!removalYes&&!/^(no|none)/i.test(d.removal))notes.push('Customer is unsure about removal; choose whether to include it.');
+  if(!subfloorNone)notes.push('Subfloor notes were included; uncheck subfloor prep if it is not needed.');
+  if(!d.rooms.length)notes.push('No room measurements were found; add them below.');
+  if(d.unparsed.length)notes.push('Some room details could not be read and were added to Project Notes.');
+  if(!d.email)notes.push('No customer email was provided.');
+  message('importMsg',notes.join(' '),'ok');
+ }
+
+ function calculate(){
+  var errors=[],missing=[];
+  function n(source,label,opts){
+   opts=opts||{};
+   var e=typeof source==='string'?$(source):source;
+   var s=e.value.trim(),v=Number(s),bad=false;
+   if(e.validity&&e.validity.badInput)bad=true;
+   if(s===''){v=0;if(opts.required)missing.push(label);}
+   else if(!isFinite(v)||v<0||(opts.max!=null&&v>opts.max)||(opts.integer&&!Number.isInteger(v)))bad=true;
+   if(bad){errors.push('Check '+label+'.');v=0;}
+   if(bad)e.setAttribute('aria-invalid','true');else e.removeAttribute('aria-invalid');
+   return v;
+  }
+  document.querySelectorAll('[aria-invalid]').forEach(function(e){e.removeAttribute('aria-invalid');});
+  var net=0;
+  var rooms=Array.from($('rooms').children).map(function(c,i){
+   var name=fv(c,'name').trim()||'Room '+(i+1),mode=fv(c,'mode'),area=0,detail='';
+   if(mode==='dims'){
+    var l=n(getField(c,'length'),name+' length'),w=n(getField(c,'width'),name+' width');
+    area=l*w;detail=fmt(l)+' ft × '+fmt(w)+' ft';
+   }else area=n(getField(c,'area'),name+' square feet');
+   if(area<=0&& !(fv(c,'area')===''&&mode==='area'&&Number($('stairs').value)>0&&$('rooms').children.length===1))missing.push(name+' measurements');
+   net+=area;c.querySelector('.area').textContent=fmt(area)+' sq ft';
+   return {name:name,area:area,detail:detail};
+  });
+  var waste=n('waste','waste %',{max:100});
+  var billable=round(net*(1+waste/100));
+  net=round(net);
+  var items=[];
+  function item(label,qty,rate,unit){
+   var cents=Math.round(qty*rate*100+1e-8);
+   var detail=unit==='flat'?'Flat price':fmt(qty)+' '+unit+' × '+rateMoney(rate)+(unit==='sq ft'?'/sq ft':unit==='steps'?'/step':' each');
+   items.push({label:label,cents:cents,detail:detail});
+   return money(cents);
+  }
+  var laborBasis=val('laborBasis')==='billable'?'billable':'net';
+  var laborQty=laborBasis==='billable'?billable:net;
+  var lr=n('laborRate','labor rate',{required:net>0});
+  $('laborAmount').textContent=net>0?'Labor: '+item((val('flooring')?val('flooring')+' — ':'')+'Installation labor',laborQty,lr,'sq ft'):'Labor: $0.00';
+
+  var supplied=$('customerSupplied').checked;
+  $('materialRate').disabled=supplied;
+  var mr=supplied?0:n('materialRate','materials rate',{required:net>0});
+  if(net>0){
+   $('materialAmount').textContent='Materials: '+item(supplied?'Materials (customer supplied)':'Materials',billable,mr,'sq ft');
+  }else $('materialAmount').textContent='Materials: $0.00';
+
+  var incR=$('includeRemoval').checked,flat=val('removalMode')==='flat';
+  $('removalFields').hidden=!incR;
+  $('removalSqftWrap').hidden=flat;$('removalFlatWrap').hidden=!flat;
+  if(incR){
+   var rr=flat?n('removalFlat','removal flat price',{required:true}):n('removalRate','removal rate',{required:true});
+   $('removalAmount').textContent='Removal / disposal: '+item('Old flooring removal / disposal',flat?1:net,rr,flat?'flat':'sq ft');
+  }else $('removalAmount').textContent='Not included';
+
+  var incS=$('includeSubfloor').checked;
+  $('subfloorFields').hidden=!incS;
+  if(incS){
+   var sr=n('subfloorRate','subfloor prep price',{required:true});
+   $('subfloorAmount').textContent='Subfloor prep: '+item('Subfloor prep / leveling',1,sr,'flat');
+  }else $('subfloorAmount').textContent='Not included';
+
+  var steps=n('stairs','number of steps',{integer:true,max:10000});
+  var stepRate=n('stairRate','stairs rate',{required:steps>0});
+  $('stairAmount').textContent=steps>0?'Stairs: '+item('Stairs',steps,stepRate,'steps'):'Stairs: $0.00';
+
+  Array.from($('extras').children).forEach(function(c,i){
+   var desc=fv(c,'description').trim(),label=desc||'Custom item '+(i+1);
+   if(!desc)missing.push('custom item '+(i+1)+' description');
+   var q=n(getField(c,'qty'),label+' quantity',{required:true});
+   var p=n(getField(c,'price'),label+' price',{required:true});
+   c.querySelector('.line-amount').textContent='Amount: '+item(label,q,p,'units');
+  });
+
+  var tax=n('tax','tax %',{max:100}),dep=n('deposit','deposit %',{max:100});
+  var days=n('validDays','valid-for days',{max:3650,integer:true,required:true});
+  var subtotal=items.reduce(function(a,b){return a+b.cents;},0);
+  var taxCents=Math.round(subtotal*tax/100+1e-8);
+  var total=subtotal+taxCents;
+  var deposit=Math.round(total*dep/100+1e-8);
+  return {rooms:rooms,net:net,billable:billable,waste:waste,items:items,subtotal:subtotal,tax:tax,taxCents:taxCents,total:total,dep:dep,deposit:deposit,balance:total-deposit,days:days,errors:errors,missing:missing};
+ }
+
+ function rows(c){
+  var r=[['Subtotal',money(c.subtotal),'']];
+  if(c.tax>0||c.taxCents>0)r.push(['Tax ('+fmt(c.tax)+'%)',money(c.taxCents),'']);
+  r.push(['Total Estimate',money(c.total),'grand']);
+  r.push(['Deposit due to schedule ('+fmt(c.dep)+'%)',money(c.deposit),'']);
+  r.push(['Balance on completion',money(c.balance),'']);
+  return r;
+ }
+ function details(c){
+  var date=val('quoteDate');
+  return [
+   'Quote date: '+dateLabel(date),
+   'Valid for: '+fmt(c.days)+' days'+(date?' (through '+dateLabel(expiry(date,c.days))+')':'')
+  ];
+ }
+ function customerLines(){
+  return [val('customerName')||'Customer name',val('customerEmail'),val('customerPhone'),val('jobAddress')?'Job address: '+val('jobAddress'):''].filter(Boolean);
+ }
+ function render(){
+  var c=calculate();current=c;
+  $('netArea').textContent=fmt(c.net);
+  $('billableArea').textContent=fmt(c.billable);
+  $('stickyTotal').textContent=money(c.total);
+  $('qCustomer').textContent=customerLines().join('\n');
+  $('qDates').textContent=details(c).join('\n');
+  $('qFlooring').textContent='Flooring type: '+(val('flooring')||'Not specified');
+  var qr=$('qRooms');qr.replaceChildren();
+  c.rooms.forEach(function(r){
+   var row=el('div','qroom'),left=el('div',null,r.name);
+   if(r.detail)left.appendChild(el('small',null,r.detail));
+   row.append(left,el('span','num',fmt(r.area)+' sq ft'));qr.appendChild(row);
+  });
+  $('qArea').textContent='Net area: '+fmt(c.net)+' sq ft · Waste: '+fmt(c.waste)+'% · Billable area: '+fmt(c.billable)+' sq ft';
+  var qi=$('qItems');qi.replaceChildren();
+  if(!c.items.length)qi.appendChild(el('p','note','Add rooms and pricing to build the estimate.'));
+  c.items.forEach(function(i){
+   var row=el('div','qitem'),left=el('div');
+   left.append(el('b',null,i.label),el('small',null,i.detail));
+   row.append(left,el('span','num',money(i.cents)));qi.appendChild(row);
+  });
+  var qt=$('qTotals');qt.replaceChildren();
+  rows(c).forEach(function(r){var row=el('div','sumrow '+r[2]);row.append(el('span',null,r[0]),el('span','num',r[1]));qt.appendChild(row);});
+  [['qTimelineSection','qTimeline','timeline'],['qNotesSection','qNotes','projectNotes'],['qTermsSection','qTerms','terms']].forEach(function(x){
+   $(x[1]).textContent=val(x[2]);$(x[0]).hidden=!val(x[2]);
+  });
+  $('removalRequest').hidden=!requestInfo.removal;
+  $('removalRequest').textContent=requestInfo.removal?'Customer request: '+requestInfo.removal+(requestInfo.current?' · Current flooring: '+requestInfo.current:''):'';
+  $('subfloorRequest').hidden=!requestInfo.subfloor;
+  $('subfloorRequest').textContent=requestInfo.subfloor?'Customer subfloor notes: '+requestInfo.subfloor:'';
+  $('taxZero').setAttribute('aria-pressed',String(val('tax')!==''&&c.tax===0));
+  $('taxCT').setAttribute('aria-pressed',String(c.tax===6.35));
+  ['taxZero','taxCT'].forEach(function(id){var on=$(id).getAttribute('aria-pressed')==='true';$(id).style.background=on?'#5A3E2B':'';$(id).style.color=on?'#fff':'';});
+
+  var warnings=c.errors.slice();
+  if(c.missing.length)warnings.push('Still to enter: '+Array.from(new Set(c.missing)).join(', ')+'.');
+  $('warnings').hidden=!warnings.length;
+  $('warnings').textContent=warnings.length?'Incomplete estimate. '+warnings.join(' '):'';
+
+  var email=val('customerEmail'),text=quoteText();
+  var baseMail=mailtoBase(email);
+  var full=baseMail+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
+  $('emailQuote').setAttribute('href',full);
+  $('shortMail').setAttribute('href',baseMail);
+  $('longEmail').hidden=full.length<=1900;
+  $('shortMailWrap').hidden=full.length<=1900;
+ }
+ function quoteText(){
+  var c=current;
+  var lines=[
+   "Sil's Specialty Floor Service",
+   "Sil Sezenias — Professional Floor Installer",
+   "25 Years Experience",
+   "(860) 600-5016 | silsez@mail.com",
+   "",
+   "FLOORING ESTIMATE",
+   "Prepared for: "+(val('customerName')||'Customer')
+  ];
+  if(val('customerEmail'))lines.push('Email: '+val('customerEmail'));
+  if(val('customerPhone'))lines.push('Phone: '+val('customerPhone'));
+  if(val('jobAddress'))lines.push('Job address: '+val('jobAddress'));
+  lines=lines.concat(details(c),['','ROOMS & MEASUREMENTS','Flooring type: '+(val('flooring')||'Not specified')]);
+  c.rooms.forEach(function(r){lines.push('- '+r.name+': '+fmt(r.area)+' sq ft'+(r.detail?' ('+r.detail+')':''));});
+  lines.push('Net area: '+fmt(c.net)+' sq ft','Waste: '+fmt(c.waste)+'%','Billable area: '+fmt(c.billable)+' sq ft','','ITEMIZED ESTIMATE');
+  c.items.forEach(function(i){lines.push('- '+i.label+': '+money(i.cents)+' ('+i.detail+')');});
+  lines.push('');
+  rows(c).forEach(function(r){lines.push(r[0]+': '+r[1]);});
+  if(val('timeline'))lines.push('','Timeline / Start Window: '+val('timeline'));
+  if(val('projectNotes'))lines.push('','PROJECT NOTES',val('projectNotes'));
+  if(val('terms'))lines.push('','SCOPE & TERMS',val('terms'));
+  lines.push('',"Thank you for considering Sil's Specialty Floor Service.");
+  return lines.join('\n');
+ }
+ function mailtoBase(email){
+  var address=validEmail(email)?email.split('@').map(function(p,i){return i===0?encodeURIComponent(p).replace(/%40/g,'@'):p;}).join('@'):'';
+  return 'mailto:'+address+'?subject='+encodeURIComponent(SUBJECT);
+ }
+
+ function saveDraft(){
+  var fields={};allFields.forEach(function(k){fields[k]=get(k);});
+  store(DRAFT_KEY,{fields:fields,rooms:roomData(),extras:extraData(),requestInfo:requestInfo,request:$('request').value});
+ }
+ function changed(){
+  render();
+  if(ready)saveDraft();
+ }
+ function checkReady(needCustomer){
+  render();
+  if(current.errors.length||current.missing.length){
+   message('actionMsg','Complete the estimate before sharing or printing. '+current.errors.concat(current.missing.length?['Still to enter: '+Array.from(new Set(current.missing)).join(', ')+'.']:[]).join(' '),'err');
+   return false;
+  }
+  if(!current.items.length){message('actionMsg','Add room measurements or line items first.','err');return false;}
+  if(needCustomer&&!val('customerName')){message('actionMsg','Enter the customer name first.','err');$('customerName').focus();return false;}
+  return true;
+ }
+ function copyText(text,success){
+  function fallback(){
+   var box=$('manualText');
+   $('manualCopy').hidden=false;box.value=text;box.focus();box.select();
+   var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+   if(ok){$('manualCopy').hidden=true;message('actionMsg',success,'ok');}
+   else message('actionMsg','Select and copy the quote text below.','warn');
+  }
+  $('manualCopy').hidden=true;
+  if(navigator.clipboard&&window.isSecureContext){
+   try{navigator.clipboard.writeText(text).then(function(){message('actionMsg',success,'ok');},fallback);}catch(e){fallback();}
+  }else fallback();
+ }
+ function checkEmail(e){
+  if(!checkReady(true)){e.preventDefault();return false;}
+  if(!validEmail(val('customerEmail'))){
+   e.preventDefault();message('actionMsg','Enter a valid customer email address first.','err');$('customerEmail').focus();return false;
+  }
+  return true;
+ }
+
+ $('autofill').addEventListener('click',importRequest);
+ $('pasteClipboard').addEventListener('click',function(){
+  function fail(){message('importMsg','Paste the request into the box above using your phone’s Paste option, then tap Auto-Fill from Request.','warn');$('request').focus();}
+  if(navigator.clipboard&&navigator.clipboard.readText&&window.isSecureContext){
+   navigator.clipboard.readText().then(function(t){if(!t){fail();return;}$('request').value=t;importRequest();},fail).catch(fail);
+  }else fail();
+ });
+ $('addRoom').addEventListener('click',function(){var c=addRoom();changed();getField(c,'name').focus();});
+ $('addExtra').addEventListener('click',function(){var c=addExtra();changed();getField(c,'description').focus();});
+ document.querySelectorAll('[data-extra]').forEach(function(b){b.addEventListener('click',function(){var c=addExtra({description:b.dataset.extra});changed();getField(c,'price').focus();});});
+ $('taxZero').addEventListener('click',function(){set('tax','0');changed();});
+ $('taxCT').addEventListener('click',function(){set('tax','6.35');changed();});
+ $('saveDefaults').addEventListener('click',function(){
+  for(var i=0;i<defaultFields.length;i++){
+   var e=$(defaultFields[i]);
+   if(e.type==='number'&&(e.validity.badInput||(e.value!==''&&(!isFinite(Number(e.value))||Number(e.value)<0||(e.max!==''&&Number(e.value)>Number(e.max)))))){
+    message('defaultsMsg','Check '+document.querySelector('label[for="'+e.id+'"]').textContent+' before saving.','err');e.focus();return;
+   }
+  }
+  var d={};defaultFields.forEach(function(k){d[k]=get(k);});
+  if(store(DEFAULT_KEY,d))message('defaultsMsg','Default rates saved on this phone in this browser.','ok');
+  else message('defaultsMsg','This browser could not save your defaults. Check that local storage is allowed. You can still build and share estimates.','err');
+ });
+ $('newEstimate').addEventListener('click',function(){$('newConfirm').hidden=false;});
+ $('cancelNew').addEventListener('click',function(){$('newConfirm').hidden=true;});
+ $('confirmNew').addEventListener('click',function(){
+  reset();$('newConfirm').hidden=true;
+  ['importMsg','actionMsg','defaultsMsg'].forEach(function(id){message(id,'');});
+  $('manualCopy').hidden=true;changed();
+  $('importSection').scrollIntoView({block:'start'});
+ });
+ $('copyQuote').addEventListener('click',function(){if(checkReady(true))copyText(quoteText(),'Quote copied. You can paste it into a text message, WhatsApp, or email.');});
+ $('emailQuote').addEventListener('click',function(e){
+  if(checkEmail(e))message('actionMsg','Your email app will open with the estimate. Review it and tap Send in your email app.','ok');
+ });
+ $('shortMail').addEventListener('click',function(e){
+  if(checkEmail(e))copyText(quoteText(),'Quote copied. Paste it into the email to your customer.');
+ });
+ $('printQuote').addEventListener('click',function(){if(checkReady(true)){message('actionMsg','');window.print();}});
+ $('main').addEventListener('input',function(e){
+  if(e.target.closest('.builder')){changed();}
+ });
+ $('main').addEventListener('change',function(e){
+  if(e.target.closest('.builder')){changed();}
+ });
+
+ reset();
+ var draft=loadStore(DRAFT_KEY);
+ if(draft&&draft.fields&&typeof draft.fields==='object'){
+  try{
+   allFields.forEach(function(k){if(Object.prototype.hasOwnProperty.call(draft.fields,k))set(k,draft.fields[k]);});
+   if(Array.isArray(draft.rooms)&&draft.rooms.length){$('rooms').replaceChildren();draft.rooms.forEach(addRoom);}
+   if(Array.isArray(draft.extras))draft.extras.forEach(addExtra);
+   if(draft.requestInfo&&typeof draft.requestInfo==='object')requestInfo={removal:String(draft.requestInfo.removal||''),subfloor:String(draft.requestInfo.subfloor||''),current:String(draft.requestInfo.current||'')};
+   if(typeof draft.request==='string')$('request').value=draft.request;
+  }catch(e){reset();}
+ }
+ ready=true;render();
+})();
+</script>
+</body>
+</html>
